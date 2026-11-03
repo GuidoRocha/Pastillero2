@@ -10,6 +10,7 @@ Conviene vender la PC y la tele, quedarse con el monitor y el teclado, y comprar
 | --- | --- | --- |
 | 03/11 | Comparar notebooks que sirvan para Ingeniería Mecánica y los proyectos | Hecho |
 | 03/11 | Tasar la PC de escritorio y los periféricos, y calcular la diferencia | Hecho |
+| 03/11 | Especificaciones de la notebook recomendada | Hecho |
 
 ## Cuánto sacás por la PC y lo demás
 
@@ -41,6 +42,26 @@ Venta directa, por Marketplace o grupos. Por MercadoLibre te queda un 12 a 15 % 
 | A | Vendés todo y comprás la LOQ | Unos $1.160.000 | Bien, pero perdés el monitor por $75.000 |
 | B | Te quedás la PC y comprás una notebook liviana sin placa de video | $1.200.000 a $1.500.000 | Sale casi lo mismo y en la facultad no tenés placa de video |
 | **C** | Vendés la PC y la tele, te quedás monitor y teclado, y comprás la LOQ | **Unos $1.260.000** | **Recomendada** |
+
+## Ficha de la Lenovo LOQ 15 Gen 9 AMD (modelo 15AHP9)
+
+Datos típicos del modelo; cambian según el SKU. Confirmá la ficha del que compres.
+
+| Componente | Especificación |
+| --- | --- |
+| Procesador | AMD Ryzen 5 8645HS, 6 núcleos y 12 hilos, Zen 4 |
+| Memoria | 16 GB DDR5-5600, 2 zócalos, ampliable a 32 GB |
+| Disco | SSD M.2 de 512 GB (hay versiones de 1 TB); segundo M.2 a confirmar |
+| Placa de video | NVIDIA RTX 4050 de 6 GB GDDR6, unos 95 a 105 W |
+| Pantalla | 15,6", 1920 × 1080, IPS, 144 Hz; muchas versiones con 300 nits y 100 % sRGB |
+| Conexiones | USB-A 3.2, USB-C, HDMI y red por cable (Ethernet) |
+| Inalámbrico | Wi-Fi 6 y Bluetooth 5.2 |
+| Batería | 60 Wh: unas 5-6 h de apuntes, 1-1,5 h con CAD |
+| Peso | Unos 2,4 kg, más el cargador |
+| Teclado | Con teclado numérico; buscá la versión en español |
+| Garantía | Oficial de Lenovo en Argentina, si no es "versión USA" |
+
+Fuentes, sin abrir las páginas: [Micro Center](https://www.microcenter.com/product/678424/lenovo-loq-15ahp9-156-gaming-laptop-computer-luna-grey), [NVIDIA](https://marketplace.nvidia.com/en-us/consumer/gaming-laptops/lenovo-loq-15ahp9), [Alza](https://www.alza.hu/EN/lenovo-loq-15ahp9-luna-grey-d12560279.htm).
 
 ## Notebooks
 
