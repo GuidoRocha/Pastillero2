@@ -1,0 +1,37 @@
+# PastiYa: pedidos e informes del asesor
+
+El código y la documentación de PastiYa están en la raíz del repo, en la copia sin secretos que armó el Claude de la PC. Esta carpeta guarda solo lo que Adriel le pidió al Claude de la nube y lo que salió de eso.
+
+**Estado al 03/11/2026:** versión final, presentada y ganadora el 29/10. Hay cuatro informes de mejora y una placa de circuito diseñada. Nada de esto está en SUGERENCIAS.md todavía: falta el OK de Adriel.
+
+## Pedidos
+
+| Fecha | Pedido | Estado | Dónde quedó |
+| --- | --- | --- | --- |
+| 03/11 | Buscar todo lo del pastillero en GitHub, Drive, Miro, artifacts y sesiones | Hecho | Resumen en el chat; el material vigente llegó después en el zip |
+| 03/11 | Ordenar el repo separando lo viejo de lo nuevo | Hecho y reemplazado | Se reemplazó por el zip sin secretos (commit `b2ab547`) |
+| 03/11 | Seguir el traspaso del Claude de la PC | Hecho y reemplazado | Mismo reemplazo |
+| 03/11 | Subir el zip sin secretos y dejar solo eso | Hecho | Raíz del repo |
+| 03/11 | Crear el canal de sugerencias | Hecho | [SUGERENCIAS.md](../../SUGERENCIAS.md) |
+| 03/11 | Sugerencias de código, diseño, economía, costos y clientes | Hecho, falta OK | [informes/](informes/) |
+| 03/11 | Rehacer los costos con precios verificados e impuestos | Hecho; solo la D1 mini tiene precio verificado | [informes/2026-11-03-costos.md](informes/2026-11-03-costos.md) |
+| 03/11 | Plan de escalabilidad | Hecho | [informes/2026-11-03-escalabilidad.md](informes/2026-11-03-escalabilidad.md) |
+| 03/11 | Diseñar una placa de circuito con los componentes actuales | Hecho, sin fabricar | [pcb-v1/](pcb-v1/LEEME.md) |
+| 03/11 | Comparar impresoras 3D | Hecho | [compartido/impresoras-3d](../compartido/impresoras-3d/README.md) |
+
+## Informes
+
+| Informe | Qué tiene |
+| --- | --- |
+| [Revisión de código](informes/2026-11-03-revision-de-codigo.md) | 23 hallazgos de firmware y servidor, con los parches probados |
+| [Costos](informes/2026-11-03-costos.md) | Costo real de producir, errores de la planilla, cambios y soluciones comparadas |
+| [Economía y clientes](informes/2026-11-03-economia-y-clientes.md) | Precio, modelo de negocio, piloto, clientes, legal y plan de 90 días |
+| [Escalabilidad](informes/2026-11-03-escalabilidad.md) | Etapas de 1 a más de 200 unidades por mes, con cuellos de botella y metas |
+| [Placa v1](pcb-v1/LEEME.md) | Placa de 70 × 50 mm para JLCPCB, mismo firmware, sin fabricar |
+
+## Pendientes
+
+- [ ] Que Adriel diga qué informes pasan a SUGERENCIAS.md.
+- [ ] Capturas de los precios sin verificar (lista al final del informe de costos).
+- [ ] Antes de pedir la placa: medir la bandeja y la tapa, y decidir qué D1 mini va.
+- [ ] Que el Claude de la PC aplique los tres arreglos de prioridad alta del código.

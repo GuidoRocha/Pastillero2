@@ -1,0 +1,42 @@
+Cantidad,Referencias,Valor,Descripcion,Huella KiCad,Montar
+1,U1,WeMos D1 mini (en zocalo),"Wemos D1 mini (ESP8266, clon CH340) enchufada en 2 tiras hembra 1x8 paso 2,54 mm",PastiYa:D1mini_Zocalo,si
+1,J1,PILAS 3xAA,Conector JST-XH 2 pines vertical (B2B-XH-A) - portapilas,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,si
+1,SW1,LLAVE,Llave deslizante 1 inversor 3 patas (SS-12D00 / C&K OS102011MS2QN1),PastiYa:SW_Slide_SPDT_Universal,si
+1,D1,1N5819,"Diodo Schottky 1N5819 (1 A, 40 V), DO-41",Diode_THT:D_DO-41_SOD81_P10.16mm_Horizontal,si
+1,C1,470uF 10V,"Capacitor electrolitico 470 uF 10 V (o 16 V), radial 8 mm, paso 3,5 mm",Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,si
+1,R1,100k,Resistencia 100 kOhm 1/4 W (marron-negro-amarillo),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,si
+1,R2,47k,Resistencia 47 kOhm 1/4 W (amarillo-violeta-naranja),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,si
+1,R3,47k,Resistencia 47 kOhm D0-RST: NO MONTAR (el firmware no la usa),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,NO (opcional)
+2,R4 R5,220,Resistencia 220 Ohm 1/4 W (rojo-rojo-marron),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,si
+1,J6,LED RGB,Conector JST-XH 3 pines vertical (B3B-XH-A) - LED RGB catodo comun,Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical,si
+2,R6 R7,1k,Resistencia 1 kOhm 1/4 W (marron-negro-rojo),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,si
+1,Q2,2N2222A,"Transistor NPN 2N2222A (PN2222A) TO-92, patas E-B-C",Package_TO_SOT_THT:TO-92_Inline_Wide,si
+1,J2,LCD I2C,Conector JST-XH 4 pines vertical (B4B-XH-A) - LCD 16x2 I2C,Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical,si
+1,J3,CONFIRMAR,Conector JST-XH 2 pines vertical (B2B-XH-A) - boton CONFIRMAR,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,si
+1,J4,DIA,Conector JST-XH 2 pines vertical (B2B-XH-A) - boton DIA,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,si
+1,J5,HORA,Conector JST-XH 2 pines vertical (B2B-XH-A) - boton HORA,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,si
+1,R8,10k,Resistencia 10 kOhm 1/4 W (marron-negro-naranja),Resistor_THT:R_Axial_DIN0207_L6.3mm_D2.5mm_P7.62mm_Horizontal,si
+1,Q1,2N2222A,Transistor NPN 2N2222A (o BC337 girado: ver LEEME) TO-92,Package_TO_SOT_THT:TO-92_Inline_Wide,si
+1,D2,1N4148,Diodo 1N4148 (proteccion del transistor del buzzer),Diode_THT:D_DO-35_SOD27_P7.62mm_Horizontal,si
+1,JP1,BZ+,"Tira macho 1x3 paso 2,54 mm + 1 jumper (puente)",Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,si
+1,JP2,BZ-,"Tira macho 1x3 paso 2,54 mm + 1 jumper (puente)",Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical,si
+1,BZ1,Buzzer 5V,"Buzzer activo 5 V, 12 mm, paso 7,6 mm (en placa) - el MISMO buzzer va aca o en J7, no en los dos",Buzzer_Beeper:Buzzer_12x9.5RM7.6,si
+1,J7,BUZZER,Conector JST-XH 2 pines vertical (B2B-XH-A) - buzzer con cable,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,si
+1,TP1,5V,Punto de prueba (pad 2 mm),TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,si
+1,TP2,3V3,Punto de prueba (pad 2 mm),TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,si
+1,TP3,GND,Punto de prueba (pad 2 mm),TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,si
+1,TP4,A0,Punto de prueba (pad 2 mm),TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,si
+1,TP5,D5,Punto de prueba (pad 2 mm),TestPoint:TestPoint_THTPad_D2.0mm_Drill1.0mm,si
+
+Cantidad,Para,Extra (no es huella),,,Estado
+2,U1,"Tira hembra 1x8 paso 2,54 mm (zocalo de la D1 mini)",,,comprar
+1,U1,"Tira macho 1x8 paso 2,54 mm x2 (si tu D1 mini no trae patas)",,,segun tu placa
+2,"JP1, JP2","Jumper (puente) paso 2,54 mm",,,comprar
+5,"J1, J3, J4, J5, J7",Ficha hembra JST-XH 2 vias (XHP-2) con cable armado,,,comprar
+1,J6,Ficha hembra JST-XH 3 vias (XHP-3) con cable armado,,,comprar
+1,J2,Ficha hembra JST-XH 4 vias (XHP-4) con cable armado,,,comprar
+4,H1-H4,Tornillo M3 + separador (largo segun la bandeja),,,comprar
+1,via J2,LCD 16x2 con modulo I2C PCF8574 (0x27),,,ya lo tenes
+1,via J6,LED RGB 5 mm de catodo comun,,,ya lo tenes
+3,"via J3, J4, J5","Pulsador (CONFIRMAR, DIA, HORA)",,,ya los tenes
+1,via J1,Portapilas 3 x AA,,,ya lo tenes

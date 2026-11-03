@@ -1,0 +1,22 @@
+componente,url,debe_contener,cantidad_por_unidad,nota
+D1 mini (ya verificada por el dueño),https://articulo.mercadolibre.com.ar/MLA-685143455-_JM,d1 mini|esp8266,1,"Duaitek; el dueño vio $ 9.247,07 el 03/11/2026"
+LCD 16x2 con I2C (Duaitek),https://articulo.mercadolibre.com.ar/MLA-671465994-display-lcd-16x2-1602-azul-c-i2c-serie-arduino-pic-arm-_JM,16x2|i2c,1,mismo vendedor que la D1 mini: junta el envío
+LCD 16x2 con I2C (TodoMicro),https://www.todomicro.com.ar/444-display-lcd-1602-con-modulo-i2c.html,1602|i2c,1,alternativa
+LCD 16x2 con I2C (Hobbytronica),https://articulo.mercadolibre.com.ar/MLA-1138368343-display-lcd-1602-i2c-serie-backlight-azul-16x2-hobbytronica-_JM,1602|i2c,1,segunda fuente para corroborar
+Impresora 3D Creality Ender 3 V3 SE,https://www.mercadolibre.com.ar/p/MLA35142061,ender|v3 se,1 (herramienta),para amortizar la carcasa
+Filamento PLA 1 kg Grilon3,https://www.mercadolibre.com.ar/filamento-3d-grilon3-pla-de-175mm-y-1kg-amarillo/p/MLA10895578,pla|1kg,230 g,el color cambia el precio
+Filamento PLA 1 kg Hellbot (Kimera 3D),https://kimera3d.com.ar/tienda/filamento-3d-pla-hellbot-1kg-175mm-verde/,pla|1kg,230 g,segunda fuente
+Buzzer activo 5 V 12 mm,https://articulo.mercadolibre.com.ar/MLA-727147477-buzzer-5v-4-a-7v-activo-con-oscilador-85db-diametro-_JM,buzzer|activo,1,ver si es por unidad o pack
+Buzzer activo 5 V (pack),https://articulo.mercadolibre.com.ar/MLA-797691526-buzzer-5v-4-a-7v-activo-con-oscilador-85db-diametro-x-20-_JM,buzzer|activo,1,ver cuántas unidades trae
+Buzzer activo 3-24 V (TodoMicro),https://www.todomicro.com.ar/581-buzzer-3-24v-continuo.html,buzzer,1,ojo con el diámetro: la carcasa es para 12 mm
+Pilas AA alcalinas Duracell x14,https://www.mercadolibre.com.ar/pilas-aa-alcalinas-duracell-blister-14-unidades/p/MLA26786552,aa|duracell,3,dividir por 14 y multiplicar por 3
+Portapilas 3 AA con cables (sin llave),https://articulo.mercadolibre.com.ar/MLA-726586889-portapila-3-aa-porta-pila-triple-con-cables-_JM,3|aa,1,para la variante sin llave
+Placa perforada 5x7 FR4 doble faz (Proto Ptec),https://articulo.mercadolibre.com.ar/MLA-1729680122-placa-experimental-pcb-perforada-5x7-doble-fr4-proto-ptec-_JM,5x7,1,
+Placa perforada 5x7 doble faz (Emaker),https://articulo.mercadolibre.com.ar/MLA-1142772331-placa-plaqueta-experimental-universal-doble-faz-5x7cm-emaker-_JM,5x7,1,segunda fuente
+Pulsadores 6x6x7 pack x10 (Candy-HO),https://candy-ho.com/producto/10-x-push-button-boton-pulsador-tact-switch-6x6x7mm-arduino/,6x6,3,
+Pulsadores 6x6x10 pack x10 (Candy-HO),https://candy-ho.com/producto/10-x-push-button-boton-pulsador-tact-switch-6x6x10mm-arduino/,6x6,3,otra altura
+LED RGB 5 mm cátodo común (PatagoniaTec),https://compras.patagoniatec.com/productos/led-rgb-5mm-catodo-comun-4-patas-alto-brillo,rgb|catodo,1,
+Pastillero semanal 7 días (solución 3),https://www.mercadolibre.com.ar/pastillero-semanal-7-dias-portatil-compacto-organizador-color-negro/p/MLA28540653,pastillero|7,1,
+Botón arcade 30 mm con LED (solución 4),https://articulo.mercadolibre.com.ar/MLA-1151947628-boton-pulsador-arcade-con-luz-led-30mm-colores-premium-hobb-_JM,arcade|30,1,
+Botón arcade 30 mm con LED genérico (solución 4),https://articulo.mercadolibre.com.ar/MLA-743256810-boton-pulsador-arcade-led-generico-30mm-luz-_JM,arcade|30,1,segunda fuente
+Multímetro DT830D (herramienta),https://www.todomicro.com.ar/multimetros/1328-multimetro-digital-dt830d-con-buzzer.html,dt830,1 (herramienta),

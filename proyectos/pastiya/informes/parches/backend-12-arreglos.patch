@@ -1,0 +1,825 @@
+diff --git a/src/app.ts b/src/app.ts
+index 29ce833..5ba9f60 100644
+--- a/src/app.ts
++++ b/src/app.ts
+@@ -50,7 +50,9 @@ export async function buildApp({
+     // El webhook de WhatsApp valida la firma sobre el body crudo (spec §8): su plugin
+     // registra un parser propio, encapsulado, sin tocar el resto de las rutas.
+     bodyLimit: 1_048_576,
+-    trustProxy: true,
++    // Solo cloudflared (en esta misma PC) puede decir de que IP viene el pedido: un
++    // X-Forwarded-For de afuera ya no elige la clave del rate limit por IP.
++    trustProxy: 'loopback',
+   });
+ 
+   // El request_id viaja tambien en la respuesta: sirve para correlacionar un
+diff --git a/src/modules/admin/repository.ts b/src/modules/admin/repository.ts
+index 09b5e87..2adb2da 100644
+--- a/src/modules/admin/repository.ts
++++ b/src/modules/admin/repository.ts
+@@ -288,34 +288,45 @@ export class AdminRepository {
+     },
+   ): Promise<Record<string, number>> {
+     const before = (d: number) => new Date(now.getTime() - d * DAY_MS);
+-    const [events, occurrences, inboundRaw, nonces, pairings] = await Promise.all([
+-      this.#db.deviceEvent.deleteMany({
+-        where: { receivedAt: { lt: before(days.events) }, processedAt: { not: null } },
+-      }),
+-      this.#db.alarmOccurrence.deleteMany({
+-        where: {
+-          scheduledFor: { lt: before(days.occurrences) },
+-          state: { in: ['confirmed', 'confirmed_late', 'missed', 'unknown'] },
+-        },
+-      }),
+-      this.#db.inboundMessage.updateMany({
+-        where: {
+-          receivedAt: { lt: before(days.inboundRaw) },
+-          NOT: { raw: { equals: Prisma.DbNull } },
+-        },
+-        data: { raw: Prisma.DbNull },
+-      }),
+-      this.#db.deviceNonce.deleteMany({ where: { seenAt: { lt: before(days.nonces) } } }),
+-      this.#db.pairing.deleteMany({
+-        where: { status: { not: 'pending' }, updatedAt: { lt: before(30) } },
+-      }),
+-    ]);
++    const [events, occurrences, inboundRaw, nonces, pairings, notifications, inboundRows] =
++      await Promise.all([
++        this.#db.deviceEvent.deleteMany({
++          where: { receivedAt: { lt: before(days.events) }, processedAt: { not: null } },
++        }),
++        this.#db.alarmOccurrence.deleteMany({
++          where: {
++            scheduledFor: { lt: before(days.occurrences) },
++            state: { in: ['confirmed', 'confirmed_late', 'missed', 'unknown'] },
++          },
++        }),
++        this.#db.inboundMessage.updateMany({
++          where: {
++            receivedAt: { lt: before(days.inboundRaw) },
++            NOT: { raw: { equals: Prisma.DbNull } },
++          },
++          data: { raw: Prisma.DbNull },
++        }),
++        this.#db.deviceNonce.deleteMany({ where: { seenAt: { lt: before(days.nonces) } } }),
++        this.#db.pairing.deleteMany({
++          where: { status: { not: 'pending' }, updatedAt: { lt: before(30) } },
++        }),
++        // El texto congelado nombra pastilla y hora (dato de salud): mismo plazo que las tomas.
++        this.#db.notification.deleteMany({
++          where: { createdAt: { lt: before(days.occurrences) }, deliveryStatus: { not: 'queued' } },
++        }),
++        // Sin `raw` la fila ya no sirve: el dedupe y el tope por hora miran minutos u horas.
++        this.#db.inboundMessage.deleteMany({
++          where: { receivedAt: { lt: before(days.occurrences) } },
++        }),
++      ]);
+     return {
+       device_event: events.count,
+       alarm_occurrence: occurrences.count,
+       inbound_message_raw: inboundRaw.count,
+       device_nonce: nonces.count,
+       pairing: pairings.count,
++      notification: notifications.count,
++      inbound_message: inboundRows.count,
+     };
+   }
+ }
+diff --git a/src/modules/admin/routes.ts b/src/modules/admin/routes.ts
+index c5d87ef..814786c 100644
+--- a/src/modules/admin/routes.ts
++++ b/src/modules/admin/routes.ts
+@@ -76,6 +76,13 @@ export const adminRoutes: FastifyPluginAsync<AdminRoutesOptions> = async (fastif
+     },
+   );
+ 
++  // El panel no sale por el tunel: se usa desde 127.0.0.1 (simulador, PowerShell). Cloudflare
++  // agrega `cf-connecting-ip` a todo lo que pasa por el (inferencia: confirmarlo en el log).
++  fastify.addHook('onRequest', async (request) => {
++    if (request.headers['cf-connecting-ip'] !== undefined) {
++      throw new NotFoundError(texts.errors.notFound);
++    }
++  });
+   fastify.addHook('onRequest', ipRateLimitHook(limiter, 'admin'));
+   fastify.addHook('onRequest', async (request) => {
+     if (!tokenMatches(token, request.headers.authorization)) {
+diff --git a/src/modules/channels/inbound.ts b/src/modules/channels/inbound.ts
+index e8ff1a8..1a54555 100644
+--- a/src/modules/channels/inbound.ts
++++ b/src/modules/channels/inbound.ts
+@@ -1,3 +1,5 @@
++import { Buffer } from 'node:buffer';
++import { timingSafeEqual } from 'node:crypto';
+ import type { FastifyPluginAsync } from 'fastify';
+ import type { Config } from '../../config.js';
+ import { UnauthorizedError } from '../../shared/errors.js';
+@@ -11,7 +13,7 @@ import {
+   WEBHOOK_RATE_LIMIT_MAX,
+ } from '../../shared/rate-limit.js';
+ import { recordAndEnqueueInbound, type ConversationDeps } from '../conversation/service.js';
+-import type { NormalizedInbound } from './adapter.js';
++import { ChannelSendError, type NormalizedInbound } from './adapter.js';
+ import type { ChannelRegistry } from './registry.js';
+ import type { TelegramAdapter } from './telegram/adapter.js';
+ 
+@@ -54,6 +56,16 @@ export interface InboundRoutesOptions extends InboundDeps {
+  * secreto configurado, registra, encola y responde 200.
+  */
+ export const inboundRoutes: FastifyPluginAsync<InboundRoutesOptions> = async (fastify, options) => {
++  const telegram = options.config.channel.telegram;
++  // Con polling nadie tiene que postear aca; sin secreto, cualquiera que llegue al puerto
++  // (tunel o red local) se haria pasar por Telegram. En los dos casos la ruta no existe.
++  if (telegram.polling || telegram.webhookSecret === undefined) {
++    options.logger.info(
++      'webhook de Telegram no registrado (polling o sin TELEGRAM_WEBHOOK_SECRET)',
++    );
++    return;
++  }
++  const expected = Buffer.from(telegram.webhookSecret);
+   fastify.addHook(
+     'onRequest',
+     ipRateLimitHook(
+@@ -67,13 +79,11 @@ export const inboundRoutes: FastifyPluginAsync<InboundRoutesOptions> = async (fa
+   );
+ 
+   fastify.post('/webhooks/telegram', { bodyLimit: 256 * 1024 }, async (request, reply) => {
+-    const expected = options.config.channel.telegram.webhookSecret;
+-    if (expected !== undefined) {
+-      const received = request.headers['x-telegram-bot-api-secret-token'];
+-      if (received !== expected) {
+-        request.log.warn('webhook de Telegram con secret_token invalido');
+-        throw new UnauthorizedError('No autorizado', { reason: 'bad_webhook_secret' });
+-      }
++    const header = request.headers['x-telegram-bot-api-secret-token'];
++    const received = Buffer.from(typeof header === 'string' ? header : '');
++    if (received.length !== expected.length || !timingSafeEqual(received, expected)) {
++      request.log.warn('webhook de Telegram con secret_token invalido');
++      throw new UnauthorizedError('No autorizado', { reason: 'bad_webhook_secret' });
+     }
+ 
+     if (!options.registry.has('telegram')) {
+@@ -94,7 +104,16 @@ export const inboundRoutes: FastifyPluginAsync<InboundRoutesOptions> = async (fa
+  * una funcion para frenarlo. Si Telegram tiene un webhook registrado, getUpdates
+  * falla: hay que borrarlo antes (`npm run telegram:webhook -- delete`).
+  */
+-export function startTelegramPolling(deps: InboundDeps, adapter: TelegramAdapter): () => void {
++/** Lo que `/ready` mira del polling: un 409 dice que otro proceso lee el mismo bot. */
++export interface PollingHealth {
++  conflictAt: Date | null;
++}
++
++export function startTelegramPolling(
++  deps: InboundDeps,
++  adapter: TelegramAdapter,
++  health?: PollingHealth,
++): () => void {
+   let stopped = false;
+   let offset = 0;
+ 
+@@ -102,14 +121,24 @@ export function startTelegramPolling(deps: InboundDeps, adapter: TelegramAdapter
+     while (!stopped) {
+       try {
+         const updates = await adapter.getUpdates(offset);
++        if (health !== undefined) health.conflictAt = null;
+         for (const update of updates) {
+-          offset = update.update_id + 1;
+           for (const message of adapter.parseInbound(update)) {
+             await recordInbound(deps, message);
+           }
++          // Se confirma recien guardado: si la base fallo, Telegram lo vuelve a entregar y el
++          // dedupe por (canal, chat, mensaje) evita procesarlo dos veces (ADR 0015).
++          offset = update.update_id + 1;
+         }
+       } catch (error) {
+-        deps.logger.warn({ err: error }, 'polling de Telegram fallo; se reintenta en 5 s');
++        if (error instanceof ChannelSendError && error.context['error_code'] === 409) {
++          if (health !== undefined) health.conflictAt = deps.conversation.clock.now();
++          deps.logger.error(
++            'Telegram respondio 409: OTRO servidor esta leyendo este bot (o hay un webhook). Apaga uno.',
++          );
++        } else {
++          deps.logger.warn({ err: error }, 'polling de Telegram fallo; se reintenta en 5 s');
++        }
+         await new Promise((resolve) => setTimeout(resolve, 5_000));
+       }
+     }
+diff --git a/src/modules/channels/telegram/adapter.ts b/src/modules/channels/telegram/adapter.ts
+index 1ec3dfa..86998b7 100644
+--- a/src/modules/channels/telegram/adapter.ts
++++ b/src/modules/channels/telegram/adapter.ts
+@@ -191,6 +191,21 @@ export class TelegramAdapter implements ChannelAdapter {
+     ];
+   }
+ 
++  /**
++   * Responde el toque de un boton (Bot API: sin `answerCallbackQuery` el boton queda
++   * "cargando" y la persona vuelve a tocar). Cosmetico: un error solo se loguea.
++   */
++  async acknowledge(message: NormalizedInbound): Promise<void> {
++    if (message.kind !== 'button' || !message.externalMessageId.startsWith('cb:')) return;
++    try {
++      await this.call<boolean>('answerCallbackQuery', {
++        callback_query_id: message.externalMessageId.slice('cb:'.length),
++      });
++    } catch (error) {
++      this.#logger.debug({ err: error }, 'no se pudo responder el boton');
++    }
++  }
++
+   /** Registra el webhook en Telegram. `secretToken` viaja despues en cada POST. */
+   /**
+    * "escribiendo..." mientras se transcribe o interpreta: Telegram lo muestra 5 s por
+diff --git a/src/modules/conversation/commands.ts b/src/modules/conversation/commands.ts
+index 753643d..3b22356 100644
+--- a/src/modules/conversation/commands.ts
++++ b/src/modules/conversation/commands.ts
+@@ -329,27 +329,26 @@ async function unlink(
+     replies.push({ kind: 'text', text: texts.bot.switched({ code: remaining.deviceCode }) });
+   }
+ 
+-  // Aviso de cortesia a la otra persona: solo con consentimiento y sin BAJA (spec §8).
+-  const notices: { link: LinkRef; text: string }[] = [];
++  // Aviso de cortesia a la otra persona (solo con consentimiento y sin BAJA, spec §8), por el
++  // outbox y en esta transaccion (ADR 0018): si el proceso se cae despues del commit, no se pierde.
++  let notices = 0;
+   for (const other of others) {
+     if (other.optinAt === null || !other.notificationsEnabled) continue;
+-    const row = await repo.findLinkById(other.id);
+-    if (row === null) continue;
+-    notices.push({
+-      link: {
+-        id: row.id,
+-        channel: row.channel,
+-        externalId: row.externalId,
+-        lastInboundAt: row.lastInboundAt,
+-      },
++    const id = await deps.outbox.enqueueDirect(ctx.tx, {
++      kind: 'optout_notice',
++      link: { id: other.id, channel: other.channel, deviceId: target.deviceId },
++      dedupeKey: `unlink:${target.id}:${other.id}`,
+       text: texts.bot.unlinkNotice({ code: target.deviceCode }),
++      ttlSeconds: 12 * 60 * 60,
++      now,
+     });
++    if (id !== null) notices += 1;
+   }
+   deps.logger.info(
+-    { device_code: target.deviceCode, link_id: target.id, notices: notices.length },
++    { device_code: target.deviceCode, link_id: target.id, notices },
+     'link desvinculado desde el chat',
+   );
+-  return { replies, deletedLinkId: target.id, notices };
++  return { replies, deletedLinkId: target.id };
+ }
+ 
+ // --- alarmas ----------------------------------------------------------------------------
+diff --git a/src/modules/conversation/repository.ts b/src/modules/conversation/repository.ts
+index 5febaa2..953e6ff 100644
+--- a/src/modules/conversation/repository.ts
++++ b/src/modules/conversation/repository.ts
+@@ -437,6 +437,17 @@ export class PrismaConversationRepository implements ConversationRepository {
+         };
+   }
+ 
++  /** Cierra los pairings pendientes ya vencidos y devuelve a quien avisar (job draft-expiry). */
++  async expireOverduePairings(
++    now: Date,
++  ): Promise<Array<{ channel: ChannelName; externalId: string }>> {
++    return this.#db.$queryRaw<Array<{ channel: ChannelName; externalId: string }>>`
++      UPDATE "pairing" SET "status" = 'expired', "updated_at" = ${now}
++      WHERE "status" = 'pending' AND "expires_at" <= ${now}
++      RETURNING "channel"::text AS "channel", "external_id" AS "externalId"
++    `;
++  }
++
+   async expirePairings(deviceId: string, now: Date): Promise<number> {
+     const result = await this.#db.pairing.updateMany({
+       where: { deviceId, status: 'pending', expiresAt: { lte: now } },
+diff --git a/src/modules/conversation/service.ts b/src/modules/conversation/service.ts
+index d540a8c..67822d4 100644
+--- a/src/modules/conversation/service.ts
++++ b/src/modules/conversation/service.ts
+@@ -27,6 +27,7 @@ import type { ChannelRegistry } from '../channels/registry.js';
+ import type { DeviceRecord } from '../devices/repository.js';
+ import { PrismaDeviceRepository } from '../devices/repository.js';
+ import { tagForChat, type Outbox } from '../notifications/outbox.js';
++import { PrismaOccurrenceRepository } from '../occurrences/repository.js';
+ import type { OccurrenceDeps } from '../occurrences/service.js';
+ import { executeCommand, type CommandOutcome } from './commands.js';
+ import { needsInterpretation, reduce } from './reducer.js';
+@@ -204,8 +205,10 @@ export async function processInboundMessage(
+     capped: false,
+   };
+   // Leido + "escribiendo..." mientras se transcribe o interpreta: la persona sabe que algo pasa.
++  // Sin vinculo o sin "Acepto", el audio no sale a Groq (datos de salud, spec §9).
++  const audioAllowed = link !== null && link.optinAt !== null;
+   const slow =
+-    message.kind === 'audio' ||
++    (message.kind === 'audio' && audioAllowed) ||
+     (message.kind === 'text' &&
+       needsInterpretation(ctx, preState, { kind: 'text', text: message.text ?? '' }));
+   await adapter.acknowledge?.(message, { typing: slow });
+@@ -213,7 +216,10 @@ export async function processInboundMessage(
+   const stopTyping = slow ? adapter.startTyping?.(message) : undefined;
+   let enriched: ReducerEvent;
+   try {
+-    const event = await toReducerEvent(deps, adapter, message, usage, log);
++    const event: ReducerEvent =
++      message.kind === 'audio' && !audioAllowed
++        ? { kind: 'audio_failed' }
++        : await toReducerEvent(deps, adapter, message, usage, log);
+     enriched = await enrich(deps, ctx, preState, event, alarms, usage, log);
+   } finally {
+     stopTyping?.();
+@@ -625,8 +631,23 @@ export async function confirmPairingOnButton(
+     ttlSeconds: 12 * 60 * 60,
+     now: at,
+   });
++  // Quien ya estaba se entera, por el outbox y en esta transaccion: el codigo esta en la caja y
++  // el bot pide "apreta CONFIRMAR" seguido, asi que un vinculo ajeno no tiene que pasar callado.
++  const others = (await new PrismaOccurrenceRepository(tx).listLinks(device.id)).filter(
++    (l) => l.id !== link.id && l.optinAt !== null && l.notificationsEnabled,
++  );
++  for (const other of others) {
++    await deps.outbox.enqueueDirect(tx, {
++      kind: 'optout_notice',
++      link: { id: other.id, channel: other.channel, deviceId: device.id },
++      dedupeKey: `linked:${link.id}:${other.id}`,
++      text: texts.bot.linkNotice({ code: device.deviceCode, role: link.role }),
++      ttlSeconds: 12 * 60 * 60,
++      now: at,
++    });
++  }
+   deps.logger.info(
+-    { device_code: device.deviceCode, link_id: link.id, role: link.role },
++    { device_code: device.deviceCode, link_id: link.id, role: link.role, notified: others.length },
+     'pastillero vinculado por boton',
+   );
+   return true;
+@@ -634,6 +655,24 @@ export async function confirmPairingOnButton(
+ 
+ // --- Job draft-expiry (spec §10) ---------------------------------------------------------------
+ 
++/** Vinculaciones que vencieron sin boton: se cierran y se avisa (texto `pairingExpired`). */
++export async function notifyExpiredPairings(deps: ConversationDeps): Promise<number> {
++  const now = deps.clock.now();
++  const expired = await new PrismaConversationRepository(deps.prisma).expireOverduePairings(now);
++  for (const pairing of expired) {
++    if (!deps.registry.has(pairing.channel)) continue;
++    // Sin link todavia: no hay fila de outbox posible. Es un aviso de cortesia, a lo sumo una vez.
++    await sendReplies(
++      deps.registry.get(pairing.channel),
++      { id: 'pairing', channel: pairing.channel, externalId: pairing.externalId },
++      [{ kind: 'text', text: texts.bot.pairingExpired }],
++      deps.logger,
++    );
++  }
++  if (expired.length > 0) deps.logger.info({ expired: expired.length }, 'vinculaciones vencidas');
++  return expired.length;
++}
++
+ export async function expireDrafts(deps: ConversationDeps): Promise<number> {
+   const now = deps.clock.now();
+   const repo = new PrismaConversationRepository(deps.prisma);
+diff --git a/src/modules/devices/events.ts b/src/modules/devices/events.ts
+index 0e0af3a..a2d3408 100644
+--- a/src/modules/devices/events.ts
++++ b/src/modules/devices/events.ts
+@@ -236,6 +236,7 @@ export async function handleEventsBatch(
+       receivedAt: deps.clock.now(),
+     });
+     if (!inserted) {
++      await warnIfIdReused(deps, device, event);
+       metrics.increment('device_events.duplicate');
+       duplicates.push(event.id);
+       continue;
+@@ -265,6 +266,37 @@ export async function handleEventsBatch(
+   };
+ }
+ 
++/**
++ * Mismo `event_id` con otro contenido: el pastillero repitio su contador `boot` (flash
++ * borrada o reformateada) y el evento real se descartaria en silencio como duplicado.
++ */
++async function warnIfIdReused(
++  deps: EventsDeps,
++  device: DeviceRecord,
++  event: EventEnvelope,
++): Promise<void> {
++  const stored = await deps.prisma.deviceEvent.findUnique({
++    where: { eventId: event.id },
++    select: { deviceId: true, type: true, deviceTs: true },
++  });
++  if (stored === null) return;
++  const same =
++    stored.deviceId === device.id &&
++    stored.type === event.type &&
++    stored.deviceTs.getTime() === fromUnixSeconds(event.ts).getTime();
++  if (same) return;
++  metrics.increment('device_events.id_reused');
++  deps.logger.error(
++    {
++      device_code: device.deviceCode,
++      event_id: event.id,
++      stored_type: stored.type,
++      type: event.type,
++    },
++    'event_id repetido con otro contenido: el evento NO se aplico (se reinicio el contador boot?)',
++  );
++}
++
+ // --- tx2: procesar un evento ya guardado ---------------------------------------
+ 
+ export type ProcessOutcome =
+diff --git a/src/modules/notifications/outbox.ts b/src/modules/notifications/outbox.ts
+index 7e1fdbf..e1e0e6b 100644
+--- a/src/modules/notifications/outbox.ts
++++ b/src/modules/notifications/outbox.ts
+@@ -99,8 +99,15 @@ export function tagForChat(
+   return texts.deviceTag({ code: recipient.deviceCode, text });
+ }
+ 
++/** Plantilla de WhatsApp de cada envio directo; `optout_notice` sirve tambien para avisos de vinculo. */
++const DIRECT_TEMPLATES = {
++  consent: 'pastillero_consentimiento',
++  welcome: 'pastillero_bienvenida',
++  optout_notice: 'pastillero_baja_titular',
++} as const;
++
+ export interface DirectInput {
+-  readonly kind: 'consent' | 'welcome';
++  readonly kind: keyof typeof DIRECT_TEMPLATES;
+   readonly link: {
+     readonly id: string;
+     readonly channel: 'telegram' | 'whatsapp' | 'fake';
+@@ -227,8 +234,7 @@ export function createOutbox(jobs: JobQueue): Outbox {
+           linkId: input.link.id,
+           occurrenceId: null,
+           channel: input.link.channel,
+-          templateName:
+-            input.kind === 'consent' ? 'pastillero_consentimiento' : 'pastillero_bienvenida',
++          templateName: DIRECT_TEMPLATES[input.kind],
+           payload: {
+             text: input.text,
+             vars: {},
+diff --git a/src/modules/notifications/sender.ts b/src/modules/notifications/sender.ts
+index 3e920c2..f45c193 100644
+--- a/src/modules/notifications/sender.ts
++++ b/src/modules/notifications/sender.ts
+@@ -1,5 +1,6 @@
+ import type { PrismaClient } from '@prisma/client';
+ import type { DomainEventPublisher } from '../../shared/events.js';
++import type { JobQueue } from '../../shared/jobs.js';
+ import type { Logger } from '../../shared/logger.js';
+ import type { Clock } from '../../shared/time.js';
+ import { metrics } from '../../shared/metrics.js';
+@@ -20,6 +21,8 @@ import type { OutboundTemplate, SendResult } from '../channels/adapter.js';
+  */
+ 
+ export const MAX_SEND_ATTEMPTS = 5;
++/** Despues de los reintentos rapidos de pg-boss: uno cada 5 min mientras el aviso siga vigente. */
++export const LATE_RETRY_S = 300;
+ 
+ export interface SenderDeps {
+   readonly prisma: PrismaClient;
+@@ -27,6 +30,8 @@ export interface SenderDeps {
+   readonly clock: Clock;
+   readonly logger: Logger;
+   readonly events: DomainEventPublisher;
++  /** Con esto, un error de red no se rinde a los 5 intentos: sigue hasta que venza el TTL. */
++  readonly jobs?: Pick<JobQueue, 'send'>;
+ }
+ 
+ export type SendOutcome = 'sent' | 'skipped' | 'expired' | 'retry' | 'failed';
+@@ -83,7 +88,10 @@ export async function sendNotification(
+   } catch (error) {
+     const retryable = error instanceof ChannelSendError ? error.retryable : true;
+     const message = error instanceof Error ? error.message : String(error);
+-    const final = isFinalAttempt(attempts, retryable);
++    const stillValid = deps.clock.now().getTime() + LATE_RETRY_S * 1000 < expiresAt;
++    const lateRetry =
++      retryable && attempts >= MAX_SEND_ATTEMPTS && stillValid && deps.jobs !== undefined;
++    const final = isFinalAttempt(attempts, retryable) && !lateRetry;
+ 
+     await repo.markAttemptFailed(notificationId, attempts, message, final);
+ 
+@@ -105,6 +113,21 @@ export async function sendNotification(
+       return 'failed';
+     }
+ 
++    if (lateRetry) {
++      // pg-boss ya no reintenta este job (retryLimit 4): se encola otro, sin perder el aviso.
++      await deps.jobs?.send(
++        'notification-sender',
++        { notificationId },
++        { startAfterS: LATE_RETRY_S, singletonKey: `notification:${notificationId}:${attempts}` },
++      );
++      log.warn(
++        { kind: notification.kind, attempts },
++        `envio fallo; otro intento en 5 min: ${message}`,
++      );
++      metrics.increment('notifications.retry');
++      return 'retry';
++    }
++
+     log.warn({ kind: notification.kind, attempts }, `envio fallo, pg-boss reintenta: ${message}`);
+     metrics.increment('notifications.retry');
+     // Se relanza para que pg-boss aplique su backoff y lo vuelva a intentar.
+diff --git a/src/modules/watchdog/jobs.ts b/src/modules/watchdog/jobs.ts
+index 49a051a..a0d5fc9 100644
+--- a/src/modules/watchdog/jobs.ts
++++ b/src/modules/watchdog/jobs.ts
+@@ -16,6 +16,7 @@ import {
+ } from '../occurrences/service.js';
+ import {
+   expireDrafts,
++  notifyExpiredPairings,
+   processInboundMessage,
+   type ConversationDeps,
+ } from '../conversation/service.js';
+@@ -80,7 +81,7 @@ export async function registerWorkers(deps: WorkerDeps): Promise<void> {
+ 
+   await jobs.work('notification-sender', async ({ notificationId }) => {
+     await sendNotification(
+-      { prisma, registry: deps.registry, clock: deps.clock, logger, events: deps.events },
++      { prisma, registry: deps.registry, clock: deps.clock, logger, events: deps.events, jobs },
+       notificationId,
+     );
+   });
+@@ -95,6 +96,7 @@ export async function registerWorkers(deps: WorkerDeps): Promise<void> {
+ 
+   await jobs.work('draft-expiry', async () => {
+     await expireDrafts(deps.conversation);
++    await notifyExpiredPairings(deps.conversation);
+   });
+ 
+   const ops = {
+diff --git a/src/server.ts b/src/server.ts
+index f924fbb..4d1d51a 100644
+--- a/src/server.ts
++++ b/src/server.ts
+@@ -1,7 +1,7 @@
+ import { buildApp } from './app.js';
+ import { ConfigError, loadConfig } from './config.js';
+ import { createAiClients } from './modules/ai/index.js';
+-import { startTelegramPolling } from './modules/channels/inbound.js';
++import { startTelegramPolling, type PollingHealth } from './modules/channels/inbound.js';
+ import { confirmPairingOnButton, type ConversationDeps } from './modules/conversation/service.js';
+ import { createChannelRegistry } from './modules/channels/registry.js';
+ import type { TelegramAdapter } from './modules/channels/telegram/adapter.js';
+@@ -90,10 +90,18 @@ async function main(): Promise<void> {
+   };
+ 
+   const jobsProbe: ReadinessProbe = { name: 'jobs', check: () => jobs.isHealthy() };
++  const telegramHealth: PollingHealth = { conflictAt: null };
++  const telegramProbe: ReadinessProbe = {
++    name: 'telegram',
++    check: () =>
++      telegramHealth.conflictAt === null
++        ? Promise.resolve()
++        : Promise.reject(new Error('otro servidor lee este bot (409 de getUpdates)')),
++  };
+   const app = await buildApp({
+     config,
+     logger,
+-    probes: [createDatabaseProbe(prisma), jobsProbe],
++    probes: [createDatabaseProbe(prisma), jobsProbe, telegramProbe],
+     devices: {
+       ...eventsDeps,
+       // Por Postgres, contando los nonces de la ventana (ADR 0023): vale con varias replicas.
+@@ -160,6 +168,7 @@ async function main(): Promise<void> {
+       stopPolling = startTelegramPolling(
+         { logger, conversation },
+         registry.get('telegram') as TelegramAdapter,
++        telegramHealth,
+       );
+       logger.info('Telegram en modo polling (solo desarrollo)');
+     }
+diff --git a/src/shared/rate-limit.ts b/src/shared/rate-limit.ts
+index b30bfe3..a83278a 100644
+--- a/src/shared/rate-limit.ts
++++ b/src/shared/rate-limit.ts
+@@ -17,6 +17,8 @@ export const DEVICE_RATE_LIMIT_WINDOW_MS = 10 * 60_000;
+ export const WEBHOOK_RATE_LIMIT_MAX = 300;
+ export const ADMIN_RATE_LIMIT_MAX = 60;
+ export const IP_RATE_LIMIT_WINDOW_MS = 60_000;
++/** Con mas claves que esto, `hit` limpia las viejas: el mapa no crece sin tope. */
++export const PRUNE_ABOVE_KEYS = 10_000;
+ 
+ export interface RateLimitDecision {
+   readonly allowed: boolean;
+@@ -42,6 +44,7 @@ export class SlidingWindowRateLimiter implements RateLimiter {
+   }
+ 
+   hit(key: string): RateLimitDecision {
++    if (this.#hits.size > PRUNE_ABOVE_KEYS) this.prune();
+     const now = this.#clock.now().getTime();
+     const cutoff = now - this.#windowMs;
+ 
+diff --git a/src/texts/es-AR.ts b/src/texts/es-AR.ts
+index 69b0810..9bab2fa 100644
+--- a/src/texts/es-AR.ts
++++ b/src/texts/es-AR.ts
+@@ -17,7 +17,7 @@ export interface PillTimeVars {
+ }
+ 
+ /** Version del texto de consentimiento: se guarda en `channel_link.optin_text_version`. */
+-export const CONSENT_TEXT_VERSION = '2026-09-v1';
++export const CONSENT_TEXT_VERSION = '2026-11-v2';
+ 
+ export const texts = {
+   errors: {
+@@ -83,7 +83,7 @@ export const texts = {
+       'La persona que toma las pastillas pidió no recibir más avisos del pastillero. Vos los seguís recibiendo.',
+     /** Igual a `bot.consent`; los botones son respuestas rapidas de la plantilla. */
+     pastillero_consentimiento:
+-      'Listo, el pastillero es tuyo. Para avisarte cuando suene y cuando se tome cada pastilla necesito guardar tu número, el código del pastillero y los horarios. Son datos de salud: se guardan cifrados, no se comparten con nadie y podés pedir que los borre cuando quieras.\n\n¿Aceptás?',
++      'Listo, el pastillero es tuyo. Para avisarte cuando suene y cuando se tome cada pastilla necesito guardar tu contacto, el código del pastillero y los horarios. Son datos de salud: quedan en la computadora de quien administra el pastillero, no se venden ni se publican, y podés pedir que los borre cuando quieras. Lo que me escribas o me mandes en audio lo procesa un servicio de inteligencia artificial de afuera (Google o Groq) para entenderlo.\n\n¿Aceptás?',
+   },
+ 
+   /** Alertas de operacion (job ops-report, spec §12): al contacto de operacion. */
+@@ -218,7 +218,7 @@ export const texts = {
+     pairingExpired:
+       'Pasaron los 10 minutos y no llegó el botón. Escribime el código de nuevo cuando lo tengas a mano.',
+     consent:
+-      'Listo, el pastillero es tuyo. Para avisarte cuando suene y cuando se tome cada pastilla necesito guardar tu número, el código del pastillero y los horarios. Son datos de salud: se guardan cifrados, no se comparten con nadie y podés pedir que los borre cuando quieras.\n\n¿Aceptás?',
++      'Listo, el pastillero es tuyo. Para avisarte cuando suene y cuando se tome cada pastilla necesito guardar tu contacto, el código del pastillero y los horarios. Son datos de salud: quedan en la computadora de quien administra el pastillero, no se venden ni se publican, y podés pedir que los borre cuando quieras. Lo que me escribas o me mandes en audio lo procesa un servicio de inteligencia artificial de afuera (Google o Groq) para entenderlo.\n\n¿Aceptás?',
+     consentAccept: 'Acepto',
+     consentReject: 'No acepto',
+     consentRejected:
+@@ -255,6 +255,15 @@ export const texts = {
+       `Bueno, seguís vinculado al pastillero ${code}.`,
+     unlinked: ({ code }: { readonly code: string }): string =>
+       `Listo, ya no estás vinculado al pastillero ${code}. Para volver a vincularte, mandame su código.`,
++    /** A quien ya estaba vinculado, cuando se suma otra persona con el boton. */
++    linkNotice: ({
++      code,
++      role,
++    }: {
++      readonly code: string;
++      readonly role: 'primary' | 'caregiver';
++    }): string =>
++      `Se sumó otra persona al pastillero ${code}, como ${role === 'primary' ? 'quien toma las pastillas' : 'cuidador'}. Va a recibir los avisos y puede cambiar los recordatorios. Si no sabés quién es, avisale a quien te dio el pastillero.`,
+     /** A la otra persona vinculada a ese pastillero. */
+     unlinkNotice: ({ code }: { readonly code: string }): string =>
+       `Una persona se desvinculó del pastillero ${code}. Vos seguís recibiendo sus avisos.`,
+diff --git a/tests/unit/review-proposals.test.ts b/tests/unit/review-proposals.test.ts
+new file mode 100644
+index 0000000..52c3bd8
+--- /dev/null
++++ b/tests/unit/review-proposals.test.ts
+@@ -0,0 +1,154 @@
++import { randomBytes } from 'node:crypto';
++import { pino } from 'pino';
++import { afterEach, describe, expect, it, vi } from 'vitest';
++import { buildApp } from '../../src/app.js';
++import { loadConfig, type Config } from '../../src/config.js';
++import type { NormalizedInbound } from '../../src/modules/channels/adapter.js';
++import { startTelegramPolling } from '../../src/modules/channels/inbound.js';
++import { createChannelRegistry } from '../../src/modules/channels/registry.js';
++import { TelegramAdapter } from '../../src/modules/channels/telegram/adapter.js';
++import type { ConversationDeps } from '../../src/modules/conversation/service.js';
++import { systemClock } from '../../src/shared/time.js';
++
++const silent = pino({ level: 'silent' });
++
++function config(env: NodeJS.ProcessEnv = {}): Config {
++  return loadConfig({
++    NODE_ENV: 'test',
++    DATABASE_URL: 'postgresql://user:pass@localhost:5432/pastillero?schema=public',
++    DEVICE_SECRET_KEK: randomBytes(32).toString('base64'),
++    CHANNEL: 'fake',
++    LLM_PROVIDER: 'fake',
++    STT_PROVIDER: 'fake',
++    ...env,
++  });
++}
++
++async function appWith(cfg: Config) {
++  return buildApp({
++    config: cfg,
++    logger: silent,
++    probes: [],
++    inbound: {
++      logger: silent,
++      config: cfg,
++      registry: createChannelRegistry(cfg, silent, systemClock),
++      conversation: { clock: systemClock } as unknown as ConversationDeps,
++    },
++  });
++}
++
++afterEach(() => {
++  vi.useRealTimers();
++});
++
++describe('P1: webhook de Telegram', () => {
++  it('con polling o sin secreto la ruta no existe (404)', async () => {
++    for (const env of [{ TELEGRAM_POLLING: 'true', TELEGRAM_WEBHOOK_SECRET: 'abc' }, {}]) {
++      const app = await appWith(config(env));
++      const res = await app.inject({ method: 'POST', url: '/webhooks/telegram', payload: {} });
++      expect(res.statusCode).toBe(404);
++      await app.close();
++    }
++  });
++
++  it('con secreto: header malo 401, header bueno pasa', async () => {
++    const app = await appWith(config({ TELEGRAM_WEBHOOK_SECRET: 'secreto-de-prueba' }));
++    const bad = await app.inject({
++      method: 'POST',
++      url: '/webhooks/telegram',
++      headers: { 'x-telegram-bot-api-secret-token': 'otro' },
++      payload: {},
++    });
++    expect(bad.statusCode).toBe(401);
++    const good = await app.inject({
++      method: 'POST',
++      url: '/webhooks/telegram',
++      headers: { 'x-telegram-bot-api-secret-token': 'secreto-de-prueba' },
++      payload: {},
++    });
++    expect(good.statusCode).toBe(200);
++    await app.close();
++  });
++});
++
++describe('P2: polling no pierde el mensaje si la base falla', () => {
++  it('no avanza el offset hasta guardar', async () => {
++    vi.useFakeTimers();
++    const offsets: number[] = [];
++    let stop: () => void = () => undefined;
++    const update = { update_id: 10 };
++    const message: NormalizedInbound = {
++      channel: 'telegram',
++      externalChatId: '1',
++      externalMessageId: '5',
++      externalId: '1',
++      kind: 'text',
++      text: 'hola',
++      timestamp: new Date(0),
++      raw: update,
++    };
++    const adapter = {
++      getUpdates: (offset: number) => {
++        offsets.push(offset);
++        if (offsets.length >= 3) {
++          stop();
++          return Promise.resolve([]);
++        }
++        return Promise.resolve([update]);
++      },
++      parseInbound: () => [message],
++    } as unknown as TelegramAdapter;
++    const transaction = vi
++      .fn()
++      .mockRejectedValueOnce(new Error('base caida'))
++      .mockResolvedValue({ duplicate: false, id: 'x' });
++    stop = startTelegramPolling(
++      {
++        logger: silent,
++        conversation: {
++          prisma: { $transaction: transaction },
++          clock: systemClock,
++        } as unknown as ConversationDeps,
++      },
++      adapter,
++    );
++    await vi.advanceTimersByTimeAsync(6_000);
++    expect(offsets).toEqual([0, 0, 11]);
++    expect(transaction).toHaveBeenCalledTimes(2);
++  });
++});
++
++describe('P7: Telegram responde el toque del boton', () => {
++  it('answerCallbackQuery solo para botones', async () => {
++    const calls: Array<{ url: string; body: unknown }> = [];
++    const adapter = new TelegramAdapter({
++      botToken: 't',
++      logger: silent,
++      fetchImpl: (input, init) => {
++        calls.push({
++          url: typeof input === 'string' ? input : input instanceof URL ? input.href : input.url,
++          body: typeof init?.body === 'string' ? JSON.parse(init.body) : null,
++        });
++        return Promise.resolve(new Response(JSON.stringify({ ok: true, result: true })));
++      },
++    });
++    const base = {
++      channel: 'telegram' as const,
++      externalChatId: '1',
++      externalId: '1',
++      timestamp: new Date(0),
++      raw: {},
++    };
++    await adapter.acknowledge({
++      ...base,
++      externalMessageId: 'cb:123',
++      kind: 'button',
++      payload: 'yes',
++    });
++    await adapter.acknowledge({ ...base, externalMessageId: '9', kind: 'text', text: 'hola' });
++    expect(calls).toHaveLength(1);
++    expect(calls[0]?.url).toContain('/answerCallbackQuery');
++    expect(calls[0]?.body).toEqual({ callback_query_id: '123' });
++  });
++});

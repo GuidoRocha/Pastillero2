@@ -1,0 +1,18 @@
+(version 1)
+# Reglas propias de PastiYa PCB v1 (ademas de las del proyecto).
+(rule "pistas de potencia >= 0,8 mm"
+    (condition "A.NetClass == 'Power'")
+    (constraint track_width (min 0.8mm)))
+(rule "pistas de corriente media >= 0,5 mm"
+    (condition "A.NetClass == 'Medio'")
+    (constraint track_width (min 0.5mm)))
+(rule "senales >= 0,4 mm"
+    (condition "A.Type == 'track'")
+    (constraint track_width (min 0.4mm)))
+(rule "rayos termicos en el plano de arriba"
+    (layer F.Cu)
+    (constraint min_resolved_spokes 1))
+(rule "anillo minimo JLCPCB"
+    (constraint annular_width (min 0.15mm)))
+(rule "agujero minimo JLCPCB"
+    (constraint hole_size (min 0.3mm)))

@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "PastiYa")(type "KiCad")(uri "${KIPRJMOD}/PastiYa.pretty")(options "")(descr "Huellas propias de PastiYa PCB v1"))
+)

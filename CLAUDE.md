@@ -42,3 +42,9 @@ Reglas que no se negocian:
 - Es la versión final (presentada el 29/10/2026): nada de alarmas ni historial de prueba en el pastillero real.
 
 Scripts de doble clic en esta carpeta: ver `CONTEXTO TOTAL\06-OPERACION-RED-Y-SCRIPTS.md`.
+
+---
+
+# Otros proyectos de Adriel
+
+Este repo también guarda en `proyectos/` todo lo que Adriel le pide a Claude, ordenado por proyecto: PastiYa, cohete y planeador, licencia de conducir, servicios digitales y lo compartido. El índice y las reglas de orden están en `PROYECTOS.md`. Cada pedido nuevo se anota en la tabla de pedidos del proyecto que corresponde, y la raíz del repo no se reordena.
