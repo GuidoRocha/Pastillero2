@@ -20,6 +20,7 @@ flowchart TD
     A --> A1["informes/<br/>código, costos, economía, escalabilidad"]
     A --> A2["pcb-v1/<br/>placa lista para JLCPCB"]
     E --> E1["impresoras-3d/<br/>pastillero + planeador + uso diario"]
+    E --> E2["notebook/<br/>facultad + proyectos, venta de la PC"]
     A -. usa .-> E1
     B -. usa .-> E1
 ```
@@ -33,6 +34,7 @@ flowchart TD
 | Licencia de conducir | [proyectos/licencia-de-conducir](proyectos/licencia-de-conducir/README.md) | Resumen del examen teórico listo | 03/11/2026 |
 | Venta de servicios digitales | [proyectos/servicios-digitales](proyectos/servicios-digitales/README.md) | Falta configurar cuentas para automatizar | 03/11/2026 |
 | Compartido: impresoras 3D | [proyectos/compartido/impresoras-3d](proyectos/compartido/impresoras-3d/README.md) | Comparación lista; recomendada la Bambu Lab A1 | 03/11/2026 |
+| Compartido: notebook | [proyectos/compartido/notebook](proyectos/compartido/notebook/README.md) | Comparación y tasación listas; recomendada la Lenovo LOQ 15 Gen 9 | 03/11/2026 |
 | Ideas para más adelante | [proyectos/ideas](proyectos/ideas/README.md) | Anotadas: agente de IA para negocios, suscripción a clases, Arduino en autos | 03/11/2026 |
 
 ## Reglas para mantenerlo ordenado
