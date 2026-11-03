@@ -1,0 +1,29 @@
+# PastiYa: consola serie del pastillero (ver lo que hace y escribirle comandos: help, net, time,
+# alarm list, wifi ..., server ..., provision ...). Abre el puerto SIN mover DTR/RTS (si no, se
+# reinicia: RTS es CONFIRMAR). Ctrl+C para salir.
+# Dormido no escucha: apreta DIA u HORA en el pastillero (queda despierto 20 s; cada comando da 60 s
+# mas) o escribi `nosleep on` mientras esta despierto (`nosleep off` al terminar).
+param([string]$Port = '')
+if (-not $Port) {
+  $ch = @(Get-CimInstance Win32_PnPEntity | ForEach-Object { if ($_.Name -match 'CH340.*\((COM\d+)\)') { $Matches[1] } })
+  $Port = if ($ch.Count -ge 1) { $ch[0] } else { 'COM6' }
+}
+$p = New-Object System.IO.Ports.SerialPort $Port, 115200, 'None', 8, 'One'
+$p.DtrEnable = $false; $p.RtsEnable = $false; $p.NewLine = "`n"
+$p.Encoding = [Text.Encoding]::GetEncoding(28591)
+$p.Open()
+Write-Host "Consola del pastillero en $Port (Ctrl+C para salir). Escribi un comando y Enter." -ForegroundColor Cyan
+$line = ''
+try {
+  while ($true) {
+    $in = $p.ReadExisting()
+    if ($in) { Write-Host -NoNewline $in }
+    while ([Console]::KeyAvailable) {
+      $k = [Console]::ReadKey($true)
+      if ($k.Key -eq 'Enter') { Write-Host ''; $p.WriteLine($line); $line = '' }
+      elseif ($k.Key -eq 'Backspace') { if ($line.Length -gt 0) { $line = $line.Substring(0, $line.Length - 1); Write-Host -NoNewline "`b `b" } }
+      else { $line += $k.KeyChar; Write-Host -NoNewline $k.KeyChar }
+    }
+    Start-Sleep -Milliseconds 30
+  }
+} finally { $p.Close() }

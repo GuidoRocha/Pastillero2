@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    name: typecheck, lint y tests
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: pastillero
+          POSTGRES_PASSWORD: pastillero
+          POSTGRES_DB: pastillero_test
+          TZ: UTC
+          PGTZ: UTC
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U pastillero -d pastillero_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+
+    env:
+      # Base efimera del runner: la contraseña no protege nada y no sale de este job.
+      DATABASE_URL: postgresql://pastillero:pastillero@localhost:5432/pastillero_test?schema=public
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Generar el cliente de Prisma
+        run: npm run db:generate
+
+      # typecheck + lint + formato + tests unitarios. No necesita base.
+      - name: npm run check
+        run: npm run check
+
+      - name: Aplicar migraciones
+        run: npm run db:deploy
+
+      - name: Tests de integracion
+        run: npm run test:int
+
+      # Valida el harness de evaluacion del LLM (spec §9) contra el proveedor fake,
+      # con los umbrales exigidos. Contra Gemini/OpenAI se corre a mano con las claves.
+      - name: Eval de IA (fake, umbrales de §9)
+        env:
+          CHANNEL: fake
+          LLM_PROVIDER: fake
+          STT_PROVIDER: fake
+        # La KEK es obligatoria para arrancar la config aunque el eval no la use: se genera al vuelo.
+        run: DEVICE_SECRET_KEK=$(openssl rand -base64 32) npm run eval:ai -- --strict
+
+  docker:
+    name: build de la imagen
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Construir la imagen
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: false
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

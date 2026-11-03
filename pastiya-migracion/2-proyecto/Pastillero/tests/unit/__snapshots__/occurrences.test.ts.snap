@@ -1,0 +1,36 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`maquina de estados de una toma (spec §6) > tabla completa: cada (estado, evento) tiene una decision y nunca tira 1`] = `
+[
+  "scheduled + alarm_started -> ringing",
+  "scheduled + missed(device) -> missed",
+  "scheduled + missed(server) -> scheduled",
+  "scheduled + confirmed -> confirmed",
+  "scheduled + timeout -> unknown",
+  "ringing + alarm_started -> ringing",
+  "ringing + missed(device) -> missed",
+  "ringing + missed(server) -> missed",
+  "ringing + confirmed -> confirmed",
+  "ringing + timeout -> ringing",
+  "confirmed + alarm_started -> confirmed",
+  "confirmed + missed(device) -> confirmed",
+  "confirmed + missed(server) -> confirmed",
+  "confirmed + confirmed -> confirmed",
+  "confirmed + timeout -> confirmed",
+  "missed + alarm_started -> missed",
+  "missed + missed(device) -> missed",
+  "missed + missed(server) -> missed",
+  "missed + confirmed -> confirmed_late",
+  "missed + timeout -> missed",
+  "confirmed_late + alarm_started -> confirmed_late",
+  "confirmed_late + missed(device) -> confirmed_late",
+  "confirmed_late + missed(server) -> confirmed_late",
+  "confirmed_late + confirmed -> confirmed_late",
+  "confirmed_late + timeout -> confirmed_late",
+  "unknown + alarm_started -> ringing",
+  "unknown + missed(device) -> missed",
+  "unknown + missed(server) -> unknown",
+  "unknown + confirmed -> confirmed",
+  "unknown + timeout -> unknown",
+]
+`;

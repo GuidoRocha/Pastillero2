@@ -1,0 +1,4 @@
+# Todo en LF: los scripts corren en docker/Linux y los .cpp los compila pio en CI.
+* text=auto eol=lf
+*.sh text eol=lf
+*.png binary

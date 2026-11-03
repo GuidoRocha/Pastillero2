@@ -1,0 +1,78 @@
+param([string]$Port = 'COM4', [int]$WaitSeconds = 180, [int]$WatchSeconds = 0, [switch]$SkipVerify)
+# Espera a que D4 esté en alto (resistencia de 3V3 a D4 puesta), respalda 1 MB de la flash,
+# carga bench_diag y verifica que responde. No vuelve a resetear al final: sin la resistencia
+# la placa no arrancaría de nuevo.
+$py = "$env:USERPROFILE\.platformio\penv\Scripts\python.exe"
+$esptool = "$env:USERPROFILE\.platformio\packages\tool-esptoolpy\esptool.py"
+$pio = "$env:USERPROFILE\.platformio\penv\Scripts\pio.exe"
+$fw = (Join-Path $PSScriptRoot '..\PastilleroFirmware')
+$backupDir = (Join-Path $PSScriptRoot '..\respaldo-flash')
+$backupFile = Join-Path $backupDir 'flash-original-1MB-2026-10-27.bin'
+
+function Get-BootMode([string]$port) {
+  $p = New-Object System.IO.Ports.SerialPort $port, 74880, 'None', 8, 'One'
+  $p.DtrEnable = $false; $p.RtsEnable = $false
+  $p.Open()
+  $p.DiscardInBuffer()
+  $p.RtsEnable = $true; Start-Sleep -Milliseconds 100; $p.RtsEnable = $false
+  $sw = [Diagnostics.Stopwatch]::StartNew(); $buf = ''
+  while ($sw.ElapsedMilliseconds -lt 900) { $buf += $p.ReadExisting(); Start-Sleep -Milliseconds 40 }
+  $p.Close()
+  if ($buf -match 'boot mode:\((\d),\d\)') { return [int]$Matches[1] } else { return -1 }
+}
+
+"[1/4] esperando la resistencia entre 3V3 y D4 (hasta $WaitSeconds s)..."
+$start = [Diagnostics.Stopwatch]::StartNew()
+$ok = 0
+while ($start.Elapsed.TotalSeconds -lt $WaitSeconds) {
+  $mode = Get-BootMode $Port
+  if ($mode -eq 3) { $ok++ } else { $ok = 0 }
+  if ($ok -ge 2) { break }  # dos arranques buenos seguidos: el contacto es firme
+  Start-Sleep -Milliseconds 300
+}
+if ($ok -lt 2) { "[1/4] no se detecto la resistencia: no hice nada"; exit 1 }
+"[1/4] resistencia detectada a los {0:N0} s (boot mode 3)" -f $start.Elapsed.TotalSeconds
+
+if (Test-Path $backupFile) {
+  "[2/4] ya hay respaldo ($backupFile): no lo repito"
+} else {
+"[2/4] respaldando el primer MB de la flash..."
+New-Item -ItemType Directory -Force $backupDir | Out-Null
+& $py $esptool --port $Port --baud 921600 read_flash 0 0x100000 $backupFile 2>&1 | Select-String -Pattern 'Chip is|MAC|Read|error|Error|failed' | ForEach-Object { "    $_" }
+if (-not (Test-Path $backupFile) -or (Get-Item $backupFile).Length -ne 1048576) { "[2/4] el respaldo fallo: no cargo nada"; exit 2 }
+"[2/4] respaldo OK: $backupFile"
+}
+
+"[3/4] cargando bench_diag..."
+& $pio run -d $fw -e bench_diag -t upload --upload-port $Port 2>&1 | Select-String -Pattern 'Writing at 0x000[0-9a-f]0000|Wrote|Hash of data|SUCCESS|FAILED|error' | ForEach-Object { "    $_" }
+if ($LASTEXITCODE -ne 0) { "[3/4] la carga fallo (codigo $LASTEXITCODE)"; exit 3 }
+"[3/4] carga OK"
+if ($SkipVerify) { "[4/4] salteado: el registrador abre el puerto una sola vez"; exit 0 }
+
+"[4/4] verificando que el diagnostico responde (sin resetear)..."
+Start-Sleep -Seconds 2
+$p = New-Object System.IO.Ports.SerialPort $Port, 115200, 'None', 8, 'One'
+$p.DtrEnable = $false; $p.RtsEnable = $false
+$p.Open(); Start-Sleep -Milliseconds 200; $boot = $p.ReadExisting()
+$p.Write("pins`n"); Start-Sleep -Milliseconds 800
+$resp = $p.ReadExisting(); $p.Close()
+($boot + $resp) -split "`n" | Where-Object { $_ -match '\[(diag|pins|i2c|lcd)\]' } | ForEach-Object { "    $($_.Trim())" }
+if ($resp -match '\[pins\]') { "[4/4] el diagnostico esta corriendo: ya se puede soltar la resistencia" } else { "[4/4] no respondio a 'pins'"; exit 4 }
+
+if ($WatchSeconds -gt 0) {
+  "[5] buscando el LCD en todos los pares de pines y escuchando botones $WatchSeconds s..."
+  $p = New-Object System.IO.Ports.SerialPort $Port, 115200, 'None', 8, 'One'
+  $p.DtrEnable = $false; $p.RtsEnable = $false
+  $p.Open(); Start-Sleep -Milliseconds 200; $null = $p.ReadExisting()
+  $p.Write("i2cpairs`n"); Start-Sleep -Milliseconds 4000
+  $p.ReadExisting().TrimEnd() -split "`n" | ForEach-Object { "    $($_.Trim())" }
+  $p.Write("watch on`n")
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  while ($sw.ElapsedMilliseconds -lt ($WatchSeconds * 1000)) {
+    $chunk = $p.ReadExisting()
+    if ($chunk) { $chunk.TrimEnd() -split "`n" | ForEach-Object { '{0,6:N1}s {1}' -f ($sw.ElapsedMilliseconds / 1000), $_.Trim() } }
+    Start-Sleep -Milliseconds 100
+  }
+  $p.Write("watch off`n"); Start-Sleep -Milliseconds 300; $p.Close()
+  "[5] fin de la escucha"
+}

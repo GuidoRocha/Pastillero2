@@ -1,0 +1,23 @@
+param([string]$Port = 'COM4', [int]$Seconds = 150)
+# Modo watch del diagnóstico + A0 cada segundo: imprime cada cambio de pin y cada salto de A0.
+$p = New-Object System.IO.Ports.SerialPort $Port, 115200, 'None', 8, 'One'
+$p.DtrEnable = $false; $p.RtsEnable = $false
+$p.Open(); Start-Sleep -Milliseconds 200; $null = $p.ReadExisting()
+$p.Write("watch on`n")
+$sw = [Diagnostics.Stopwatch]::StartNew(); $lastAdc = -1; $nextAdc = 0; $buf = ''
+while ($sw.Elapsed.TotalSeconds -lt $Seconds) {
+  if ($sw.ElapsedMilliseconds -ge $nextAdc) { $p.Write("adc`n"); $nextAdc = $sw.ElapsedMilliseconds + 1000 }
+  $buf += $p.ReadExisting()
+  while ($buf.Contains("`n")) {
+    $i = $buf.IndexOf("`n"); $line = $buf.Substring(0, $i).Trim(); $buf = $buf.Substring($i + 1)
+    if ($line -match '^\[adc\] crudo=(\d+)') {
+      $v = [int]$Matches[1]
+      if ($lastAdc -lt 0 -or [Math]::Abs($v - $lastAdc) -gt 20) { '{0,6:N1}s [A0] {1}' -f $sw.Elapsed.TotalSeconds, $v; $lastAdc = $v }
+    } elseif ($line) {
+      '{0,6:N1}s {1}' -f $sw.Elapsed.TotalSeconds, $line
+    }
+  }
+  Start-Sleep -Milliseconds 50
+}
+$p.Write("watch off`n"); Start-Sleep -Milliseconds 300; $p.Close()
+'fin'

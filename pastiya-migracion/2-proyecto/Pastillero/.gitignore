@@ -1,0 +1,21 @@
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+
+# Secretos y estado local: nunca se versionan
+.env
+.env.*
+!.env.example
+*.pem
+backups/
+.device-sim/
+eval/results/
+# Grabaciones de personas reales: dato personal, no se versionan (eval/audio/README.md)
+eval/audio/real/
+
+# Sistema operativo / editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

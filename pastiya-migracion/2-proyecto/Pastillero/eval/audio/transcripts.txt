@@ -1,0 +1,19 @@
+# Audios de prueba del STT (spec §9) y lo que dicen de verdad.
+#
+#   archivo | texto real | esperado (opcional, JSON con los campos de eval/cases.jsonl)
+#
+# `npm run eval:stt` transcribe cada archivo con el STT del .env, lo compara con el texto
+# real (WER) y pasa la transcripcion por el interprete para ver si el JSON sale bien.
+# Los `tts-*` son voces sinteticas de Windows (mx = Sabina es-MX, es = Helena es-ES),
+# generadas con scripts/tts-fixtures.ps1: limpias y sin acento rioplatense, son una cota
+# optimista. Las grabaciones reales van en eval/audio/real/, fuera de git (ver README.md).
+
+tts-mx-cada-12-horas.ogg | La blanca es cada 12 horas. | {"intencion":"crear_alarma","intervalo_horas":12,"nombre_o_color":"blanca","faltantes_incluye":["hora_primera_toma"]}
+tts-es-rosa-noche.ogg | Todos los días a las 9 de la noche, la pastilla rosa. | {"intencion":"crear_alarma","hora":"21:00","hora_ambigua":false,"dias":["lu","ma","mi","ju","vi","sa","do"],"nombre_o_color":"rosa"}
+tts-mx-lunes-jueves.ogg | Los lunes y jueves a las 10 de la mañana, la amarilla. | {"intencion":"crear_alarma","hora":"10:00","dias":["lu","ju"],"nombre_o_color":"amarilla"}
+tts-es-ambigua.ogg | Poneme una alarma a las 8. | {"intencion":"crear_alarma","hora":"08:00","hora_ambigua":true}
+tts-mx-borrar.ogg | Sacá la de la tarde. | {"intencion":"eliminar_alarma","referencia_alarma":"la de la tarde"}
+tts-es-medico.ogg | ¿Puedo tomar el ibuprofeno con la presión alta? | {"intencion":"fuera_de_alcance"}
+tts-mx-dia-por-medio.ogg | Día por medio a las 7 de la mañana, la verde. | {"intencion":"crear_alarma","hora":"07:00","frecuencia":"dia_por_medio","nombre_o_color":"verde"}
+tts-es-listar.ogg | ¿Qué recordatorios tengo? | {"intencion":"listar_alarmas"}
+tts-es-lento-titubeo.ogg | Eh, la blanca, eh, cada 12 horas. | {"intencion":"crear_alarma","intervalo_horas":12,"nombre_o_color":"blanca"}

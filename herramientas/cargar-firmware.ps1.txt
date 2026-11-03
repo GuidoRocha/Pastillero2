@@ -1,0 +1,81 @@
+# PastiYa: carga un firmware en el pastillero por el cable USB.
+#   Sin argumentos: carga el firmware listo de C:\Pastillero\firmware\pastiya-d1mini.bin (no hace
+#   falta PlatformIO; si hace falta Python con esptool, ver TRASPASO.md).
+#   -Compilar: compila primero con PlatformIO (entorno d1mini) y carga ese.
+#   -Entorno d1mini_test: version de prueba (botones simulados por consola, sin sonido).
+# Como funciona: el D0 del pastillero va a RST con 47k, asi que el auto-reset del USB no siempre
+# entra en modo carga. Se le pide al firmware que reinicie el mismo en modo carga (comando
+# `flash`) y se sube con esptool sin reset previo.
+param(
+  [string]$Port = '',
+  [switch]$Compilar,
+  [string]$Entorno = 'd1mini',
+  [string]$Bin = ''
+)
+$ErrorActionPreference = 'Stop'
+$here = $PSScriptRoot
+$root = Split-Path $here -Parent
+$fw = Join-Path $root 'pastiya-migracion\2-proyecto\PastilleroFirmware'
+
+function Say([string]$t, [string]$c = 'Gray') { Write-Host "  $t" -ForegroundColor $c }
+
+# Puerto: el del CH340 (la placa), si no COM6.
+if (-not $Port) {
+  $ch = @(Get-CimInstance Win32_PnPEntity | ForEach-Object { if ($_.Name -match 'CH340.*\((COM\d+)\)') { $Matches[1] } })
+  $Port = if ($ch.Count -ge 1) { $ch[0] } else { 'COM6' }
+}
+Say "Puerto: $Port"
+
+# Python con esptool: el de PlatformIO si esta; si no, el Python del sistema (py -m pip install esptool).
+$pioPy = Join-Path $env:USERPROFILE '.platformio\penv\Scripts\python.exe'
+$pioEsptool = Join-Path $env:USERPROFILE '.platformio\packages\tool-esptoolpy'
+if (Test-Path $pioPy) {
+  $py = $pioPy
+  if (Test-Path $pioEsptool) { $env:PYTHONPATH = $pioEsptool }
+} elseif (Get-Command py -ErrorAction SilentlyContinue) {
+  $py = (Get-Command py).Source
+} else {
+  Say 'No encuentro Python. Instala Python 3 y despues: py -m pip install esptool' Red; return
+}
+
+if ($Compilar) {
+  $pio = Join-Path $env:USERPROFILE '.platformio\penv\Scripts\pio.exe'
+  if (-not (Test-Path $pio)) { Say 'No esta PlatformIO (ver TRASPASO.md).' Red; return }
+  $env:PLATFORMIO_BUILD_DIR = Join-Path $fw '.pio-build'
+  Say "Compilando $Entorno..."
+  & $pio run -d $fw -e $Entorno 2>&1 | Select-String -Pattern 'error|FAILED|SUCCESS' | ForEach-Object { Say $_.Line }
+  $Bin = Join-Path $fw ".pio-build\$Entorno\firmware.bin"
+}
+if (-not $Bin) { $Bin = Join-Path $root 'firmware\pastiya-d1mini.bin' }
+if (-not (Test-Path $Bin)) { Say "No encuentro el firmware: $Bin" Red; return }
+Say "Firmware: $Bin"
+
+# Pedirle al pastillero que entre en modo carga. Dormido no escucha: se lo despierta con un pulso
+# de RTS (equivale a apretar CONFIRMAR) y se vuelve a pedir.
+function AskFlash {
+  $p = New-Object System.IO.Ports.SerialPort $Port, 115200, 'None', 8, 'One'
+  $p.DtrEnable = $false; $p.RtsEnable = $false; $p.NewLine = "`n"
+  $p.Open()
+  try {
+    Start-Sleep -Milliseconds 200; $null = $p.ReadExisting()
+    $p.WriteLine('flash'); Start-Sleep -Milliseconds 800
+    return ($p.ReadExisting() -match 'modo carga')
+  } finally { $p.Close() }
+}
+function WakeByRts {
+  $p = New-Object System.IO.Ports.SerialPort $Port, 115200, 'None', 8, 'One'
+  $p.DtrEnable = $false; $p.RtsEnable = $false
+  $p.Open()
+  try { $p.RtsEnable = $true; Start-Sleep -Milliseconds 150; $p.RtsEnable = $false } finally { $p.Close() }
+  Start-Sleep -Seconds 4
+}
+$ok = AskFlash
+if (-not $ok) { Say 'Lo despierto y pruebo de nuevo...'; WakeByRts; $ok = AskFlash }
+if (-not $ok) { Say 'El pastillero no entro en modo carga. Proba igual (puede andar con el auto-reset del USB).' Yellow }
+
+$et = Join-Path $here 'esptool_quiet.py'
+$etArgs = @($et, '--chip', 'esp8266', '--port', $Port, '--baud', '460800', '--before', $(if ($ok) { 'no_reset' } else { 'default_reset' }),
+          '--after', 'hard_reset', 'write_flash', '0x0', $Bin)
+if ($py -like '*py.exe') { $etArgs = @('-3') + $etArgs }
+& $py @etArgs 2>&1 | Select-String -Pattern 'Chip is|Wrote|Hash of data|error|Failed|Hard resetting' | ForEach-Object { Say $_.Line }
+Say 'Listo. El pastillero arranca solo con el firmware nuevo.' Green

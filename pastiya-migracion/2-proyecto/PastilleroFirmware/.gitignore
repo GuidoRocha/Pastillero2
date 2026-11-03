@@ -1,0 +1,6 @@
+.pio/
+.vscode/
+*.pyc
+# credenciales de banco (Wi-Fi de prueba, secretos): nunca al repo
+bench/credentials.h
+.env

@@ -1,0 +1,5 @@
+﻿PastiYa - firmware listo para cargar (entorno d1mini, version final del 28/10/2026)
+Archivo: pastiya-d1mini.bin   SHA-256: 753EA293C9E00CDD16A195E3FCA9F7AA65CC7C93A90283C535DBEA3A13FD1C2E   (28/10 20:25: Enchufado con histeresis, cal protegido + cal reset, menu Mi codigo)
+Cargar: doble clic en C:\Pastillero\Cargar-Firmware.cmd (pastillero enchufado por USB).
+Incluye: light sleep con pantalla apagada, Wi-Fi > Elegir red / Desde celular, calibracion de radio,
+pantalla sin pantallazos (manejo propio del LCD), textos pulidos, conexion con el servidor (HMAC).

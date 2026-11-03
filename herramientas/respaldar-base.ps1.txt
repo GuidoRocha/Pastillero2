@@ -1,0 +1,17 @@
+# PastiYa: respaldo de la base de datos del servidor (pastilleros registrados, vinculos de
+# Telegram, alarmas, historial) en C:\Pastillero\respaldo-servidor\pastiya-db-<fecha>.dump.
+# Usa la conexion del .env del servidor (no la muestra). Para pasarla a otra PC: restaurar-base.ps1.
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+$be = Join-Path $root 'pastiya-migracion\2-proyecto\Pastillero'
+$envFile = Join-Path $be '.env'
+$pgBin = 'C:\Program Files\PostgreSQL\16\bin'
+if (-not (Test-Path $envFile)) { Write-Host '  No encuentro el .env del servidor.' -ForegroundColor Red; return }
+$url = ((Select-String -Path $envFile -Pattern '^DATABASE_URL=(.+)$').Matches[0].Groups[1].Value).Trim('"')
+$url = $url.Split('?')[0]  # Prisma agrega ?schema=public y pg_dump no lo entiende
+$out = Join-Path $root 'respaldo-servidor'
+New-Item -ItemType Directory -Force $out | Out-Null
+$file = Join-Path $out ("pastiya-db-{0}.dump" -f (Get-Date -Format 'yyyy-MM-dd_HHmm'))
+& (Join-Path $pgBin 'pg_dump.exe') --dbname=$url --format=custom --no-owner --file=$file
+if ($LASTEXITCODE -ne 0) { Write-Host '  El respaldo fallo.' -ForegroundColor Red; return }
+Write-Host "  Respaldo listo: $file ($([math]::Round((Get-Item $file).Length / 1KB)) KB)" -ForegroundColor Green

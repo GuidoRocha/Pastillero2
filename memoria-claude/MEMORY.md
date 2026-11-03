@@ -1,0 +1,4 @@
+- [Estado del hardware Pastiya](pastiya-hardware-estado.md) — pines soldados (mapa nuevo), LED rojo quemado, buzzer en D5; light sleep + LCD por transistor (ver CONTEXTO-PARA-CLAUDE.md)
+- [Zip de traspaso](pastiya-zip-traspaso.md) — historia día a día del 27-28/10; lo vigente está en C:\Pastillero\CONTEXTO-PARA-CLAUDE.md
+- [Idioma y forma del dueño](usuario-idioma-y-forma.md) — rioplatense con voseo; el dueño hace lo físico, Claude verifica por consola
+- [Presentación y traspaso](pastiya-presentacion.md) — ganaron el 29/10; ícono PastiYa del escritorio prende todo; bot se llama PastiYa (usuario sin cambiar)

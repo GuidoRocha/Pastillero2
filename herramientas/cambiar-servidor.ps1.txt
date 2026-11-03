@@ -1,0 +1,69 @@
+# PastiYa: le dice al pastillero (por el cable USB) la direccion del servidor de ESTA PC en la red
+# actual. Usarlo cada vez que cambia la red o la PC (por ejemplo, el dia de la presentacion).
+#   -Url http://xxx.trycloudflare.com  usa esa direccion (tunel a internet) en vez de la IP local.
+#   -Tunel                              usa la direccion del tunel abierto (registros\tunel.log).
+#   -SinPausa                           no espera Enter al final (lo usa Abrir-PastiYa.cmd).
+# Si sale bien, anota la direccion en registros\pastillero-servidor.txt.
+param([string]$Port = '', [string]$Ip = '', [string]$Url = '', [switch]$Tunel, [switch]$SinPausa)
+$ErrorActionPreference = 'Stop'
+function Say([string]$t, [string]$c = 'Gray') { Write-Host "  $t" -ForegroundColor $c }
+$p = $null
+try {
+  if (-not $Ip) {
+    # La IP de la interfaz que sale a internet (la de la ruta por defecto).
+    $route = Get-NetRoute -DestinationPrefix '0.0.0.0/0' | Sort-Object RouteMetric | Select-Object -First 1
+    $Ip = (Get-NetIPAddress -InterfaceIndex $route.InterfaceIndex -AddressFamily IPv4 | Select-Object -First 1).IPAddress
+  }
+  if ($Tunel -and -not $Url) {
+    $log = Join-Path (Split-Path $PSScriptRoot -Parent) 'registros\tunel.log'
+    $m = Select-String -Path $log -Pattern 'https://([a-z0-9-]+\.trycloudflare\.com)' -ErrorAction SilentlyContinue | Select-Object -Last 1
+    if (-not $m) { Say 'No encuentro el tunel abierto: abri primero Abrir-Tunel.cmd.' Red; return }
+    $Url = 'http://' + $m.Matches[0].Groups[1].Value  # el pastillero habla HTTP comun (sin TLS)
+  }
+  if ($Url) {
+    $url = $Url.TrimEnd('/')
+    Say "Direccion por internet (tunel): $url" Cyan
+  } else {
+    $url = "http://${Ip}:3000"
+    Say "IP de esta PC en la red actual: $Ip" Cyan
+  }
+  try { $null = Invoke-WebRequest "http://127.0.0.1:3000/health" -UseBasicParsing -TimeoutSec 4; Say 'El servidor de esta PC esta andando.' Green }
+  catch { Say 'OJO: el servidor no responde en esta PC. Abri Iniciar-Pastiya.cmd primero.' Yellow }
+  if (-not $Port) {
+    $ch = @(Get-CimInstance Win32_PnPEntity | ForEach-Object { if ($_.Name -match 'CH340.*\((COM\d+)\)') { $Matches[1] } })
+    $Port = if ($ch.Count -ge 1) { $ch[0] } else { 'COM6' }
+  }
+  $p = New-Object System.IO.Ports.SerialPort $Port, 115200, 'None', 8, 'One'
+  $p.DtrEnable = $false; $p.RtsEnable = $false; $p.NewLine = "`n"
+  $p.Open()
+  function Read-For([double]$secs) { $sw = [Diagnostics.Stopwatch]::StartNew(); $acc = ''; while ($sw.Elapsed.TotalSeconds -lt $secs) { $acc += $p.ReadExisting(); Start-Sleep -Milliseconds 100 }; $acc }
+  $awake = $false
+  for ($i = 0; $i -lt 40 -and -not $awake; $i++) {
+    $p.WriteLine('nosleep')
+    if ((Read-For 1.5) -match '\[sleep\]') { $awake = $true; break }
+    if ($i -eq 1) {
+      # Dormido no escucha: un pulso de RTS lo despierta (equivale a apretar CONFIRMAR).
+      $p.RtsEnable = $true; Start-Sleep -Milliseconds 150; $p.RtsEnable = $false
+      Start-Sleep -Seconds 4; $null = $p.ReadExisting()
+    } elseif ($i % 6 -eq 0) { Say '>> Apreta una vez DIA u HORA en el pastillero para despertarlo...' Yellow }
+  }
+  if (-not $awake) { Say 'El pastillero no contesta. Revisa el cable.' Red; return }
+  $p.WriteLine("server $url")
+  $r = Read-For 2
+  if ($r -notmatch '\[net\] servidor') { Say 'El pastillero no confirmo la direccion.' Red; return }
+  Say "Pastillero apuntando a $url" Green
+  $regDir = Join-Path (Split-Path $PSScriptRoot -Parent) 'registros'
+  New-Item -ItemType Directory -Force $regDir | Out-Null
+  Set-Content -Path (Join-Path $regDir 'pastillero-servidor.txt') -Value $url -Encoding ASCII
+  Say 'Probando la conexion (hasta 30 s)...'
+  $p.WriteLine('sync')
+  $r = Read-For 30
+  if ($r -match 'POST /sync .*-> 200') { Say 'LISTO: el pastillero hablo con el servidor.' Green }
+  elseif ($r -match 'no conecto|sin conexion') { Say 'El pastillero no se pudo conectar al Wi-Fi: configuralo (Menu > Wi-Fi > Elegir red).' Yellow }
+  else { Say 'No vi la respuesta del servidor. Revisa el Firewall (Node.js permitido) y que la PC y el pastillero esten en la misma red.' Yellow }
+} catch {
+  Say "Algo fallo: $($_.Exception.Message)" Red
+} finally {
+  if ($p) { try { $p.Close() } catch {} }
+  if (-not $SinPausa) { Read-Host '  Enter para cerrar' }
+}

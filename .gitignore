@@ -1,0 +1,20 @@
+# Secretos: nunca al repo
+.env
+.env.*
+!.env.example
+pastiya-SECRETOS-*.zip
+
+# Datos reales y registros
+respaldo-servidor/
+*.dump
+registros/
+.device-sim/
+
+# Copia de la memoria del chip original (puede tener datos de red)
+pastiya-migracion/2-proyecto/respaldo-flash/
+
+# Dependencias y compilados
+node_modules/
+.pio/
+.pio-claude/
+dist/

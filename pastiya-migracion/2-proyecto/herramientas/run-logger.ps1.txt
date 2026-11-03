@@ -1,0 +1,14 @@
+param([string]$Port = 'COM4', [double]$Hours = 9)
+# Lanza el registrador nocturno como proceso aparte y avisa cuando terminó la auditoría.
+$fw = (Join-Path $PSScriptRoot '..\PastilleroFirmware')
+$outDir = (Join-Path $PSScriptRoot '..\analisis\auditoria')
+$marker = Join-Path $outDir 'auditoria-lista.txt'
+Remove-Item -ErrorAction SilentlyContinue $marker
+$proc = Start-Process pwsh -ArgumentList @('-NoProfile', '-File', (Join-Path $fw 'scripts\audit-logger.ps1'), '-Port', $Port, '-Hours', $Hours) -WindowStyle Hidden -PassThru
+"registrador nocturno lanzado (PID $($proc.Id)) a las $(Get-Date -Format 'HH:mm:ss')"
+$sw = [Diagnostics.Stopwatch]::StartNew()
+while (-not (Test-Path $marker) -and $sw.Elapsed.TotalMinutes -lt 12 -and -not $proc.HasExited) { Start-Sleep -Seconds 3 }
+if (Test-Path $marker) { "--- auditoria-lista.txt ---"; Get-Content $marker } else { "la auditoria no termino (registrador vivo: $(-not $proc.HasExited))" }
+Start-Sleep -Seconds 90  # que corra la ronda 1 del monitor
+"--- estado ---"; Get-Content (Join-Path $outDir 'estado.txt') -ErrorAction SilentlyContinue
+"registrador vivo: $(-not $proc.HasExited)"

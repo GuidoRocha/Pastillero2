@@ -1,0 +1,186 @@
+# Registrador nocturno de la auditoría (docs/bench.md, B0-A). Habla con el firmware bench_diag por la
+# consola en una sola apertura del puerto en toda la noche: abrir o cerrar COM4 puede mandar un pulso
+# de RTS, que resetea la placa, y con D4 en bajo no vuelve a arrancar.
+#
+#   pwsh -File scripts/audit-logger.ps1 -Hours 9
+#
+# 1. Abre el puerto (mientras la resistencia 3V3-D4 sigue puesta, por si la apertura resetea).
+# 2. Espera -ReleaseWaitS segundos para que se suelte la resistencia y manda `audit`.
+# 3. Al terminar deja `auditoria-lista.txt` y manda `monitor on`.
+# 4. Registra el monitor hasta el final y reescribe el resumen cada 30 min y al terminar.
+param(
+  [string]$Port = 'COM4',
+  [double]$Hours = 9,
+  [int]$PeriodS = 60,
+  [int]$ReleaseWaitS = 75,
+  [string]$OutDir = (Join-Path $PSScriptRoot '..\..\analisis\auditoria')
+)
+New-Item -ItemType Directory -Force $OutDir | Out-Null
+$OutDir = (Resolve-Path $OutDir).Path
+$stamp = Get-Date -Format 'yyyy-MM-dd'
+$nightLog = Join-Path $OutDir "$stamp-noche.log"
+$coreLog = Join-Path $OutDir "$stamp-auditoria.log"
+$marker = Join-Path $OutDir 'auditoria-lista.txt'
+$status = Join-Path $OutDir 'estado.txt'
+$summary = Join-Path $OutDir "$stamp-monitor-resumen.md"
+Remove-Item -ErrorAction SilentlyContinue $marker
+
+# Mientras este proceso viva, Windows no entra en suspensión por inactividad (se libera al salir).
+# Cerrar la tapa de la notebook igual la duerme.
+try {
+  Add-Type -Namespace Pastiya -Name Power -MemberDefinition '[DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint esFlags);'
+  [void][Pastiya.Power]::SetThreadExecutionState([uint32]'0x80000001')  # ES_CONTINUOUS | ES_SYSTEM_REQUIRED
+} catch { }
+
+function Write-Log([string]$file, [string]$text) {
+  try { '{0:HH:mm:ss.fff} {1}' -f (Get-Date), $text | Add-Content -Encoding utf8 $file } catch { }
+}
+function Set-Status([string]$text) { try { "$(Get-Date -Format 'HH:mm:ss') $text" | Set-Content -Encoding utf8 $status } catch { } }
+function Clean([string]$s) { return ($s -replace '[^\x20-\x7E]', '?') }
+
+$script:serial = $null
+function Open-Console {
+  while ($true) {
+    try {
+      $p = New-Object System.IO.Ports.SerialPort $Port, 115200, 'None', 8, 'One'
+      $p.DtrEnable = $false; $p.RtsEnable = $false; $p.ReadTimeout = 200
+      $p.Open()
+      $script:serial = $p
+      return
+    } catch {
+      Write-Log $nightLog "REGISTRADOR: no pude abrir $Port ($($_.Exception.Message)); reintento en 10 s"
+      Start-Sleep -Seconds 10
+    }
+  }
+}
+function Send([string]$cmd) {
+  try { $script:serial.Write("$cmd`n"); Write-Log $nightLog ">> $cmd" } catch { Write-Log $nightLog "REGISTRADOR: no pude mandar '$cmd': $($_.Exception.Message)" }
+}
+$script:pending = ''
+function Read-Lines {
+  try { $script:pending += $script:serial.ReadExisting() } catch {
+    Write-Log $nightLog "REGISTRADOR: error leyendo ($($_.Exception.Message)); reabro el puerto"
+    try { $script:serial.Close() } catch { }
+    Start-Sleep -Seconds 5
+    Open-Console
+    return @()
+  }
+  $lines = @()
+  while ($script:pending.Contains("`n")) {
+    $i = $script:pending.IndexOf("`n")
+    $lines += $script:pending.Substring(0, $i).TrimEnd("`r")
+    $script:pending = $script:pending.Substring($i + 1)
+  }
+  return $lines
+}
+
+# --- estado del monitor para el resumen ---------------------------------------------------------
+$m = @{ rounds = 0; changes = [System.Collections.ArrayList]::new(); glitch = @{}; pullup = @{}; a0Min = 9999; a0Max = -1
+        i2c = [System.Collections.ArrayList]::new(); resets = [System.Collections.ArrayList]::new(); garbage = 0
+        first = $null; last = $null; maxGap = 0; pairLine = '' }
+function Write-Summary([string]$why) {
+  try {
+    $alive = $m.last -and ((Get-Date) - $m.last).TotalSeconds -lt (3 * $PeriodS)
+    $md = @(
+      "# Monitoreo nocturno del prototipo ($stamp)", '',
+      "Generado por ``PastilleroFirmware/scripts/audit-logger.ps1`` ($why, $(Get-Date -Format 'HH:mm')). Registro completo: ``$([IO.Path]::GetFileName($nightLog))``.", '',
+      '| Dato | Valor |', '| --- | --- |',
+      "| Rondas registradas | $($m.rounds) (cada $PeriodS s) |",
+      "| Primera / última ronda | $(if ($m.first) { '{0:HH:mm}' -f $m.first } else { '-' }) / $(if ($m.last) { '{0:HH:mm}' -f $m.last } else { '-' }) |",
+      "| Placa viva al escribir esto | $(if ($alive) { 'sí' } else { 'NO' }) |",
+      "| Mayor hueco entre rondas | $([int]$m.maxGap) s |",
+      "| A0 mínimo / máximo | $($m.a0Min) / $($m.a0Max) |",
+      "| Último par I2C probado (par:acks) | $($m.pairLine) |",
+      "| Rondas con cambios en algún pin | $($m.changes.Count) |",
+      "| Glitches por pin (cambios de nivel sin que nadie toque) | $((($m.glitch.GetEnumerator() | Sort-Object Name | ForEach-Object { "$($_.Name)=$($_.Value)" }) -join ', ')) |",
+      "| Cortes del pull-up externo por pin | $((($m.pullup.GetEnumerator() | Sort-Object Name | ForEach-Object { "$($_.Name)=$($_.Value)" }) -join ', ')) |",
+      "| Respuestas I2C | $($m.i2c.Count) |",
+      "| Reinicios detectados | $($m.resets.Count) |",
+      "| Ráfagas de basura en la consola | $($m.garbage) |", '')
+    if ($m.changes.Count) { $md += '## Cambios por ronda', ''; $md += ($m.changes | Select-Object -First 60 | ForEach-Object { "- $_" }); $md += '' }
+    if ($m.i2c.Count) { $md += '## Respuestas I2C', ''; $md += ($m.i2c | Select-Object -First 60 | ForEach-Object { "- $_" }); $md += '' }
+    if ($m.resets.Count) { $md += '## Reinicios', ''; $md += ($m.resets | ForEach-Object { "- $_" }); $md += '' }
+    $md += 'Clase de un pin en "cambios": pull, flot, S/s subida rápida o no, B/b bajada rápida o no, V unido a VCC, M corto a masa (antes>ahora).'
+    $md | Set-Content -Encoding utf8 $summary
+  } catch { }
+}
+
+# --- 1. abrir y esperar a que suelten la resistencia ------------------------------------------
+"# noche $(Get-Date -Format o) puerto $Port horas $Hours" | Add-Content -Encoding utf8 $nightLog
+Open-Console
+Set-Status "puerto abierto: SOLTAR LA RESISTENCIA de 3V3-D4 ahora; la auditoria arranca en $ReleaseWaitS s"
+Start-Sleep -Milliseconds 500
+Send 'pins'
+$t0 = Get-Date
+while (((Get-Date) - $t0).TotalSeconds -lt $ReleaseWaitS) {
+  foreach ($l in (Read-Lines)) { Write-Log $nightLog (Clean $l) }
+  Start-Sleep -Milliseconds 100
+}
+
+# --- 2. auditoría -------------------------------------------------------------------------------
+"# auditoria $(Get-Date -Format o)" | Set-Content -Encoding utf8 $coreLog
+Send 'monitor off'
+Start-Sleep -Milliseconds 400
+Send 'audit'
+Set-Status 'auditoria corriendo'
+$lastAud = Get-Date; $done = $false; $resetDuringAudit = ''
+while (-not $done -and ((Get-Date) - $lastAud).TotalSeconds -lt 120) {
+  foreach ($l in (Read-Lines)) {
+    $c = Clean $l
+    Write-Log $nightLog $c; Write-Log $coreLog $c
+    if ($c -match '^AUD\|') { $lastAud = Get-Date }
+    if ($c -match '^AUD\|fin') { $done = $true }
+    if ($c -match '^\[diag\] reset:') { $resetDuringAudit = $c; $done = $true }
+  }
+  Start-Sleep -Milliseconds 50
+}
+$coreState = if ($resetDuringAudit) { "REINICIO DURANTE LA AUDITORIA: $resetDuringAudit (ver la ultima linea AUD|probando)" } elseif ($done) { 'OK' } else { 'INCOMPLETA: 120 s sin lineas AUD' }
+Write-Log $coreLog "REGISTRADOR: auditoria $coreState"
+"$coreState`n$coreLog" | Set-Content -Encoding utf8 $marker
+
+# --- 3. monitor ---------------------------------------------------------------------------------
+Start-Sleep -Seconds 2
+Send "monitor on $PeriodS"
+Set-Status "monitor corriendo (auditoria: $coreState)"
+$deadline = (Get-Date).AddHours($Hours)
+$nextSummary = (Get-Date).AddMinutes(30)
+$rearmAt = $null
+while ((Get-Date) -lt $deadline) {
+  try {
+    foreach ($l in (Read-Lines)) {
+      $c = Clean $l
+      Write-Log $nightLog $c
+      if ($c -match '^AUD\|mon\|ronda=(\d+)\|t_s=\d+\|a0=(\d+)/\d+/(\d+)\|par=([^|]*)\|pares_con_ack=(\d+)\|cambios=([^|]*)\|glitches=([^|]*)\|pullup_cortes=(.*)$') {
+        $now = Get-Date
+        $m.rounds++
+        if ($m.last) { $gap = ($now - $m.last).TotalSeconds; if ($gap -gt $m.maxGap) { $m.maxGap = $gap } }
+        if (-not $m.first) { $m.first = $now }
+        $m.last = $now
+        if ([int]$Matches[2] -lt $m.a0Min) { $m.a0Min = [int]$Matches[2] }
+        if ([int]$Matches[3] -gt $m.a0Max) { $m.a0Max = [int]$Matches[3] }
+        $m.pairLine = $Matches[4]
+        if ($Matches[6]) { [void]$m.changes.Add("ronda $($Matches[1]) ($('{0:HH:mm}' -f $now)): $($Matches[6])") }
+        foreach ($g in ($Matches[7] -split ',')) { $kv = $g -split ':'; if ($kv.Count -eq 2) { $m.glitch[$kv[0]] = [int]$m.glitch[$kv[0]] + [int]$kv[1] } }
+        foreach ($g in ($Matches[8] -split ',')) { $kv = $g -split ':'; if ($kv.Count -eq 2) { $m.pullup[$kv[0]] = [int]$m.pullup[$kv[0]] + [int]$kv[1] } }
+        Set-Status "monitor: ronda $($Matches[1]) ok (auditoria: $coreState)"
+      } elseif ($c -match '^AUD\|(mon_i2c|i2c|lcd_encontrado)\|') {
+        [void]$m.i2c.Add("$('{0:HH:mm}' -f (Get-Date)) $c")
+      } elseif ($c -match '^\[diag\] reset:') {
+        [void]$m.resets.Add("$('{0:HH:mm}' -f (Get-Date)) $c")
+        $rearmAt = (Get-Date).AddSeconds(6)  # si el firmware no retoma solo, se lo pide
+      } elseif ($c -match '^AUD\|mon_inicio') {
+        $rearmAt = $null
+      } elseif (($l -replace '[\x20-\x7E]', '').Length -gt 20) {
+        $m.garbage++
+      }
+    }
+    if ($rearmAt -and (Get-Date) -gt $rearmAt) { $rearmAt = $null; Send "monitor on $PeriodS" }
+    if ((Get-Date) -gt $nextSummary) { $nextSummary = (Get-Date).AddMinutes(30); Write-Summary 'parcial' }
+  } catch {
+    Write-Log $nightLog "REGISTRADOR: error $($_.Exception.Message)"
+  }
+  Start-Sleep -Milliseconds 200
+}
+Write-Summary 'final'
+Set-Status 'monitor terminado'
+try { $script:serial.Close() } catch { }

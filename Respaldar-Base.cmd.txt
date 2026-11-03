@@ -1,0 +1,4 @@
+@echo off
+rem PastiYa: respaldo de la base del servidor en la carpeta respaldo-servidor.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0herramientas\respaldar-base.ps1"
+pause

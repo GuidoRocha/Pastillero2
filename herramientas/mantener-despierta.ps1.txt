@@ -1,0 +1,13 @@
+# PastiYa: mantiene la PC despierta (sin suspenderse) mientras esta ventana este abierta, para que
+# el servidor, el bot y el tunel sigan andando. No cambia la configuracion de energia de Windows:
+# usa el mismo pedido que los reproductores de video (SetThreadExecutionState). Cerrar la ventana
+# lo deja de pedir. Ojo: cerrar la tapa de la notebook puede suspenderla igual.
+Add-Type -Namespace PastiYa -Name Power -MemberDefinition '[System.Runtime.InteropServices.DllImport("kernel32.dll")] public static extern uint SetThreadExecutionState(uint flags);'
+$ES_CONTINUOUS = [uint32]'0x80000000'
+$ES_SYSTEM_REQUIRED = [uint32]1
+$host.UI.RawUI.WindowTitle = 'PastiYa - mantener la PC despierta'
+Write-Host 'PastiYa: la PC no se va a suspender mientras esta ventana este abierta.' -ForegroundColor Cyan
+while ($true) {
+  [void][PastiYa.Power]::SetThreadExecutionState($ES_CONTINUOUS -bor $ES_SYSTEM_REQUIRED)
+  Start-Sleep -Seconds 30
+}

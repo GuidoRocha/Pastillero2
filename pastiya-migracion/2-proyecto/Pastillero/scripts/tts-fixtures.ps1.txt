@@ -1,0 +1,57 @@
+# Genera los audios sinteticos de eval/audio a partir de eval/audio/transcripts.txt.
+#
+#   powershell -ExecutionPolicy Bypass -File scripts/tts-fixtures.ps1
+#
+# Solo Windows: usa las voces de System.Speech (tts-mx-* = Sabina es-MX, tts-es-* = Helena
+# es-ES; "lento" en el nombre = mas despacio). Sintetiza WAV 16 kHz mono y lo pasa a
+# OGG/Opus 16 kbps mono, como una nota de voz de WhatsApp o Telegram, con el ffmpeg del
+# PATH o, si no hay, con el de la imagen pastillero-app (docker compose build app).
+# Las lineas que no empiezan con tts- (grabaciones reales) no se tocan.
+
+$ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
+$audioDir = Join-Path $root 'eval/audio'
+$list = Join-Path $audioDir 'transcripts.txt'
+$work = Join-Path ([System.IO.Path]::GetTempPath()) 'pastillero-tts'
+New-Item -ItemType Directory -Force $work | Out-Null
+
+Add-Type -AssemblyName System.Speech
+$voices = @{ 'mx' = 'Microsoft Sabina Desktop'; 'es' = 'Microsoft Helena Desktop' }
+$format = New-Object System.Speech.AudioFormat.SpeechAudioFormatInfo(16000,
+  [System.Speech.AudioFormat.AudioBitsPerSample]::Sixteen,
+  [System.Speech.AudioFormat.AudioChannel]::Mono)
+$localFfmpeg = Get-Command ffmpeg -ErrorAction SilentlyContinue
+
+foreach ($line in Get-Content -Encoding UTF8 $list) {
+  if ($line.Trim() -eq '' -or $line.TrimStart().StartsWith('#')) { continue }
+  $parts = $line.Split('|') | ForEach-Object { $_.Trim() }
+  $file = $parts[0]
+  if (-not $file.StartsWith('tts-')) { continue }
+  $text = $parts[1]
+  $accent = $file.Split('-')[1]
+  if (-not $voices.ContainsKey($accent)) { throw "No se que voz usar para $file (tts-mx-* o tts-es-*)" }
+
+  $synth = New-Object System.Speech.Synthesis.SpeechSynthesizer
+  try {
+    $synth.SelectVoice($voices[$accent])
+    $synth.Rate = if ($file.Contains('lento')) { -4 } else { 0 }
+    $wav = Join-Path $work ($file -replace '\.ogg$', '.wav')
+    $synth.SetOutputToWaveFile($wav, $format)
+    $synth.Speak($text)
+    $synth.SetOutputToNull()
+  } finally {
+    $synth.Dispose()
+  }
+
+  $ogg = Join-Path $work $file
+  $wavName = Split-Path -Leaf $wav
+  if ($localFfmpeg) {
+    & $localFfmpeg.Source -hide_banner -loglevel error -y -i $wav -c:a libopus -b:a 16k -ac 1 $ogg
+  } else {
+    docker run --rm -v "${work}:/work" --entrypoint ffmpeg pastillero-app `
+      -hide_banner -loglevel error -y -i "/work/$wavName" -c:a libopus -b:a 16k -ac 1 "/work/$file"
+  }
+  if ($LASTEXITCODE -ne 0) { throw "ffmpeg fallo con $file" }
+  Copy-Item $ogg (Join-Path $audioDir $file) -Force
+  Write-Output ("{0,-28} {1,6} bytes  {2}" -f $file, (Get-Item (Join-Path $audioDir $file)).Length, $text)
+}

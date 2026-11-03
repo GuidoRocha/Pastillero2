@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="es-AR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Simulador de pastillero</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>Simulador de pastillero</span>
+        <span class="tag tag-dev">solo desarrollo</span>
+      </div>
+      <div class="picker">
+        <div class="tabs" role="tablist" aria-label="Vista">
+          <button id="tab-all" class="tab" type="button" role="tab">Todos</button>
+          <button id="tab-one" class="tab" type="button" role="tab">Un pastillero</button>
+        </div>
+        <select id="device-select" aria-label="Pastillero"></select>
+        <button id="new-device" class="btn btn-primary" type="button">Nuevo pastillero</button>
+      </div>
+      <div class="backend">
+        <span id="conn" class="dot" title="Conexión con el simulador"></span>
+        <span id="backend-info"></span>
+      </div>
+    </header>
+
+    <div id="empty" class="empty" hidden>
+      <p>No hay pastilleros en el simulador.</p>
+      <p>
+        Tocá <strong>Nuevo pastillero</strong>: se provisiona en el backend (el mismo provisioning
+        del admin) y se enciende acá.
+      </p>
+    </div>
+
+    <section id="overview" class="overview" hidden>
+      <div class="overview-head">
+        <h2>Todos los pastilleros</h2>
+        <span class="muted small" id="overview-note"></span>
+        <span class="spacer"></span>
+        <button id="overview-mute" class="btn btn-small" type="button"></button>
+      </div>
+      <div id="overview-grid" class="overview-grid"></div>
+    </section>
+
+    <main id="main" hidden>
+      <section class="col-device">
+        <article class="card device">
+          <div class="device-head">
+            <div>
+              <div class="code" id="code"></div>
+              <div class="muted" id="device-sub"></div>
+              <div class="nickname-row">
+                <input
+                  id="nickname"
+                  type="text"
+                  maxlength="40"
+                  placeholder="Apodo (solo en esta PC)"
+                  aria-label="Apodo del pastillero"
+                />
+                <button id="nickname-save" class="btn btn-small" type="button">Guardar</button>
+              </div>
+            </div>
+            <div class="chips" id="status-chips"></div>
+          </div>
+
+          <div id="pairing-banner" class="banner" hidden></div>
+
+          <div class="oled-wrap" id="oled-wrap" hidden>
+            <canvas
+              id="oled"
+              width="128"
+              height="64"
+              aria-label="Pantalla OLED de 128 por 64"
+            ></canvas>
+            <div class="oled-caption">
+              Pantalla OLED 128×64 (opcional, a decidir con el cliente)
+            </div>
+          </div>
+
+          <div class="box" id="box" aria-label="Pastillero: 7 días por día y noche"></div>
+
+          <div class="actuators">
+            <div class="buzzer" id="buzzer" aria-live="polite">
+              <svg viewBox="0 0 64 64" aria-hidden="true">
+                <path d="M12 24h10l14-11v38L22 40H12z" />
+                <path class="wave w1" d="M44 22c4 3 4 17 0 20" />
+                <path class="wave w2" d="M50 16c8 6 8 26 0 32" />
+              </svg>
+              <div class="buzzer-label" id="buzzer-label">Buzzer en silencio</div>
+              <button id="mute" class="btn btn-small" type="button"></button>
+            </div>
+
+            <div class="big-button-wrap">
+              <button
+                id="big-button"
+                class="big-button"
+                type="button"
+                aria-describedby="button-hint"
+              >
+                <span>BOTÓN</span>
+              </button>
+              <div id="button-hint" class="muted small">
+                Clic: confirma la toma (o vincula si no suena).<br />Mantené 5 s: portal Wi-Fi.
+              </div>
+            </div>
+          </div>
+
+          <div class="countdowns" id="countdowns"></div>
+        </article>
+
+        <article class="card sim-only">
+          <h2>Solo simulador <span class="muted small">(esto no existe en el pastillero)</span></h2>
+          <div class="sim-grid">
+            <div class="control">
+              <span class="control-label">Wi-Fi</span>
+              <button id="wifi-toggle" class="btn" type="button"></button>
+            </div>
+            <div class="control">
+              <label class="control-label" for="battery">Pilas</label>
+              <input id="battery" type="range" min="2800" max="4600" step="50" />
+              <span id="battery-value" class="mono"></span>
+              <button id="battery-apply" class="btn btn-small" type="button">Aplicar</button>
+            </div>
+            <div class="control">
+              <span class="control-label">Sincronizar</span>
+              <button id="sync-now" class="btn" type="button">Sincronizar ahora</button>
+            </div>
+            <div class="control">
+              <span class="control-label">Intervalo de sync</span>
+              <label class="radio"
+                ><input type="radio" name="sync-mode" value="server" /> el del servidor</label
+              >
+              <label class="radio"
+                ><input type="radio" name="sync-mode" value="fast" /> 1 min</label
+              >
+            </div>
+            <div class="control">
+              <span class="control-label">Prueba</span>
+              <button id="test-alarm" class="btn" type="button">Alarma de prueba en 2 min</button>
+            </div>
+            <div class="control">
+              <span class="control-label">Energía</span>
+              <button id="power-cut" class="btn btn-warn" type="button">Corte de energía</button>
+            </div>
+            <div class="control">
+              <span class="control-label">Alarmas</span>
+              <button id="config-enter" class="btn" type="button">Modo configuración</button>
+            </div>
+            <div class="control">
+              <span class="control-label">Pantalla</span>
+              <label class="switch"
+                ><input id="display-toggle" type="checkbox" /> con pantalla</label
+              >
+            </div>
+            <div class="control">
+              <span class="control-label">Vincular solo</span>
+              <label class="switch"
+                ><input id="autopair-toggle" type="checkbox" /> apretar el botón cuando manden el
+                código</label
+              >
+            </div>
+            <div class="control" id="portal-control" hidden>
+              <span class="control-label">Portal Wi-Fi</span>
+              <button id="portal-save" class="btn btn-primary" type="button">
+                Guardar credenciales
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section class="col-panels">
+        <article class="card">
+          <h2>Alarmas <span class="tag" id="alarms-version"></span></h2>
+          <div id="alarms"></div>
+        </article>
+
+        <article class="card">
+          <h2>Lo que le llegó a los contactos <span class="muted small">(del admin)</span></h2>
+          <div id="contacts"></div>
+        </article>
+
+        <article class="card">
+          <h2>Cola de eventos</h2>
+          <div id="queue"></div>
+        </article>
+
+        <article class="card">
+          <h2>Requests y respuestas</h2>
+          <div id="requests"></div>
+        </article>
+
+        <article class="card">
+          <h2>Log del pastillero</h2>
+          <div id="log" class="log mono"></div>
+        </article>
+      </section>
+    </main>
+
+    <dialog id="config-dialog">
+      <form method="dialog" id="config-form">
+        <h2>Modo configuración</h2>
+        <p class="muted">
+          Editás las alarmas en el pastillero. Al salir se manda <strong>un solo</strong>
+          <code>local_change</code> con el set completo y los contactos reciben el aviso.
+        </p>
+        <table class="config-table">
+          <thead>
+            <tr>
+              <th>Hora</th>
+              <th>Días</th>
+              <th>Período</th>
+              <th>Etiqueta</th>
+              <th>Activa</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="config-rows"></tbody>
+        </table>
+        <div class="config-actions">
+          <button id="config-add" class="btn" type="button">Agregar alarma</button>
+          <span class="spacer"></span>
+          <button id="config-cancel" class="btn" type="button">Cancelar</button>
+          <button id="config-save" class="btn btn-primary" type="button">Salir y enviar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="new-dialog">
+      <form method="dialog" id="new-form">
+        <h2>Nuevos pastilleros</h2>
+        <p class="muted">
+          Cada uno se provisiona en el backend y se enciende acá. Repartí un código por tester: le
+          escriben al bot, mandan el código y listo.
+        </p>
+        <div class="new-grid">
+          <label for="new-count" class="control-label">Cuántos</label>
+          <input id="new-count" type="number" min="1" max="10" value="1" />
+          <label for="new-names" class="control-label">Apodos (uno por línea, opcional)</label>
+          <textarea
+            id="new-names"
+            rows="4"
+            placeholder="Tester 1&#10;Tester 2&#10;Tester 3"
+          ></textarea>
+          <label class="switch"
+            ><input id="new-autopair" type="checkbox" checked /> Vincular solo: apretar el botón
+            cuando el tester mande el código</label
+          >
+          <p class="muted small">
+            Los apodos quedan solo en esta PC (no van al backend). Mejor sin nombres completos.
+          </p>
+        </div>
+        <div id="new-result" hidden></div>
+        <div class="config-actions">
+          <span class="spacer"></span>
+          <button id="new-cancel" class="btn" type="button">Cerrar</button>
+          <button id="new-create" class="btn btn-primary" type="button">Crear</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+  </body>
+</html>

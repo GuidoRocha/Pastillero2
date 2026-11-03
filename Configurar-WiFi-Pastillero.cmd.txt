@@ -1,0 +1,3 @@
+@echo off
+rem Pastiya: carga el Wi-Fi de la casa en el pastillero por el cable USB.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Configurar-WiFi-Pastillero.ps1"

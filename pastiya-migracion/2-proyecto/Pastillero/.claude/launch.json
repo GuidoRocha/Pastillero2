@@ -1,0 +1,12 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "sim-web",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "sim:web"],
+      "port": 4100,
+      "url": "http://127.0.0.1:4100"
+    }
+  ]
+}

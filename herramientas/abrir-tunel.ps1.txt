@@ -1,0 +1,43 @@
+# PastiYa: abre (si no esta abierto) el tunel de Cloudflare que publica el servidor de esta PC en
+# internet, para que el pastillero funcione conectado a CUALQUIER red (otra casa, la presentacion).
+# - Es un "quick tunnel": gratis, sin cuenta. La direccion (xxx.trycloudflare.com) CAMBIA cada vez
+#   que se abre: si se cierra o se reinicia la PC, hay que volver a pasarsela al pastillero
+#   (Cambiar-Servidor-Pastillero.cmd -Tunel, con el pastillero por USB).
+# - Publica solo el puerto 3000 (servidor); el simulador web (4100) no.
+# - -Pastillero: despues de abrirlo, se la pasa al pastillero (tiene que estar por USB).
+param([switch]$Pastillero)
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+$logDir = Join-Path $root 'registros'
+New-Item -ItemType Directory -Force $logDir | Out-Null
+$log = Join-Path $logDir 'tunel.log'
+$exe = 'C:\Program Files (x86)\cloudflared\cloudflared.exe'
+if (-not (Test-Path $exe)) { $exe = (Get-Command cloudflared -ErrorAction SilentlyContinue).Source }
+if (-not $exe) { Write-Host '  No esta cloudflared. Instalalo: winget install Cloudflare.cloudflared' -ForegroundColor Red; return }
+
+$running = Get-Process cloudflared -ErrorAction SilentlyContinue
+if (-not $running) {
+  if (Test-Path $log) { Remove-Item $log -Force }
+  # Proceso aparte (ventana minimizada): sigue andando aunque se cierre esta ventana.
+  Start-Process -FilePath 'cmd.exe' -ArgumentList "/c title PastiYa - tunel a internet && `"$exe`" tunnel --no-autoupdate --url http://localhost:3000 > `"$log`" 2>&1" -WindowStyle Minimized
+  Write-Host '  Abriendo el tunel...' -ForegroundColor Cyan
+} else {
+  Write-Host '  El tunel ya estaba abierto.' -ForegroundColor Cyan
+}
+$url = $null
+for ($i = 0; $i -lt 40 -and -not $url; $i++) {
+  Start-Sleep -Seconds 1
+  $m = Select-String -Path $log -Pattern 'https://([a-z0-9-]+\.trycloudflare\.com)' -ErrorAction SilentlyContinue | Select-Object -Last 1
+  if ($m) { $url = 'http://' + $m.Matches[0].Groups[1].Value }
+}
+if (-not $url) { Write-Host '  No aparecio la direccion del tunel. Revisa registros\tunel.log.' -ForegroundColor Red; return }
+Set-Content -Path (Join-Path $logDir 'tunel-url.txt') -Value $url -Encoding ASCII
+Start-Sleep -Seconds 4
+try { $null = Invoke-WebRequest "$url/health" -UseBasicParsing -TimeoutSec 15; $ok = $true } catch { $ok = $false }
+Write-Host ''
+Write-Host "  Direccion del servidor por internet: $url" -ForegroundColor Green
+if ($ok) { Write-Host '  El servidor responde por el tunel.' -ForegroundColor Green }
+else { Write-Host '  El servidor todavia no responde por el tunel (Iniciar-Pastiya.cmd abierto?). Proba en un minuto.' -ForegroundColor Yellow }
+if ($Pastillero) {
+  & (Join-Path $PSScriptRoot 'cambiar-servidor.ps1') -Url $url
+}

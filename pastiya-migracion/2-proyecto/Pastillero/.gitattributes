@@ -1,0 +1,13 @@
+# El repo se trabaja en Windows y corre en contenedores Linux: todo en LF.
+# Sin esto, `docker/entrypoint.sh` se clona con CRLF y el contenedor falla con
+# "not found" al leer el shebang.
+* text=auto eol=lf
+
+*.sh      text eol=lf
+*.sql     text eol=lf
+*.prisma  text eol=lf
+Dockerfile text eol=lf
+
+*.png binary
+*.jpg binary
+*.ico binary

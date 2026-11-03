@@ -1,0 +1,4 @@
+@echo off
+rem PastiYa: apaga el servidor y bot, el simulador, el tunel y "mantener despierta". La base queda prendida.
+title PastiYa - cerrar
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0herramientas\cerrar-pastiya.ps1"

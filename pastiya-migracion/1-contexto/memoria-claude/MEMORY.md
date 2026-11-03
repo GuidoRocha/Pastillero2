@@ -1,0 +1,8 @@
+- [Objetivo Pastiya](pastillero-objetivo.md) — firmware real + backend en AWS + bot Telegram; plan etapas A-F; análisis en analisis/
+- [Hardware real](pastillero-hardware-real.md) — pinout del manual (LCD, 3 botones, LED de 2 colores sin verificar, sin DS3231) y estado medido; el pinout nuevo está en el plan de rearmado
+- [GPIO2 no arranca](pastillero-gpio2-no-arranca.md) — boot mode (2,7) por el LED a masa en D4 (confirmado con la resistencia; color sin verificar); arreglo: LED a D0
+- [Decisiones de producto](pastillero-decisiones-producto.md) — a pilas, alarma 3 min, demo, AWS+dominio, bot definitivo, no desoldar
+- [Auditoría y rearmado](pastillero-auditoria-y-rearmado.md) — resultados del 27/10 (una línea del LCD no llega a D2, botones sueltos, A0 en D3, 295 rondas sin cambios) y plan entregado; el dueño no lo aceptó todavía
+- [Entender antes de construir](feedback-entender-antes-de-construir.md) — el usuario quiere análisis profundo antes de escribir código
+- [Web y repo de docs](pastiya-docs-web.md) — analisis/ es repo git (GuidoRocha/pastiya-docs privado, 0bcbf47 subido) + web por artifact; cómo regenerar
+- [Paquete de migración](pastiya-migracion.md) — zip para otra PC (1-contexto, 2-proyecto espejo, 3-web, 4-hardware) + zip aparte con el .env

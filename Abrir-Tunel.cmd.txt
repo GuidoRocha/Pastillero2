@@ -1,0 +1,3 @@
+@echo off
+rem PastiYa: abre el tunel a internet (el pastillero funciona desde cualquier red). Con el pastillero por USB, le pasa la direccion.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0herramientas\abrir-tunel.ps1" -Pastillero

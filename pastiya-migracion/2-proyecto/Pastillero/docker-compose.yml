@@ -1,0 +1,66 @@
+# Stack local del pastillero: app + postgres (+ cloudflared opcional).
+#
+#   docker compose up -d            -> app y base
+#   docker compose --profile tunnel up -d  -> ademas expone el backend por Cloudflare Tunnel
+#
+# Todas las variables salen del `.env` (ver .env.example). No hay secretos aca.
+
+name: pastillero
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-pastillero}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?falta POSTGRES_PASSWORD en el .env}
+      POSTGRES_DB: ${POSTGRES_DB:-pastillero}
+      # Base determinista: los instantes se guardan en UTC (spec §4).
+      TZ: UTC
+      PGTZ: UTC
+    ports:
+      # Expuesto solo en loopback para poder correr `npm run dev` y los tests
+      # de integracion contra esta base.
+      - '127.0.0.1:${POSTGRES_PORT:-5432}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test:
+        ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-pastillero} -d ${POSTGRES_DB:-pastillero}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - .env
+    environment:
+      # Dentro de la red de compose la base se llama `postgres`, no `localhost`.
+      DATABASE_URL: postgresql://${POSTGRES_USER:-pastillero}:${POSTGRES_PASSWORD}@postgres:5432/${POSTGRES_DB:-pastillero}?schema=public
+      HOST: 0.0.0.0
+      PORT: 3000
+    ports:
+      - '${PORT:-3000}:3000'
+
+  # Exposicion publica del prototipo (spec §3).
+  # Requiere CLOUDFLARE_TUNNEL_TOKEN en el .env: compose interpola las variables
+  # de todos los servicios, incluso los de un perfil apagado, asi que no se puede
+  # marcar como obligatoria con `:?` sin romper `docker compose up`.
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    profiles: [tunnel]
+    depends_on:
+      - app
+    command: tunnel --no-autoupdate run --token ${CLOUDFLARE_TUNNEL_TOKEN}
+
+volumes:
+  pgdata:

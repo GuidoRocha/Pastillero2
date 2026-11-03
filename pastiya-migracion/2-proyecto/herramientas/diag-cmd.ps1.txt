@@ -1,0 +1,28 @@
+param([string]$Port = 'COM4', [string]$Cmds = 'pins', [int]$WaitMs = 1500, [int]$ListenMs = 0)
+# -Cmds separa los comandos con ';' (pwsh -File no pasa arrays).
+$Commands = $Cmds -split ';' | Where-Object { $_ -ne '' }
+# Manda comandos al firmware de diagnóstico sin resetear la placa (DTR y RTS en falso) e imprime
+# lo que responde. Con -ListenMs se queda escuchando después (por ejemplo, botones apretados).
+$p = New-Object System.IO.Ports.SerialPort $Port, 115200, 'None', 8, 'One'
+$p.DtrEnable = $false; $p.RtsEnable = $false
+$p.Open()
+Start-Sleep -Milliseconds 200
+$pending = $p.ReadExisting()
+if ($pending) { $pending.TrimEnd() }
+foreach ($c in $Commands) {
+  ">> $c"
+  $p.Write("$c`n")
+  $sw = [Diagnostics.Stopwatch]::StartNew(); $buf = ''
+  while ($sw.ElapsedMilliseconds -lt $WaitMs) { $buf += $p.ReadExisting(); Start-Sleep -Milliseconds 40 }
+  $buf.TrimEnd()
+}
+if ($ListenMs -gt 0) {
+  ">> escuchando $ListenMs ms"
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  while ($sw.ElapsedMilliseconds -lt $ListenMs) {
+    $chunk = $p.ReadExisting()
+    if ($chunk) { '{0,6:N1}s {1}' -f ($sw.ElapsedMilliseconds / 1000), $chunk.TrimEnd() }
+    Start-Sleep -Milliseconds 100
+  }
+}
+$p.Close()

@@ -1,0 +1,65 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  native:
+    name: tests nativos (src/core)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+      - run: pip install platformio
+      - run: pio test -e native
+
+  build:
+    name: compila ${{ matrix.env }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        env:
+          - d1mini
+          - d1mini_dev
+          - bench_sleep
+          - bench_wake_timer
+          - bench_wake_rtc
+          - bench_wake_button
+          - bench_buzzer
+          - bench_adc
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ runner.os }}-${{ hashFiles('platformio.ini') }}
+      - run: pip install platformio
+      - run: pio run -e ${{ matrix.env }}
+
+  contract:
+    name: docs/contract identico al backend
+    runs-on: ubuntu-latest
+    # El backend es otro repo: si no esta disponible como checkout hermano, el paso se
+    # salta (el diff se corre a mano con scripts/check-contract.sh).
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if [[ -n "${BACKEND_REPO_URL:-}" ]]; then
+            git clone --depth 1 "$BACKEND_REPO_URL" ../Pastillero
+            scripts/check-contract.sh
+          else
+            echo "BACKEND_REPO_URL no definido: se salta el diff del contrato"
+          fi
+        env:
+          BACKEND_REPO_URL: ${{ vars.BACKEND_REPO_URL }}

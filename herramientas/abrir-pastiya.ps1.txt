@@ -1,0 +1,125 @@
+# PastiYa: prende TODO lo que hace falta para que el pastillero y el bot anden, con un solo doble clic
+# (Abrir-PastiYa.cmd o el acceso directo "PastiYa" del escritorio). Lo que ya esta prendido no lo
+# vuelve a abrir, asi que se puede usar las veces que quieras.
+#   1. Base de datos (servicio postgresql-16, arranca sola con Windows: solo lo revisa).
+#   2. "PastiYa - mantener la PC despierta".
+#   3. "PastiYa - servidor y bot" (puerto 3000) y espera a que responda.
+#   4. "PastiYa - simulador web" (puerto 4100).
+#   5. "PastiYa - tunel a internet" y, si la direccion cambio, se la pasa al pastillero por USB.
+#   6. Abre el simulador en el navegador y muestra el resumen.
+# Para apagar todo: Cerrar-PastiYa.cmd.
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+$back = Join-Path $root 'pastiya-migracion\2-proyecto\Pastillero'
+$reg = Join-Path $root 'registros'
+New-Item -ItemType Directory -Force $reg | Out-Null
+$host.UI.RawUI.WindowTitle = 'PastiYa'
+function Say([string]$t, [string]$c = 'Gray') { Write-Host "  $t" -ForegroundColor $c }
+function Listening([int]$port) { [bool](Get-NetTCPConnection -LocalPort $port -State Listen -ErrorAction SilentlyContinue) }
+function Http-Ok([string]$u, [int]$t = 5) { try { $null = Invoke-WebRequest $u -UseBasicParsing -TimeoutSec $t; $true } catch { $false } }
+function Wait-Http([string]$u, [int]$secs) {
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  while ($sw.Elapsed.TotalSeconds -lt $secs) { if (Http-Ok $u 3) { return $true }; Start-Sleep -Seconds 2 }
+  $false
+}
+function Proc-Running([string]$pattern) {
+  [bool](Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine -match $pattern })
+}
+# Las ventanas nuevas heredan este PATH: lo releemos de Windows por si node/npm se instalaron despues.
+$env:Path = [Environment]::GetEnvironmentVariable('Path', 'Machine') + ';' + [Environment]::GetEnvironmentVariable('Path', 'User')
+
+Write-Host ''
+Write-Host '  ===== PastiYa: prendiendo todo =====' -ForegroundColor Cyan
+Write-Host ''
+$problemas = @()
+
+# 1. Base de datos
+$pg = Get-Service postgresql-16 -ErrorAction SilentlyContinue
+if (-not $pg) { Say '[base]      No encuentro el servicio postgresql-16.' Red; $problemas += 'base' }
+elseif ($pg.Status -ne 'Running') {
+  try { Start-Service postgresql-16; Say '[base]      Prendida.' Green }
+  catch { Say '[base]      Esta apagada y no la pude prender. Reinicia la PC o prendela desde "Servicios".' Red; $problemas += 'base' }
+} else { Say '[base]      Andando.' Green }
+
+# 2. Mantener la PC despierta
+if (Proc-Running 'mantener-despierta\.ps1') { Say '[despierta] Ya estaba abierta.' Green }
+else {
+  Start-Process powershell -ArgumentList '-NoProfile', '-ExecutionPolicy', 'Bypass', '-File', "`"$PSScriptRoot\mantener-despierta.ps1`"" -WindowStyle Minimized
+  Say '[despierta] Abierta: la PC no se suspende mientras este prendida.' Green
+}
+
+# 3. Servidor y bot (un solo servidor leyendo el bot: si el puerto 3000 ya esta, no abre otro)
+if (Listening 3000) { Say '[servidor]  Ya estaba prendido.' Green }
+else {
+  Start-Process cmd.exe -ArgumentList '/k', 'title PastiYa - servidor y bot && npm run dev' -WorkingDirectory $back -WindowStyle Minimized
+  Say '[servidor]  Prendiendo (puede tardar hasta un minuto)...' Cyan
+}
+if (Wait-Http 'http://127.0.0.1:3000/ready' 90) { Say '[servidor]  Responde: base y tareas OK. El bot de Telegram esta escuchando.' Green }
+else { Say '[servidor]  No responde. Abri la ventana "PastiYa - servidor y bot" y fijate el error.' Red; $problemas += 'servidor' }
+
+# 4. Simulador web
+if (Listening 4100) { Say '[simulador] Ya estaba prendido.' Green }
+else {
+  Start-Process cmd.exe -ArgumentList '/k', 'title PastiYa - simulador web && npm run sim:web -- --backend http://localhost:3000 --port 4100 --store .device-sim' -WorkingDirectory $back -WindowStyle Minimized
+  if (Wait-Http 'http://127.0.0.1:4100' 40) { Say '[simulador] Prendido: http://127.0.0.1:4100' Green }
+  else { Say '[simulador] No responde (no es grave: el pastillero real y el bot no lo necesitan).' Yellow }
+}
+
+# 5. Tunel a internet
+Write-Host ''
+& (Join-Path $PSScriptRoot 'abrir-tunel.ps1') 6>$null | Out-Null
+$urlFile = Join-Path $reg 'tunel-url.txt'
+$url = if (Test-Path $urlFile) { (Get-Content $urlFile -TotalCount 1).Trim() } else { '' }
+if (-not $url) { Say '[tunel]     No se pudo abrir. Revisa registros\tunel.log.' Red; $problemas += 'tunel' }
+else {
+  # Un tunel nuevo tarda unos segundos en aparecer en internet.
+  if (Wait-Http "$url/health" 60) { Say "[tunel]     Andando: $url" Green }
+  else { Say "[tunel]     Abierto ($url) pero todavia no responde por internet. Suele arreglarse solo en un minuto." Yellow }
+}
+
+# 6. El pastillero: tiene que conocer la direccion del tunel
+$pasFile = Join-Path $reg 'pastillero-servidor.txt'
+$pasUrl = if (Test-Path $pasFile) { (Get-Content $pasFile -TotalCount 1).Trim() } else { '' }
+if ($url -and $pasUrl -eq $url) {
+  Say '[pastillero] Ya conoce esta direccion: no hace falta enchufarlo.' Green
+} elseif ($url) {
+  Write-Host ''
+  Say '[pastillero] La direccion del tunel es NUEVA y el pastillero todavia no la conoce.' Yellow
+  Say '             Enchufa el pastillero a esta PC con el cable USB (pilas o no, da igual).' Yellow
+  Say '             Lo espero 5 minutos. Para saltearlo y hacerlo despues, toca cualquier tecla.' Yellow
+  $port = $null
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  while (-not $port -and $sw.Elapsed.TotalMinutes -lt 5) {
+    $ch = @(Get-CimInstance Win32_PnPEntity | ForEach-Object { if ($_.Name -match 'CH340.*\((COM\d+)\)') { $Matches[1] } })
+    if ($ch.Count -ge 1) { $port = $ch[0]; break }
+    $key = $false
+    try { if ([Console]::KeyAvailable) { $null = [Console]::ReadKey($true); $key = $true } } catch {}
+    if ($key) { break }
+    Start-Sleep -Seconds 2
+  }
+  if ($port) {
+    Say "[pastillero] Lo veo en $port. Le paso la direccion..." Cyan
+    Start-Sleep -Seconds 2
+    & (Join-Path $PSScriptRoot 'cambiar-servidor.ps1') -Port $port -Url $url -SinPausa
+    $pasUrl = if (Test-Path $pasFile) { (Get-Content $pasFile -TotalCount 1).Trim() } else { '' }
+    if ($pasUrl -ne $url) { $problemas += 'pastillero' }
+  } else {
+    Say '[pastillero] Salteado. Hasta que se lo pases suena igual, pero no recibe lo del bot.' Yellow
+    Say '             Despues: enchufalo por USB y volve a abrir PastiYa (o Abrir-Tunel.cmd).' Yellow
+    $problemas += 'pastillero'
+  }
+}
+
+Start-Process 'http://127.0.0.1:4100'
+Write-Host ''
+if ($problemas.Count -eq 0) {
+  Write-Host '  ===== LISTO: todo andando =====' -ForegroundColor Green
+} else {
+  Write-Host "  ===== Falta revisar: $($problemas -join ', ') (mira los mensajes de arriba) =====" -ForegroundColor Yellow
+}
+Write-Host ''
+Say 'Las ventanas "PastiYa - ..." quedan minimizadas en la barra de tareas: NO las cierres.'
+Say 'Esta ventana si la podes cerrar. Para apagar todo: Cerrar-PastiYa.cmd.'
+Say 'Deja la notebook con el cargador y la tapa abierta.'
+Write-Host ''
+Read-Host '  Enter para cerrar esta ventana'

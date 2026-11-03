@@ -1,0 +1,430 @@
+// Modelo de datos del pastillero inteligente. Fuente: docs/spec.md §4.
+// Convenciones:
+//  - Identificadores y valores de enum en ingles; textos de usuario en src/texts/es-AR.ts.
+//  - Instantes en UTC (timestamptz). Hora de alarma: TIME de pared local + device.tz.
+//  - Las restricciones que Prisma no sabe expresar (indices unicos parciales y CHECK)
+//    viven en el SQL de la migracion y estan cubiertas por tests de integracion (ADR 0014).
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Channel {
+  whatsapp
+  telegram
+  fake
+}
+
+enum LinkRole {
+  primary
+  caregiver
+}
+
+enum PairingStatus {
+  pending
+  confirmed
+  expired
+}
+
+enum AlarmPeriod {
+  day
+  night
+}
+
+/// weekly manda con days_of_week; every_other_day manda con anchor_date (ADR 0001).
+enum AlarmFrequency {
+  weekly
+  every_other_day
+}
+
+enum AlarmCreatedBy {
+  bot
+  device
+  admin
+}
+
+enum OccurrenceState {
+  scheduled
+  ringing
+  confirmed
+  missed
+  confirmed_late
+  unknown
+}
+
+enum MissedSource {
+  device
+  server
+}
+
+enum NotificationKind {
+  ringing
+  confirmed
+  missed
+  late_confirmed
+  local_change
+  device_unreachable
+  device_down
+  device_back
+  battery_low
+  optout_notice
+  welcome
+  consent
+}
+
+enum DeliveryStatus {
+  queued
+  sent
+  delivered
+  read
+  failed
+  expired
+}
+
+enum AuditActor {
+  device
+  bot
+  admin
+  system
+}
+
+model Device {
+  id String @id @default(uuid()) @db.Uuid
+
+  deviceCode String @unique @map("device_code") @db.VarChar(16)
+
+  /// Secreto HMAC cifrado con AES-256-GCM (DEVICE_SECRET_KEK). Nunca se loguea.
+  secretEnc Bytes @map("secret_enc")
+
+  alarmsVersion Int @default(0) @map("alarms_version")
+
+  /// Contador monotonico: los local_id no se reutilizan nunca (ADR 0011).
+  nextLocalId Int @default(1) @map("next_local_id") @db.SmallInt
+
+  lastSeenAt   DateTime? @map("last_seen_at") @db.Timestamptz(3)
+  batteryMv    Int?      @map("battery_mv")
+  fwVersion    String?   @map("fw_version") @db.VarChar(32)
+  tz           String    @default("America/Argentina/Buenos_Aires") @db.VarChar(64)
+  compartments Int       @default(7) @db.SmallInt
+
+  /// down_notified_at, battery_notified_at
+  flags Json @default("{}")
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  links         ChannelLink[]
+  pairings      Pairing[]
+  alarms        Alarm[]
+  occurrences   AlarmOccurrence[]
+  events        DeviceEvent[]
+  notifications Notification[]
+  nonces        DeviceNonce[]
+  auditLogs     AuditLog[]
+
+  @@index([lastSeenAt])
+  @@map("device")
+}
+
+model ChannelLink {
+  id       String @id @default(uuid()) @db.Uuid
+  deviceId String @map("device_id") @db.Uuid
+
+  channel Channel
+
+  /// E.164 en WhatsApp, chat id en Telegram. Nunca se loguea completo.
+  externalId String  @map("external_id") @db.VarChar(64)
+  bsuid      String? @db.VarChar(64)
+
+  role LinkRole
+
+  notificationsEnabled Boolean @default(true) @map("notifications_enabled")
+  notifyRinging        Boolean @default(true) @map("notify_ringing")
+  notifyConfirmed      Boolean @default(true) @map("notify_confirmed")
+
+  /// Sin optin_at no sale ninguna notificacion (spec §8).
+  optinAt          DateTime? @map("optin_at") @db.Timestamptz(3)
+  optinTextVersion String?   @map("optin_text_version") @db.VarChar(32)
+
+  lastInboundAt DateTime? @map("last_inbound_at") @db.Timestamptz(3)
+  /// Pastillero del que se esta hablando cuando el chat tiene varios (ADR 0029): gana el
+  /// selected_at mas reciente; si ninguno lo tiene, el linked_at mas reciente.
+  selectedAt    DateTime? @map("selected_at") @db.Timestamptz(3)
+  linkedAt      DateTime  @default(now()) @map("linked_at") @db.Timestamptz(3)
+  createdAt     DateTime  @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt     DateTime  @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  device            Device             @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  notifications     Notification[]
+  inboundMessages   InboundMessage[]
+  conversationState ConversationState?
+
+  /// Un chat puede tener varios pastilleros, pero uno solo link a cada uno (ADR 0029).
+  @@unique([channel, externalId, deviceId])
+  @@index([deviceId])
+  @@index([bsuid])
+  @@map("channel_link")
+}
+
+model Pairing {
+  id       String @id @default(uuid()) @db.Uuid
+  deviceId String @map("device_id") @db.Uuid
+
+  channel    Channel
+  externalId String   @map("external_id") @db.VarChar(64)
+  role       LinkRole
+
+  status    PairingStatus @default(pending)
+  expiresAt DateTime      @map("expires_at") @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  device Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@index([deviceId])
+  @@index([status, expiresAt])
+  @@map("pairing")
+}
+
+model Alarm {
+  id       String @id @default(uuid()) @db.Uuid
+  deviceId String @map("device_id") @db.Uuid
+
+  /// Id corto que ve el firmware. Unico y no reutilizable dentro del device.
+  localId Int @map("local_id") @db.SmallInt
+
+  /// Agrupa las tomas generadas por "cada X horas".
+  groupId String? @map("group_id") @db.Uuid
+
+  /// Id con el que el pastillero creo la alarma sin Wi-Fi, hasta que adopte el real (ADR 0020).
+  /// Unico por device entre las activas (indice parcial en la migracion).
+  provisionalId Int? @map("provisional_id") @db.SmallInt
+
+  localTime DateTime @map("local_time") @db.Time(0)
+
+  /// Bitmask: bit 0 = lunes ... bit 6 = domingo; 127 = todos.
+  daysOfWeek Int @map("days_of_week") @db.SmallInt
+
+  frequency AlarmFrequency @default(weekly)
+
+  /// Obligatorio si frequency = every_other_day (ADR 0001).
+  anchorDate DateTime? @map("anchor_date") @db.Date
+
+  period AlarmPeriod
+
+  /// Hasta 60 caracteres; la etiqueta corta del firmware se deriva, no se guarda (ADR 0012).
+  pillLabel String @map("pill_label") @db.VarChar(60)
+
+  quantity Int?
+  active   Boolean @default(true)
+
+  createdBy AlarmCreatedBy @map("created_by")
+  createdAt DateTime       @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime       @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  device      Device            @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  occurrences AlarmOccurrence[]
+
+  @@unique([deviceId, localId])
+  @@index([deviceId, active])
+  @@index([groupId])
+  @@map("alarm")
+}
+
+model AlarmOccurrence {
+  id       String @id @default(uuid()) @db.Uuid
+  alarmId  String @map("alarm_id") @db.Uuid
+  deviceId String @map("device_id") @db.Uuid
+
+  scheduledFor DateTime        @map("scheduled_for") @db.Timestamptz(3)
+  state        OccurrenceState @default(scheduled)
+
+  alarmStartedAt DateTime?     @map("alarm_started_at") @db.Timestamptz(3)
+  missedAt       DateTime?     @map("missed_at") @db.Timestamptz(3)
+  missedSource   MissedSource? @map("missed_source")
+  confirmedAt    DateTime?     @map("confirmed_at") @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  alarm         Alarm          @relation(fields: [alarmId], references: [id], onDelete: Cascade)
+  device        Device         @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  notifications Notification[]
+
+  @@unique([alarmId, scheduledFor])
+  @@index([deviceId, scheduledFor])
+  @@index([state, scheduledFor])
+  @@map("alarm_occurrence")
+}
+
+model DeviceEvent {
+  id String @id @default(uuid()) @db.Uuid
+
+  /// Clave de idempotencia que manda el pastillero.
+  eventId String @unique @map("event_id") @db.VarChar(128)
+
+  deviceId String @map("device_id") @db.Uuid
+
+  /// Texto libre: un tipo desconocido se guarda y se loguea, no rompe el lote (ADR 0005).
+  type String @db.VarChar(32)
+
+  payload    Json     @default("{}")
+  deviceTs   DateTime @map("device_ts") @db.Timestamptz(3)
+  receivedAt DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
+
+  /// At-least-once (ADR 0018): null hasta que el handler corrio en la misma transaccion
+  /// que sus efectos. El sweeper reprocesa los que quedan en null mas de 60 s.
+  processedAt     DateTime? @map("processed_at") @db.Timestamptz(3)
+  processAttempts Int       @default(0) @map("process_attempts") @db.SmallInt
+  /// Motivo del ultimo fallo o del rechazo definitivo (payload invalido).
+  processError    String?   @map("process_error") @db.VarChar(200)
+
+  device Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@index([deviceId, receivedAt])
+  @@index([type, receivedAt])
+  @@map("device_event")
+}
+
+model Notification {
+  id String @id @default(uuid()) @db.Uuid
+
+  /// kind:(occurrence_id | device_id):link_id
+  dedupeKey String @unique @map("dedupe_key") @db.VarChar(200)
+
+  kind NotificationKind
+
+  /// Explicito aunque sea derivable del link: lo piden el dedupe_key y el admin (ADR 0002).
+  deviceId     String  @map("device_id") @db.Uuid
+  linkId       String  @map("link_id") @db.Uuid
+  occurrenceId String? @map("occurrence_id") @db.Uuid
+
+  channel           Channel
+  templateName      String? @map("template_name") @db.VarChar(64)
+  /// Texto ya renderizado y variables de plantilla, congelados al encolar (ADR 0019).
+  payload           Json    @default("{}")
+  externalMessageId String? @map("external_message_id") @db.VarChar(128)
+
+  deliveryStatus DeliveryStatus @default(queued) @map("delivery_status")
+  ttlSeconds     Int            @map("ttl_seconds")
+  attempts       Int            @default(0)
+  lastError      String?        @map("last_error")
+  /// Error definitivo que reporto el canal (webhook `failed` de WhatsApp): codigo, subcodigo y traza.
+  errorCode      Int?           @map("error_code")
+  errorSubcode   Int?           @map("error_subcode")
+  errorFbtraceId String?        @map("error_fbtrace_id") @db.VarChar(64)
+  sentAt         DateTime?      @map("sent_at") @db.Timestamptz(3)
+
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  device     Device           @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+  link       ChannelLink      @relation(fields: [linkId], references: [id], onDelete: Cascade)
+  occurrence AlarmOccurrence? @relation(fields: [occurrenceId], references: [id], onDelete: SetNull)
+
+  @@index([deviceId, createdAt])
+  @@index([deliveryStatus, createdAt])
+  @@index([externalMessageId])
+  @@index([linkId, createdAt])
+  @@map("notification")
+}
+
+model InboundMessage {
+  id      String  @id @default(uuid()) @db.Uuid
+  channel Channel
+
+  /// Chat o conversacion de origen: chat id en Telegram, telefono E.164 en WhatsApp.
+  externalChatId String @map("external_chat_id") @db.VarChar(64)
+
+  /// Id del mensaje dentro de ese chat: `message_id` en Telegram, `wamid` en WhatsApp.
+  externalMessageId String @map("external_message_id") @db.VarChar(128)
+
+  linkId String? @map("link_id") @db.Uuid
+
+  /// Se purga a los 30 dias: por eso es nullable.
+  raw Json?
+
+  receivedAt DateTime @default(now()) @map("received_at") @db.Timestamptz(3)
+
+  /// At-least-once (ADR 0018, mismo patron que device_event): null hasta que la conversacion
+  /// lo proceso. El job `inbound-process` lo toma con FOR UPDATE.
+  processedAt     DateTime? @map("processed_at") @db.Timestamptz(3)
+  processAttempts Int       @default(0) @map("process_attempts") @db.SmallInt
+  processError    String?   @map("process_error") @db.VarChar(200)
+
+  /// Tope por hora de un numero sin vincular (ADR 0030): true si se proceso mientras el chat
+  /// no tenia ningun link. `reset:spam` lo pone en false. Indice parcial en la migracion.
+  countsUnlinked Boolean @default(false) @map("counts_unlinked")
+
+  link ChannelLink? @relation(fields: [linkId], references: [id], onDelete: SetNull)
+
+  /// Dedupe de webhooks (ADR 0015): un mensaje es unico dentro de su chat y canal.
+  @@unique([channel, externalChatId, externalMessageId])
+  @@index([linkId, receivedAt])
+  @@index([receivedAt])
+  @@map("inbound_message")
+}
+
+model ConversationState {
+  id     String @id @default(uuid()) @db.Uuid
+  linkId String @unique @map("link_id") @db.Uuid
+
+  /// El conjunto de pasos lo fija el dominio en la etapa 3.
+  step String @default("idle") @db.VarChar(32)
+
+  draft         Json     @default("{}")
+  pendingFields String[] @map("pending_fields")
+  lastField     String?  @map("last_field") @db.VarChar(32)
+
+  /// Topes de costo por dia (spec §9): dia calendario en DEFAULT_TZ, contadores que se reinician al cambiar.
+  usageDay          DateTime? @map("usage_day") @db.Date
+  llmCallsToday     Int       @default(0) @map("llm_calls_today") @db.SmallInt
+  audioSecondsToday Int       @default(0) @map("audio_seconds_today")
+
+  expiresAt DateTime @map("expires_at") @db.Timestamptz(3)
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  link ChannelLink @relation(fields: [linkId], references: [id], onDelete: Cascade)
+
+  @@index([expiresAt])
+  @@map("conversation_state")
+}
+
+model DeviceNonce {
+  id       String @id @default(uuid()) @db.Uuid
+  deviceId String @map("device_id") @db.Uuid
+
+  nonce  String   @db.VarChar(64)
+  seenAt DateTime @default(now()) @map("seen_at") @db.Timestamptz(3)
+
+  device Device @relation(fields: [deviceId], references: [id], onDelete: Cascade)
+
+  @@unique([deviceId, nonce])
+  @@index([seenAt])
+  @@map("device_nonce")
+}
+
+model AuditLog {
+  id String @id @default(uuid()) @db.Uuid
+
+  /// Nullable para que el rastro sobreviva al borrado de un pastillero.
+  deviceId String? @map("device_id") @db.Uuid
+
+  actor  AuditActor
+  action String     @db.VarChar(64)
+  before Json?
+  after  Json?
+  at     DateTime   @default(now()) @db.Timestamptz(3)
+
+  device Device? @relation(fields: [deviceId], references: [id], onDelete: SetNull)
+
+  @@index([deviceId, at])
+  @@index([at])
+  @@map("audit_log")
+}

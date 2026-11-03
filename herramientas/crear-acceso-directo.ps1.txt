@@ -1,0 +1,46 @@
+# PastiYa: crea los accesos directos "PastiYa" (prende todo) y "PastiYa - apagar" en el escritorio,
+# con un icono de pastilla (herramientas\pastiya.ico, se genera si no esta).
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+$ico = Join-Path $PSScriptRoot 'pastiya.ico'
+if (-not (Test-Path $ico)) {
+  Add-Type -AssemblyName System.Drawing
+  $bmp = New-Object System.Drawing.Bitmap 256, 256
+  $g = [System.Drawing.Graphics]::FromImage($bmp)
+  $g.SmoothingMode = 'AntiAlias'
+  $g.Clear([System.Drawing.Color]::Transparent)
+  $g.TranslateTransform(128, 128); $g.RotateTransform(-40); $g.TranslateTransform(-128, -128)
+  # Capsula: mitad azul y mitad blanca, con borde oscuro.
+  $left = New-Object System.Drawing.Drawing2D.GraphicsPath
+  $left.AddArc(24, 78, 100, 100, 90, 180); $left.AddLine(74, 78, 128, 78); $left.AddLine(128, 78, 128, 178); $left.AddLine(128, 178, 74, 178); $left.CloseFigure()
+  $right = New-Object System.Drawing.Drawing2D.GraphicsPath
+  $right.AddArc(132, 78, 100, 100, 270, 180); $right.AddLine(182, 178, 128, 178); $right.AddLine(128, 178, 128, 78); $right.AddLine(128, 78, 182, 78); $right.CloseFigure()
+  $g.FillPath((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 37, 99, 235))), $left)
+  $g.FillPath((New-Object System.Drawing.SolidBrush ([System.Drawing.Color]::FromArgb(255, 248, 250, 252))), $right)
+  $pen = New-Object System.Drawing.Pen ([System.Drawing.Color]::FromArgb(255, 15, 23, 42)), 10
+  $g.DrawPath($pen, $left); $g.DrawPath($pen, $right)
+  $g.Dispose()
+  $ms = New-Object System.IO.MemoryStream
+  $bmp.Save($ms, [System.Drawing.Imaging.ImageFormat]::Png)
+  $png = $ms.ToArray()
+  # Archivo .ico con una sola imagen PNG de 256x256.
+  $fs = [System.IO.File]::Create($ico); $w = New-Object System.IO.BinaryWriter $fs
+  $w.Write([uint16]0); $w.Write([uint16]1); $w.Write([uint16]1)
+  $w.Write([byte]0); $w.Write([byte]0); $w.Write([byte]0); $w.Write([byte]0)
+  $w.Write([uint16]1); $w.Write([uint16]32); $w.Write([uint32]$png.Length); $w.Write([uint32]22)
+  $w.Write($png); $w.Close()
+}
+$desk = [Environment]::GetFolderPath('Desktop')
+$sh = New-Object -ComObject WScript.Shell
+foreach ($s in @(
+  @{ name = 'PastiYa.lnk'; target = 'Abrir-PastiYa.cmd'; desc = 'Prende todo PastiYa: servidor, bot de Telegram, tunel y simulador' },
+  @{ name = 'PastiYa - apagar.lnk'; target = 'Cerrar-PastiYa.cmd'; desc = 'Apaga el servidor, el bot, el tunel y el simulador de PastiYa' }
+)) {
+  $lnk = $sh.CreateShortcut((Join-Path $desk $s.name))
+  $lnk.TargetPath = Join-Path $root $s.target
+  $lnk.WorkingDirectory = $root
+  $lnk.IconLocation = "$ico,0"
+  $lnk.Description = $s.desc
+  $lnk.Save()
+  Write-Host "  Creado en el escritorio: $($s.name)"
+}

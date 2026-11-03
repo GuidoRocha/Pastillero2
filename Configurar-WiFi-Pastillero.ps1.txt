@@ -1,0 +1,171 @@
+# Pastiya: carga el Wi-Fi de la casa en el pastillero por el cable USB (sin el portal "Pastiya").
+# La clave se escribe aca, viaja solo por el cable y no se guarda en la PC ni en el registro.
+param([string]$Port = '')
+$ErrorActionPreference = 'Stop'
+$log = Join-Path $PSScriptRoot 'wifi-config.log'
+$latin1 = [Text.Encoding]::GetEncoding(28591)
+
+function Note([string]$t) { try { Add-Content -Path $log -Value "$((Get-Date).ToString('HH:mm:ss')) $t" -Encoding UTF8 } catch {} }
+function AsciiHex([byte[]]$b) { ($b | ForEach-Object { $_.ToString('x2') }) -join '' }  # solo para el nombre de la red
+function Fail([string]$t) { Write-Host "  $t" -ForegroundColor Red }
+
+$p = $null
+$passBytes = $null
+$cmd = $null
+try {
+  Set-Content -Path $log -Value "Configurar Wi-Fi del pastillero $(Get-Date -Format 'yyyy-MM-dd HH:mm:ss')" -Encoding UTF8
+  Write-Host ''
+  Write-Host '  PASTIYA - Wi-Fi del pastillero por cable' -ForegroundColor Cyan
+  Write-Host '  ----------------------------------------'
+  Write-Host '  El pastillero tiene que estar enchufado a esta PC con el cable USB.'
+  Write-Host ''
+
+  # Puerto: el que se pase, si no el del CH340 (la placa), si no COM6.
+  if (-not $Port) {
+    $ch = @(Get-CimInstance Win32_PnPEntity | ForEach-Object { if ($_.Name -match 'CH340.*\((COM\d+)\)') { $Matches[1] } })
+    if ($ch.Count -ge 1) { $Port = $ch[0] } else { $Port = 'COM6' }
+  }
+  Note "puerto $Port"
+
+  $default = 'RedCasaX WiFi000 2.4GHz'
+  $ssid = Read-Host "  Nombre de tu Wi-Fi (Enter = $default)"
+  if ([string]::IsNullOrWhiteSpace($ssid)) { $ssid = $default }
+  $ssidBytes = [Text.Encoding]::UTF8.GetBytes($ssid)
+  if ($ssidBytes.Length -gt 32) { Fail 'El nombre de la red es demasiado largo (maximo 32).'; return }
+
+  # Clave dos veces, sin crear textos con la clave: SecureString -> char[] -> bytes, y se borran.
+  function ReadSecretBytes([string]$prompt) {
+    $sec = Read-Host $prompt -AsSecureString
+    $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($sec)
+    $chars = New-Object char[] $sec.Length
+    try {
+      [Runtime.InteropServices.Marshal]::Copy($bstr, $chars, 0, $sec.Length)
+      return ,([Text.Encoding]::UTF8.GetBytes($chars))
+    } finally {
+      [Array]::Clear($chars, 0, $chars.Length)
+      [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr)
+      $sec.Dispose()
+    }
+  }
+  while ($true) {
+    $passBytes = ReadSecretBytes '  Clave de tu Wi-Fi (no se ve mientras escribis)'
+    $again = ReadSecretBytes '  Escribila otra vez para confirmar'
+    $same = $passBytes.Length -eq $again.Length
+    if ($same) { for ($i = 0; $i -lt $passBytes.Length; $i++) { if ($passBytes[$i] -ne $again[$i]) { $same = $false } } }
+    [Array]::Clear($again, 0, $again.Length)
+    if (-not $same) { Write-Host '  Las dos claves no coinciden. Probemos de nuevo.' -ForegroundColor Yellow; [Array]::Clear($passBytes, 0, $passBytes.Length); continue }
+    if ($passBytes.Length -lt 8 -or $passBytes.Length -gt 63) {
+      Write-Host '  La clave tiene que tener entre 8 y 63 caracteres. Probemos de nuevo.' -ForegroundColor Yellow
+      [Array]::Clear($passBytes, 0, $passBytes.Length); continue
+    }
+    break
+  }
+  Write-Host "  (la clave tiene $($passBytes.Length) caracteres)"
+  Note "red: $ssid (la clave no se registra)"
+
+  # Comando `wifi pass <hex>` armado como bytes (sin un texto con la clave), y se borra al final.
+  $hexDigits = [Text.Encoding]::ASCII.GetBytes('0123456789abcdef')
+  $prefix = [Text.Encoding]::ASCII.GetBytes('wifi pass ')
+  $cmd = New-Object byte[] ($prefix.Length + $passBytes.Length * 2 + 1)
+  [Array]::Copy($prefix, $cmd, $prefix.Length)
+  for ($i = 0; $i -lt $passBytes.Length; $i++) {
+    $cmd[$prefix.Length + 2 * $i] = $hexDigits[$passBytes[$i] -shr 4]
+    $cmd[$prefix.Length + 2 * $i + 1] = $hexDigits[$passBytes[$i] -band 15]
+  }
+  $cmd[$cmd.Length - 1] = 10
+  [Array]::Clear($passBytes, 0, $passBytes.Length)
+
+  try {
+    $p = New-Object System.IO.Ports.SerialPort $Port, 115200, 'None', 8, 'One'
+    $p.DtrEnable = $false; $p.RtsEnable = $false; $p.NewLine = "`n"
+    $p.Encoding = $latin1
+    $p.Open()
+  } catch {
+    Fail "No pude abrir el puerto $Port. Esta enchufado el pastillero? Hay otro programa usandolo?"
+    Note "no abre $Port"; return
+  }
+
+  $script:buf = ''
+  function ReadLines([double]$secs) {
+    $out = @()
+    $sw = [Diagnostics.Stopwatch]::StartNew()
+    while ($sw.Elapsed.TotalSeconds -lt $secs) {
+      $script:buf += $p.ReadExisting()
+      $i = $script:buf.LastIndexOf("`n")
+      if ($i -ge 0) {
+        foreach ($l in ($script:buf.Substring(0, $i) -split "`n")) {
+          $l = $l.TrimEnd("`r")
+          if ($l) { $l = [Text.Encoding]::UTF8.GetString($latin1.GetBytes($l)); $out += $l; Note "placa: $l" }
+        }
+        $script:buf = $script:buf.Substring($i + 1)
+      }
+      Start-Sleep -Milliseconds 100
+    }
+    return $out
+  }
+
+  # Despertar: dormido no escucha; DIA u HORA lo despiertan. `nosleep` sin argumento solo
+  # contesta el estado (no lo cambia) y cada linea le da 60 s despierto.
+  $awake = $false
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  $lastHint = -100
+  while ($sw.Elapsed.TotalSeconds -lt 60) {
+    $p.WriteLine('nosleep')
+    if ((ReadLines 1.5) -match '^\[sleep\] (NO duerme|duerme|compilado)') { $awake = $true; break }
+    if ($sw.Elapsed.TotalSeconds - $lastHint -ge 10) {
+      Write-Host '  >> Apreta una vez el boton DIA u HORA del pastillero para despertarlo...' -ForegroundColor Yellow
+      $lastHint = $sw.Elapsed.TotalSeconds
+    }
+  }
+  if (-not $awake) { Fail 'El pastillero no contesta. Revisa el cable y volve a intentar.'; Note 'no contesta'; return }
+
+  Write-Host '  Pastillero despierto. Guardando la red...'
+  $p.WriteLine("wifi ssid $(AsciiHex $ssidBytes)")
+  if (-not ((ReadLines 1.5) -match '^\[wifi\] red: ')) { Fail 'El pastillero no acepto el nombre de la red.'; return }
+  $p.Write($cmd, 0, $cmd.Length)
+  [Array]::Clear($cmd, 0, $cmd.Length)
+
+  $state = @{ saved = $false; busy = $false; wifi = $false; time = $false; sync = $false; noWifi = $false; http = '' }
+  function Classify($lines) {
+    foreach ($l in @($lines)) {
+      if ($l -match '\[wifi\] red guardada por cable') { $state.saved = $true }
+      if ($l -match '\[wifi\] ahora no') { $state.busy = $true }
+      if ($l -match '\[(ntp|net)\] conectado') { if (-not $state.wifi) { Write-Host '  OK: se conecto a tu Wi-Fi' -ForegroundColor Green }; $state.wifi = $true }
+      if ($l -match '\[ntp\] hora recibida') { $state.wifi = $true; $state.time = $true; Write-Host '  OK: puso la hora por internet' -ForegroundColor Green }
+      if ($l -match '\[ntp\] sin hora .*sin respuesta NTP') { $state.wifi = $true }
+      if ($l -match '\[ntp\] sin hora .*no conecto') { $state.noWifi = $true }
+      if ($l -match '\[net\] POST /sync .*-> (\d+)') { $state.http = $Matches[1]; if ($Matches[1] -eq '200') { $state.sync = $true; Write-Host '  OK: hablo con el servidor de esta PC' -ForegroundColor Green } }
+    }
+  }
+  Classify (ReadLines 2)
+  if ($state.busy) { Fail 'El pastillero esta ocupado (sonando o en su menu). Sali del menu y volve a intentar.'; return }
+  if (-not $state.saved) { Fail 'El pastillero no pudo guardar la red. Proba de nuevo en un minuto.'; return }
+  Write-Host '  Red guardada. Probando la conexion (hasta un minuto y medio)...'
+
+  $sw = [Diagnostics.Stopwatch]::StartNew()
+  $lastPing = 0
+  while ($sw.Elapsed.TotalSeconds -lt 90 -and -not $state.sync) {
+    if ($sw.Elapsed.TotalSeconds - $lastPing -ge 30) { $p.WriteLine('nosleep'); $lastPing = $sw.Elapsed.TotalSeconds }  # sigue despierto
+    Classify (ReadLines 1)
+    if ($state.noWifi -and -not $state.wifi) { break }
+  }
+  Write-Host ''
+  if ($state.wifi -and $state.sync) {
+    Write-Host '  LISTO: el pastillero quedo conectado a tu Wi-Fi y al servidor.' -ForegroundColor Green
+  } elseif ($state.wifi) {
+    $why = if ($state.http) { " (el servidor contesto $($state.http))" } else { '' }
+    Write-Host "  El pastillero se conecto a tu Wi-Fi, pero todavia no hablo con el servidor$why. Avisale a Claude." -ForegroundColor Yellow
+  } else {
+    Fail 'El pastillero no pudo conectarse a tu Wi-Fi. Revisa el nombre y la clave, o avisale a Claude.'
+  }
+  Note "resultado: wifi=$($state.wifi) hora=$($state.time) servidor=$($state.sync) http=$($state.http)"
+} catch {
+  Fail 'Algo fallo (se desconecto el pastillero?). Volve a intentar.'
+  Note "error: $($_.Exception.GetType().Name)"
+} finally {
+  if ($passBytes) { [Array]::Clear($passBytes, 0, $passBytes.Length) }
+  if ($cmd) { [Array]::Clear($cmd, 0, $cmd.Length) }
+  if ($p) { try { $p.Close() } catch {} }
+  Write-Host ''
+  Read-Host '  Enter para cerrar'
+}

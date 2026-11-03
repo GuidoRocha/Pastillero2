@@ -1,0 +1,3 @@
+@echo off
+rem PastiYa: lo mismo que Abrir-PastiYa.cmd (prende todo). Quedo con este nombre para no romper la guia vieja.
+call "%~dp0Abrir-PastiYa.cmd"

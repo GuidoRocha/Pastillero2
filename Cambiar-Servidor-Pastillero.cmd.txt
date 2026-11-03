@@ -1,0 +1,3 @@
+@echo off
+rem PastiYa: le pasa al pastillero (por USB) la direccion del servidor de esta PC en la red actual.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0herramientas\cambiar-servidor.ps1" %*

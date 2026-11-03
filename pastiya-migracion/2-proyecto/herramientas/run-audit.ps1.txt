@@ -1,0 +1,19 @@
+param([string]$Port = 'COM4', [int]$WaitSeconds = 300, [double]$Hours = 9)
+# 1) espera la resistencia y carga bench_diag (sin reabrir el puerto); 2) lanza el registrador
+# nocturno como proceso aparte: abre COM4 una sola vez, espera que se suelte la resistencia,
+# corre la auditoría y el monitor, y sigue aunque se cierre esta sesión.
+$scratch = $PSScriptRoot
+$fw = (Join-Path $PSScriptRoot '..\PastilleroFirmware')
+& pwsh -NoProfile -File (Join-Path $scratch 'flash-diag.ps1') -Port $Port -WaitSeconds $WaitSeconds -SkipVerify
+if ($LASTEXITCODE -ne 0) { "CARGA FALLIDA (codigo $LASTEXITCODE): no lanzo el registrador"; exit 1 }
+$proc = Start-Process pwsh -ArgumentList @('-NoProfile', '-File', (Join-Path $fw 'scripts\audit-logger.ps1'), '-Port', $Port, '-Hours', $Hours) -WindowStyle Hidden -PassThru
+"registrador nocturno lanzado (PID $($proc.Id)) a las $(Get-Date -Format 'HH:mm:ss')"
+# Esperar a que termine la auditoría (o 12 min) para avisar.
+$outDir = (Join-Path $PSScriptRoot '..\analisis\auditoria')
+$marker = Join-Path $outDir 'auditoria-lista.txt'
+$sw = [Diagnostics.Stopwatch]::StartNew()
+while (-not (Test-Path $marker) -and $sw.Elapsed.TotalMinutes -lt 12) { Start-Sleep -Seconds 3 }
+if (Test-Path $marker) { "--- auditoria-lista.txt ---"; Get-Content $marker } else { "la auditoria no termino en 12 min" }
+Start-Sleep -Seconds 90  # que corra la ronda 1 del monitor
+"--- estado ---"; Get-Content (Join-Path $outDir 'estado.txt') -ErrorAction SilentlyContinue
+"registrador vivo: $(-not $proc.HasExited)"

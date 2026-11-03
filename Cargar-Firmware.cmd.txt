@@ -1,0 +1,4 @@
+@echo off
+rem PastiYa: carga el firmware listo (carpeta firmware) en el pastillero por el cable USB.
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0herramientas\cargar-firmware.ps1" %*
+pause

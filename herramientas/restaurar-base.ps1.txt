@@ -1,0 +1,21 @@
+# PastiYa: restaura un respaldo de la base (respaldar-base.ps1) en esta PC, sobre la base que dice
+# el .env del servidor. Borra lo que haya en esa base. Hace falta el MISMO .env de la PC original
+# (sobre todo DEVICE_SECRET_KEK): si no, los pastilleros registrados no pueden firmar.
+param([string]$Dump = '')
+$ErrorActionPreference = 'Stop'
+$root = Split-Path $PSScriptRoot -Parent
+$be = Join-Path $root 'pastiya-migracion\2-proyecto\Pastillero'
+$envFile = Join-Path $be '.env'
+$pgBin = 'C:\Program Files\PostgreSQL\16\bin'
+if (-not $Dump) {
+  $last = Get-ChildItem (Join-Path $root 'respaldo-servidor') -Filter 'pastiya-db-*.dump' -ErrorAction SilentlyContinue |
+    Sort-Object LastWriteTime -Descending | Select-Object -First 1
+  if (-not $last) { Write-Host '  No hay respaldos en respaldo-servidor.' -ForegroundColor Red; return }
+  $Dump = $last.FullName
+}
+$url = ((Select-String -Path $envFile -Pattern '^DATABASE_URL=(.+)$').Matches[0].Groups[1].Value).Trim('"').Split('?')[0]
+Write-Host "  Restaurando $Dump" -ForegroundColor Cyan
+$ok = Read-Host '  Esto REEMPLAZA los datos de la base de esta PC. Escribi SI para seguir'
+if ($ok -ne 'SI') { Write-Host '  Cancelado.'; return }
+& (Join-Path $pgBin 'pg_restore.exe') --dbname=$url --clean --if-exists --no-owner $Dump
+Write-Host '  Listo (algun aviso de "no existe" es normal en una base nueva).' -ForegroundColor Green

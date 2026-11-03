@@ -1,0 +1,18 @@
+param([string]$Port = 'COM4', [int]$MaxSeconds = 600)
+# Escucha sin resetear hasta que el diagnóstico termina el setup (imprime la ayuda) o responde.
+$p = New-Object System.IO.Ports.SerialPort $Port, 115200, 'None', 8, 'One'
+$p.DtrEnable = $false; $p.RtsEnable = $false
+$p.Open()
+$sw = [Diagnostics.Stopwatch]::StartNew(); $all = ''; $lastPing = 0
+while ($sw.Elapsed.TotalSeconds -lt $MaxSeconds) {
+  $chunk = $p.ReadExisting()
+  if ($chunk) {
+    $all += $chunk
+    $chunk.TrimEnd() -split "`n" | Where-Object { $_.Trim() } | ForEach-Object { '{0,6:N1}s {1}' -f $sw.Elapsed.TotalSeconds, $_.Trim() }
+  }
+  if ($all -match 'comandos:|\[pins\]') { 'LISTO: el diagnostico termino el setup'; break }
+  # cada 30 s un 'pins' por si el setup ya terminó antes de abrir el puerto
+  if ($sw.Elapsed.TotalSeconds - $lastPing -ge 30) { $p.Write("pins`n"); $lastPing = $sw.Elapsed.TotalSeconds }
+  Start-Sleep -Milliseconds 100
+}
+$p.Close()

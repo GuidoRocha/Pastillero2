@@ -1,0 +1,4 @@
+@echo off
+rem PastiYa: restaura el ultimo respaldo de la base (en una PC nueva).
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0herramientas\restaurar-base.ps1" %*
+pause

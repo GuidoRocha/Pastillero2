@@ -1,0 +1,3 @@
+@echo off
+rem PastiYa: consola del pastillero por el cable USB (diagnostico y comandos).
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0herramientas\consola.ps1" %*

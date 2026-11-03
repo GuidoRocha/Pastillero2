@@ -1,0 +1,356 @@
+{
+ "A": {
+  "unidades_anuales": [
+   81,
+   138,
+   246
+  ],
+  "flujos_anuales_orig": [
+   2214048.84,
+   3774063.84,
+   7192803.84
+  ],
+  "orig": {
+   "van": {
+    "17% (grupo)": 9530071,
+    "25%": 8419941,
+    "40% (recomendada)": 6858074,
+    "60%": 5448966
+   },
+   "tir_mensual": 110.02,
+   "tir_anual": 736421.9,
+   "payback_meses": 0.6,
+   "caja_minima": -244320
+  },
+  "corregido": {
+   "van": {
+    "17% (grupo)": 9205363,
+    "25%": 8126514,
+    "40% (recomendada)": 6608897,
+    "60%": 5240069
+   },
+   "tir_mensual": 102.46,
+   "tir_anual": 474357.0,
+   "payback_meses": 0.7,
+   "caja_minima": -244320
+  },
+  "flujos_anuales_corr": [
+   2066374,
+   3776014,
+   6918413
+  ]
+ },
+ "B": {
+  "van_17_anual_informado": 1742385.4,
+  "tir_anual_informado": 195.5,
+  "tasa_que_da_su_van": 12.19,
+  "van_sin_inversion_17": 1906435.4,
+  "flujos_recalculados": [
+   -102326.16,
+   1142973.84,
+   2084073.84
+  ],
+  "van_17_recalculado": 1884683.97,
+  "tir_recalculada": 204.1,
+  "pe_sin_iibb": 2.1,
+  "pe_con_iibb": 2.321,
+  "van_40_informado": 1017384.32
+ },
+ "propio": {
+  "supuestos": {
+   "precio_oct26": 80000,
+   "materiales_minorista": 39934,
+   "materiales_volumen": 32117,
+   "mano_obra_unidad": 12000.0,
+   "comision_cobro_pct": 5.19,
+   "entrega": 3000,
+   "garantia_pct": 3.0,
+   "vps": 13000,
+   "dominio_mes": 708,
+   "ia": 5000,
+   "marketing": 30000,
+   "equipamiento": 120000,
+   "primer_lote": 5,
+   "inflacion": [
+    0.212,
+    0.141,
+    0.1
+   ]
+  },
+  "Pesimista (volumen del documento)": {
+   "unidades": [
+    24,
+    60,
+    78
+   ],
+   "inversion": 447931,
+   "cv_unit_minorista": 62480,
+   "cv_unit_volumen": 53670,
+   "margen_unit_minorista": 17520,
+   "margen_unit_volumen": 26330,
+   "fijos_mes": 128261,
+   "pe_minorista": 7.32,
+   "pe_volumen": 4.87,
+   "anual": [
+    {
+     "unidades": 24,
+     "ingresos": 2169443,
+     "costos_variables": 1667399,
+     "fijos": 1710681,
+     "neto": -1208637
+    },
+    {
+     "unidades": 60,
+     "ingresos": 6252968,
+     "costos_variables": 4805931,
+     "fijos": 2005022,
+     "neto": -557985
+    },
+    {
+     "unidades": 78,
+     "ingresos": 9106516,
+     "costos_variables": 6999122,
+     "fijos": 2242058,
+     "neto": -134664
+    }
+   ],
+   "metricas": {
+    "van": {
+     "17% (grupo)": -2094845,
+     "25%": -2002731,
+     "40% (recomendada)": -1862175,
+     "60%": -1720349
+    },
+    "tir_mensual": -35.69,
+    "tir_anual": -99.5,
+    "payback_meses": null,
+    "caja_minima": -2361140
+   },
+   "metricas_pba": {
+    "van": {
+     "17% (grupo)": -1349859,
+     "25%": -1326299,
+     "40% (recomendada)": -1284327,
+     "60%": -1234304
+    },
+    "tir_mensual": -7.85,
+    "tir_anual": -62.5,
+    "payback_meses": null,
+    "caja_minima": -1614704
+   },
+   "metricas_mercadolibre": {
+    "van": {
+     "17% (grupo)": -4341127,
+     "25%": -3988944,
+     "40% (recomendada)": -3480464,
+     "60%": -3004212
+    },
+    "tir_mensual": null,
+    "tir_anual": null,
+    "payback_meses": null,
+    "caja_minima": -5387698
+   }
+  },
+  "Base": {
+   "unidades": [
+    60,
+    144,
+    210
+   ],
+   "inversion": 447931,
+   "cv_unit_minorista": 62480,
+   "cv_unit_volumen": 53670,
+   "margen_unit_minorista": 17520,
+   "margen_unit_volumen": 26330,
+   "fijos_mes": 128261,
+   "pe_minorista": 7.32,
+   "pe_volumen": 4.87,
+   "anual": [
+    {
+     "unidades": 60,
+     "ingresos": 5438958,
+     "costos_variables": 4180296,
+     "fijos": 1710681,
+     "neto": -452019
+    },
+    {
+     "unidades": 144,
+     "ingresos": 15070109,
+     "costos_variables": 10110107,
+     "fijos": 2005022,
+     "neto": 2954980
+    },
+    {
+     "unidades": 210,
+     "ingresos": 24537477,
+     "costos_variables": 16461494,
+     "fijos": 2605947,
+     "neto": 5470036
+    }
+   ],
+   "metricas": {
+    "van": {
+     "17% (grupo)": 5064046,
+     "25%": 4271478,
+     "40% (recomendada)": 3168386,
+     "60%": 2190572
+    },
+    "tir_mensual": 10.1,
+    "tir_anual": 217.4,
+    "payback_meses": 16.8,
+    "caja_minima": -927156
+   },
+   "metricas_pba": {
+    "van": {
+     "17% (grupo)": 5899324,
+     "25%": 5024269,
+     "40% (recomendada)": 3803582,
+     "60%": 2717598
+    },
+    "tir_mensual": 11.86,
+    "tir_anual": 283.8,
+    "payback_meses": 15.0,
+    "caja_minima": -718309
+   },
+   "metricas_mercadolibre": {
+    "van": {
+     "17% (grupo)": -666957,
+     "25%": -780373,
+     "40% (recomendada)": -925856,
+     "60%": -1037438
+    },
+    "tir_mensual": -0.68,
+    "tir_anual": -7.8,
+    "payback_meses": null,
+    "caja_minima": -1851690
+   }
+  },
+  "Optimista (volumen de la planilla)": {
+   "unidades": [
+    81,
+    138,
+    246
+   ],
+   "inversion": 447931,
+   "cv_unit_minorista": 62480,
+   "cv_unit_volumen": 53670,
+   "margen_unit_minorista": 17520,
+   "margen_unit_volumen": 26330,
+   "fijos_mes": 128261,
+   "pe_minorista": 7.32,
+   "pe_volumen": 4.87,
+   "anual": [
+    {
+     "unidades": 81,
+     "ingresos": 7247430,
+     "costos_variables": 5570259,
+     "fijos": 1710681,
+     "neto": -33509
+    },
+    {
+     "unidades": 138,
+     "ingresos": 14461991,
+     "costos_variables": 9875511,
+     "fijos": 2005022,
+     "neto": 2581458
+    },
+    {
+     "unidades": 246,
+     "ingresos": 28800355,
+     "costos_variables": 19321337,
+     "fijos": 3057582,
+     "neto": 6421435
+    }
+   ],
+   "metricas": {
+    "van": {
+     "17% (grupo)": 5764090,
+     "25%": 4882477,
+     "40% (recomendada)": 3662173,
+     "60%": 2588574
+    },
+    "tir_mensual": 11.84,
+    "tir_anual": 282.8,
+    "payback_meses": 16.2,
+    "caja_minima": -557002
+   },
+   "metricas_pba": {
+    "van": {
+     "17% (grupo)": 6274378,
+     "25%": 5360424,
+     "40% (recomendada)": 4090954,
+     "60%": 2968091
+    },
+    "tir_mensual": 13.93,
+    "tir_anual": 378.1,
+    "payback_meses": 14.3,
+    "caja_minima": -427916
+   },
+   "metricas_mercadolibre": {
+    "van": {
+     "17% (grupo)": -659305,
+     "25%": -782603,
+     "40% (recomendada)": -937946,
+     "60%": -1053344
+    },
+    "tir_mensual": -0.51,
+    "tir_anual": -6.0,
+    "payback_meses": null,
+    "caja_minima": -1959895
+   }
+  }
+ },
+ "sensibilidad_base": [
+  {
+   "caso": "Base",
+   "van40": 3168386,
+   "tir_anual": 217.4
+  },
+  {
+   "caso": "Precio -10% (72.000)",
+   "van40": 999894,
+   "tir_anual": 91.8
+  },
+  {
+   "caso": "Precio +10% (88.000)",
+   "van40": 4950544,
+   "tir_anual": 354.5
+  },
+  {
+   "caso": "Sin marketing",
+   "van40": 4034508,
+   "tir_anual": 322.4
+  },
+  {
+   "caso": "Provincia de Bs. As.",
+   "van40": 3803582,
+   "tir_anual": 283.8
+  },
+  {
+   "caso": "Venta por Mercado Libre",
+   "van40": -925856,
+   "tir_anual": -7.8
+  },
+  {
+   "caso": "Volumen -20%",
+   "van40": 1421646,
+   "tir_anual": 114.2
+  },
+  {
+   "caso": "Modulos de AliExpress (desde 10 u/mes)",
+   "van40": 4956389,
+   "tir_anual": 295.9
+  }
+ ],
+ "desarrollo": {
+  "lineas_codigo": 23429,
+  "horas_min": 937,
+  "horas_max": 1562,
+  "tarifa_min": 9400,
+  "tarifa_max": 17500,
+  "costo_min": 8809304,
+  "costo_max": 27333833,
+  "van40_base_con_desarrollo": -11231614,
+  "desarrollo_central": 14400000
+ }
+}

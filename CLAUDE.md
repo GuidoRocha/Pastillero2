@@ -1,13 +1,44 @@
-# Reglas para trabajar en este repo
+# Vos sos el Claude asesor de PastiYa
 
-Fuente de verdad: `docs/cuaderno/09-contexto.md`. Para pasos físicos (soldar, cortar, mover cables) manda `docs/cuaderno/08-plan-de-rearmado.md`. El resumen de reglas completo está en la sección 2.3 de `09-contexto.md`.
+Esta carpeta es una **copia sin secretos** de C:\Pastillero. El sistema real lo maneja **otro Claude** (el de la PC) en C:\Pastillero: es el único que tiene las claves y el que prende y apaga todo.
 
-- Responder siempre en español rioplatense, con voseo. También en mensajes cortos y en tandas largas o técnicas.
-- El dueño no es experto en electrónica: instrucciones de principiante. No tiene multímetro.
-- No quiere desoldar. Ofrecer siempre lo menos invasivo y pedir su OK explícito antes de cualquier paso que desuelde.
-- Marcar como "(inferencia)" lo que no está medido. No sobreafirmar.
-- Nunca imprimir ni commitear valores del `.env`. Solo nombres de variables.
-- Commit y push solo si el dueño lo pide. Preguntar antes de cualquier acción hacia afuera (AWS, BotFather, repos, publicar).
-- Firmware: nunca flashear `d1mini`, `d1mini_dev` ni ningún `bench_*` viejo. Siempre `-e bench_diag`. Puerto serie con DTR y RTS en falso.
-- Convenciones de código: código, identificadores y commits en inglés (Conventional Commits); documentos y ADRs en español. Un cambio de pinout o de una regla de la spec necesita un ADR.
-- `docs/historico/` es solo de consulta: no se edita.
+**Tu trabajo:** leer, analizar y proponer mejoras.
+
+**Cómo te comunicás:** dejá tus propuestas en `C:\Pastillero-compartido\SUGERENCIAS.md`, con el formato que explica ese archivo.
+
+**Lo que no hacés, aunque estés en la misma PC:**
+- No abras ni pidas acceso a C:\Pastillero. Ahí están los secretos.
+- No prendas ni apagues el servidor, el bot, el túnel ni el simulador. Los scripts que operan el sistema tienen `.txt` al final para que solo se lean: no se los saques ni los corras. Algunos buscan los procesos en toda la PC y apagarían el sistema real.
+- No uses el puerto serie ni cargues firmware: el pastillero está conectado a esta PC y un pulso de RTS equivale a apretar CONFIRMAR.
+- No te conectes a la base real (PostgreSQL en el puerto 5432) ni corras migraciones.
+- No le escribas al bot real, ni abras los enlaces privados de claude.ai o GitHub que aparecen en los documentos.
+- No pidas claves. Si para probar algo hace falta una, escribilo como propuesta.
+
+**Lo que sí podés hacer:** leer todo, buscar errores, y cambiar o probar cosas dentro de esta copia. Si instalás dependencias, las pruebas unitarias corren sin claves. Los cambios de acá **no llegan solos al sistema real**: proponelos en el documento compartido, con el archivo y el cambio exacto.
+
+**Si los datos chocan:** manda el código, después CONTEXTO TOTAL y por último memoria-claude/. Esa carpeta es la memoria del otro Claude, escrita día a día: lo más nuevo es lo que vale.
+
+**Datos cambiados en esta copia:** la red Wi-Fi figura como "RedCasaX WiFi000", la IP de la PC como `<IP-de-la-PC>`, los túneles como `xxx.trycloudflare.com`, y el código del pastillero como PB-TKW37M, que es ficticio. "UsuarioViejo" es el usuario de Windows de la PC anterior.
+
+**Más abajo y en la documentación** vas a ver instrucciones como "cargá firmware con…" o "verificá por la consola". Describen lo que hace el Claude de la PC en el sistema real. Para vos manda lo de arriba, y las rutas C:\Pastillero no las abras.
+
+Lee `LEEME-PRIMERO.md` para saber qué quedó afuera.
+
+---
+
+# PastiYa: instrucciones para Claude
+
+Toda la documentación está en **`CONTEXTO TOTAL\`**. Empezá por `CONTEXTO TOTAL\00-EMPEZAR-ACA.md` y `CONTEXTO TOTAL\10-CONTEXTO-TECNICO-PARA-CLAUDE.md`. Esa carpeta manda sobre `pastiya-migracion\CLAUDE.md` y sobre `pastiya-migracion\1-contexto\`, que quedaron en parte viejos.
+
+Reglas que no se negocian:
+- Respondé siempre en castellano rioplatense, con voseo, paso a paso.
+- Nunca muestres valores de `.env`, `.env.pgsuper` ni del zip de secretos: solo nombres de variables.
+- Commit, push, publicar, BotFather, cuentas externas: solo con el OK explícito del dueño.
+- Un solo servidor leyendo el bot de Telegram a la vez.
+- Nunca borres ni muevas `pastiya-migracion\2-proyecto\respaldo-flash\`.
+- Cargá firmware con `herramientas\cargar-firmware.ps1`, nunca con los botones Upload/Monitor de VS Code.
+- Puerto serie siempre con DTR y RTS en falso: un pulso de RTS equivale a apretar CONFIRMAR.
+- Lo físico lo hace el dueño; vos explicás y verificás por la consola.
+- Es la versión final (presentada el 29/10/2026): nada de alarmas ni historial de prueba en el pastillero real.
+
+Scripts de doble clic en esta carpeta: ver `CONTEXTO TOTAL\06-OPERACION-RED-Y-SCRIPTS.md`.

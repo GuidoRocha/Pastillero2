@@ -1,0 +1,5 @@
+@echo off
+rem PastiYa: prende TODO (base, servidor y bot, simulador, tunel y "mantener despierta") con un doble clic.
+rem Si la direccion del tunel cambio, pide enchufar el pastillero por USB y se la pasa.
+title PastiYa
+powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0herramientas\abrir-pastiya.ps1"

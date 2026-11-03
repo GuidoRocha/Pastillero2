@@ -1,0 +1,37 @@
+# PastiYa: apaga todo lo que abre Abrir-PastiYa.cmd (servidor y bot, simulador, tunel y "mantener
+# despierta"). La base de datos queda prendida (es un servicio de Windows). El pastillero sigue
+# sonando a horario, pero no recibe lo del bot hasta que se vuelva a abrir PastiYa.
+#   -Si  no pregunta (apaga directamente).
+param([switch]$Si)
+$host.UI.RawUI.WindowTitle = 'PastiYa - cerrar'
+function Say([string]$t, [string]$c = 'Gray') { Write-Host "  $t" -ForegroundColor $c }
+Write-Host ''
+if (-not $Si) {
+  Say 'Esto apaga el bot de Telegram, el servidor, el simulador y el tunel.' Yellow
+  Say 'Al volver a abrir PastiYa el tunel tiene otra direccion: te va a pedir enchufar el pastillero por USB.' Yellow
+  $r = Read-Host '  Apago todo? (S/N)'
+  if ($r -notmatch '^[sS]') { Say 'No apague nada.'; Start-Sleep -Seconds 2; return }
+}
+# (Deja afuera las consolas de Claude Code, cuyo texto de comando puede nombrar estos scripts.)
+$procs = Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -and $_.CommandLine -notmatch '__claudeCode' }
+$targets = @(
+  @{ n = 'servidor y bot';   m = { $_.Name -eq 'cmd.exe' -and $_.CommandLine -match 'npm run dev' } },
+  @{ n = 'simulador web';    m = { $_.Name -eq 'cmd.exe' -and $_.CommandLine -match 'sim:web' } },
+  @{ n = 'tunel';            m = { ($_.Name -eq 'cmd.exe' -and $_.CommandLine -match 'cloudflared') -or $_.Name -eq 'cloudflared.exe' } },
+  @{ n = 'mantener despierta'; m = { $_.Name -eq 'powershell.exe' -and $_.CommandLine -match 'mantener-despierta\.ps1' } },
+  @{ n = 'ventana de Iniciar-Pastiya'; m = { $_.Name -eq 'cmd.exe' -and $_.CommandLine -match 'Iniciar-Pastiya\.cmd' } },
+  # Por si quedo algun proceso suelto sin su ventana:
+  @{ n = 'procesos sueltos'; m = { $_.Name -eq 'node.exe' -and $_.CommandLine -match 'src/server\.ts|sim-web\.ts' } }
+)
+foreach ($t in $targets) {
+  $found = @($procs | Where-Object $t.m)
+  if ($found.Count -eq 0) { continue }
+  foreach ($p in $found) { & taskkill.exe /T /F /PID $p.ProcessId 2>$null | Out-Null }
+  Say "Cerrado: $($t.n)" Green
+}
+Start-Sleep -Seconds 2
+$left = Get-NetTCPConnection -LocalPort 3000, 4100 -State Listen -ErrorAction SilentlyContinue
+if ($left) { Say 'OJO: algo sigue usando el puerto 3000 o 4100. Reinicia la PC si molesta.' Yellow }
+else { Say 'Listo: PastiYa apagado. Para prenderlo de nuevo: Abrir-PastiYa.cmd o el icono "PastiYa".' Cyan }
+Write-Host ''
+if (-not $Si) { Read-Host '  Enter para cerrar' }
