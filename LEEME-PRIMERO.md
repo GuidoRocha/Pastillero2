@@ -4,7 +4,7 @@ Armada el 3/11/2026 desde C:\Pastillero por el Claude de la PC.
 
 **Empezá por:** `CLAUDE.md`, `CONTEXTO TOTAL\00-EMPEZAR-ACA.md` y `CONTEXTO TOTAL\10-CONTEXTO-TECNICO-PARA-CLAUDE.md`. Después `memoria-claude\MEMORY.md`.
 
-**Sugerencias:** `C:\Pastillero-compartido\SUGERENCIAS.md`
+**Sugerencias:** `SUGERENCIAS.md`, en la raíz del repo (antes `C:\Pastillero-compartido\SUGERENCIAS.md`)
 
 ## Qué quedó afuera y por qué
 

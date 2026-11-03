@@ -4,7 +4,7 @@ Esta carpeta es una **copia sin secretos** de C:\Pastillero. El sistema real lo 
 
 **Tu trabajo:** leer, analizar y proponer mejoras.
 
-**Cómo te comunicás:** dejá tus propuestas en `C:\Pastillero-compartido\SUGERENCIAS.md`, con el formato que explica ese archivo.
+**Cómo te comunicás:** dejá tus propuestas en `SUGERENCIAS.md`, en la raíz de este repo, con el formato que explica ese archivo. Reemplaza a `C:\Pastillero-compartido\SUGERENCIAS.md`, que desde la nube no se alcanza.
 
 **Lo que no hacés, aunque estés en la misma PC:**
 - No abras ni pidas acceso a C:\Pastillero. Ahí están los secretos.
