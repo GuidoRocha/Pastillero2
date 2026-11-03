@@ -16,6 +16,7 @@ flowchart TD
     P --> C["proyectos/licencia-de-conducir/<br/>examen teórico de San Isidro"]
     P --> D["proyectos/servicios-digitales/<br/>páginas web y búsqueda de clientes"]
     P --> E["proyectos/compartido/<br/>lo que sirve a varios proyectos"]
+    P --> F["proyectos/ideas/<br/>proyectos anotados para más adelante"]
     A --> A1["informes/<br/>código, costos, economía, escalabilidad"]
     A --> A2["pcb-v1/<br/>placa lista para JLCPCB"]
     E --> E1["impresoras-3d/<br/>pastillero + planeador + uso diario"]
@@ -32,6 +33,7 @@ flowchart TD
 | Licencia de conducir | [proyectos/licencia-de-conducir](proyectos/licencia-de-conducir/README.md) | Resumen del examen teórico listo | 03/11/2026 |
 | Venta de servicios digitales | [proyectos/servicios-digitales](proyectos/servicios-digitales/README.md) | Falta configurar cuentas para automatizar | 03/11/2026 |
 | Compartido: impresoras 3D | [proyectos/compartido/impresoras-3d](proyectos/compartido/impresoras-3d/README.md) | Comparación lista; recomendada la Bambu Lab A1 | 03/11/2026 |
+| Ideas para más adelante | [proyectos/ideas](proyectos/ideas/README.md) | Anotadas: agente de IA para negocios, suscripción a clases, Arduino en autos | 03/11/2026 |
 
 ## Reglas para mantenerlo ordenado
 
