@@ -48,3 +48,8 @@ Scripts de doble clic en esta carpeta: ver `CONTEXTO TOTAL\06-OPERACION-RED-Y-SC
 # Otros proyectos de Adriel
 
 Este repo también guarda en `proyectos/` todo lo que Adriel le pide a Claude, ordenado por proyecto: PastiYa, cohete y planeador, licencia de conducir, servicios digitales y lo compartido. El índice y las reglas de orden están en `PROYECTOS.md`. Cada pedido nuevo se anota en la tabla de pedidos del proyecto que corresponde, y la raíz del repo no se reordena.
+
+## Autorizaciones vigentes
+
+- **03/11/2026, Adriel Rocha:** el Claude de la nube puede hacer commit y push en la rama de trabajo de este repo sin preguntar antes. Siempre con el autor `Claude <noreply@anthropic.com>` y sin reescribir historial ya subido.
+- **Sigue haciendo falta el OK explícito para:** publicar, BotFather, cuentas externas, mandar mensajes a terceros, compras, borrar cosas y cualquier push forzado.
