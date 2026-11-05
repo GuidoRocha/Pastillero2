@@ -1,8 +1,10 @@
 ## Costo por unidad
-actual 5 {'materiales': '$31.341', 'merma': '$1.107', 'envio_compras': '$1.300', 'mano_de_obra': '$20.000', 'garantia': '$3.217', 'venta': '$11.484', 'total': '$68.449'}
-actual 20 {'materiales': '$30.013', 'merma': '$1.040', 'envio_compras': '$325', 'mano_de_obra': '$20.000', 'garantia': '$3.151', 'venta': '$11.484', 'total': '$66.013'}
-v2 5 {'materiales': '$32.381', 'merma': '$1.264', 'envio_compras': '$1.300', 'mano_de_obra': '$12.000', 'garantia': '$2.869', 'venta': '$11.484', 'total': '$61.298'}
-v2 20 {'materiales': '$30.865', 'merma': '$1.188', 'envio_compras': '$325', 'mano_de_obra': '$12.000', 'garantia': '$2.793', 'venta': '$11.484', 'total': '$58.655'}
+actual 5 {'materiales': '$33.841', 'merma': '$1.107', 'envio_compras': '$2.600', 'mano_de_obra': '$20.000', 'garantia': '$3.342', 'venta': '$7.854', 'total': '$68.744'}
+actual 10 {'materiales': '$33.177', 'merma': '$1.074', 'envio_compras': '$1.300', 'mano_de_obra': '$20.000', 'garantia': '$3.309', 'venta': '$7.854', 'total': '$66.713'}
+actual 20 {'materiales': '$32.513', 'merma': '$1.040', 'envio_compras': '$650', 'mano_de_obra': '$20.000', 'garantia': '$3.276', 'venta': '$7.854', 'total': '$65.333'}
+v2 5 {'materiales': '$34.787', 'merma': '$1.125', 'envio_compras': '$2.600', 'mano_de_obra': '$12.000', 'garantia': '$2.989', 'venta': '$7.854', 'total': '$61.355'}
+v2 10 {'materiales': '$34.112', 'merma': '$1.091', 'envio_compras': '$1.300', 'mano_de_obra': '$12.000', 'garantia': '$2.956', 'venta': '$7.854', 'total': '$59.313'}
+v2 20 {'materiales': '$33.437', 'merma': '$1.058', 'envio_compras': '$650', 'mano_de_obra': '$12.000', 'garantia': '$2.922', 'venta': '$7.854', 'total': '$57.920'}
 
 ## Materiales (actual)
 | D1 mini (ESP8266, CH340) | $7.442 | Candy-HO $7.442 y TodoMicro $7.743 (CORROBORADO); peor caso VERIFICADO: $9.247 Duaitek en ML, 03/11 |
@@ -14,97 +16,107 @@ v2 20 {'materiales': '$30.865', 'merma': '$1.188', 'envio_compras': '$325', 'man
 | Pulsadores 6x6 (3) | $626 | Candy-HO x10 $1.565 (SIN VERIFICAR) |
 | Placa perforada 5x7 | $2.630 | Candy-HO $2.630 y Proto Ptec $2.800 (CORROBORADO) |
 | Portapilas 3xAA con interruptor | $2.990 | relevamiento 28/10; ML $2.550-2.800 (SIN VERIFICAR) |
-| Pilas AA (3) | $3.600 | Duracell x4 en Disco y Exty (CORROBORADO); pack grande en ML |
-| Carcasa: PLA 230 g + 10 % de fallas | $4.554 | PLA $18.000/kg Printalot (SIN VERIFICAR); impresa en la escuela o un taller |
+| Pilas AA (3) | $3.600 | Energizer o similar por 4 (~$4.800, SIN VERIFICAR); Duracell por 4 sale $9.190-10.999 (corroborado): el doble |
+| Carcasa: PLA 230 g + 10 % de fallas | $4.554 | PLA $18.000/kg Printalot (SIN VERIFICAR) |
+| Impresion de la carcasa | $2.500 | SUPUESTO: energia, mantenimiento y amortizacion de la impresora de un socio (aporte), ~10 h por carcasa; en la escuela, $0 solo para el piloto |
 | Cables, termocontraible, estano, tornillos | $1.533 | relevamiento 28/10 |
 | Caja, guia impresa y etiqueta QR | $1.049 | imprenta $749 (relevamiento 28/10) + etiqueta $300 |
 
 ## Inversion
-| 5 unidades del piloto (materiales, lote de 5) | $168.740 |
+| 5 unidades del piloto (materiales, lote de 5, impresas en la escuela) | $175.240 |
 | Multimetro, puntas y repuestos de soldadura | $20.000 |
 | Servidor, IA y dominio de los 3 meses de piloto | $45.924 |
-| Chip y linea de WhatsApp de los 3 meses | $10.000 |
+| Chip y linea de WhatsApp de los 3 meses | $15.000 |
 | Folletos, etiquetas y acuerdos impresos | $10.000 |
 | Reserva para el registro de ENACOM (RAMATEL) | $120.000 |
-| Imprevistos | $25.000 |
-total $399.664
+| Imprevistos | $15.000 |
+total $401.164
 
-## Pesimista unico: VAN16 −$321.429 TIRm -0.018 TIRM -0.07 rec None cajamin −$884.979
-{'ano': 1, 'unidades': 21, 'ingresos': '$2.044.728', 'variables': '$1.573.881', 'fijos': '$898.605', 'resultado': '−$427.758', 'activos_fin': 21}
-{'ano': 2, 'unidades': 48, 'ingresos': '$5.258.268', 'variables': '$3.332.771', 'fijos': '$1.318.140', 'resultado': '$607.357', 'activos_fin': 58}
-  socios {'ano': 1, 'unidades': 21, 'pago_armado': '$248.000', 'comision': '$178.200', 'repartido': '$0', 'socio_producto': '$248.000', 'socio_ventas': '$178.200', 'horas_producto': '$271', 'horas_ventas': '$222', 'por_hora_producto': '$915', 'por_hora_ventas': '$803'}
-  socios {'ano': 2, 'unidades': 48, 'pago_armado': '$576.000', 'comision': '$475.200', 'repartido': '$0', 'socio_producto': '$576.000', 'socio_ventas': '$475.200', 'horas_producto': '$312', 'horas_ventas': '$276', 'por_hora_producto': '$1.846', 'por_hora_ventas': '$1.722'}
+## Pesimista hibrido: VAN16 $1.226.347 TIRm 0.080 TIRM 0.84 rec 16.519650606753284 cajamin −$635.222
+{'ano': 1, 'unidades': 21, 'ingresos': '$2.950.707', 'variables': '$1.859.572', 'fijos': '$1.138.142', 'resultado': '−$47.008', 'activos_fin': 19}
+{'ano': 2, 'unidades': 48, 'ingresos': '$8.273.419', 'variables': '$4.565.274', 'fijos': '$1.558.140', 'resultado': '$2.150.006', 'activos_fin': 56}
+  socios {'ano': 1, 'unidades': 21, 'pago_armado': '$248.000', 'comision': '$107.100', 'repartido': '$0', 'socio_producto': '$248.000', 'socio_ventas': '$107.100', 'horas_producto': '$271', 'horas_ventas': '$222', 'por_hora_producto': '$915', 'por_hora_ventas': '$482'}
+  socios {'ano': 2, 'unidades': 48, 'pago_armado': '$576.000', 'comision': '$285.600', 'repartido': '$272.193', 'socio_producto': '$739.316', 'socio_ventas': '$394.477', 'horas_producto': '$312', 'horas_ventas': '$276', 'por_hora_producto': '$2.370', 'por_hora_ventas': '$1.429'}
 
-## Pesimista abono: VAN16 −$1.325 TIRm 0.012 TIRM 0.16 rec 23.011092464870682 cajamin −$955.758
-{'ano': 1, 'unidades': 21, 'ingresos': '$1.880.574', 'variables': '$1.532.355', 'fijos': '$898.605', 'resultado': '−$550.386', 'activos_fin': 19}
-{'ano': 2, 'unidades': 48, 'ingresos': '$5.838.477', 'variables': '$3.351.764', 'fijos': '$1.318.140', 'resultado': '$1.168.574', 'activos_fin': 55}
-  socios {'ano': 1, 'unidades': 21, 'pago_armado': '$248.000', 'comision': '$151.430', 'repartido': '$0', 'socio_producto': '$248.000', 'socio_ventas': '$151.430', 'horas_producto': '$271', 'horas_ventas': '$222', 'por_hora_producto': '$915', 'por_hora_ventas': '$682'}
-  socios {'ano': 2, 'unidades': 48, 'pago_armado': '$576.000', 'comision': '$541.990', 'repartido': '$0', 'socio_producto': '$576.000', 'socio_ventas': '$541.990', 'horas_producto': '$312', 'horas_ventas': '$276', 'por_hora_producto': '$1.846', 'por_hora_ventas': '$1.964'}
+## Pesimista unico: VAN16 −$990.372 TIRm -0.154 TIRM -0.42 rec None cajamin −$1.188.650
+{'ano': 1, 'unidades': 21, 'ingresos': '$2.434.248', 'variables': '$1.886.526', 'fijos': '$1.138.142', 'resultado': '−$590.420', 'activos_fin': 21}
+{'ano': 2, 'unidades': 48, 'ingresos': '$6.218.268', 'variables': '$4.707.529', 'fijos': '$1.558.140', 'resultado': '−$47.401', 'activos_fin': 58}
+  socios {'ano': 1, 'unidades': 21, 'pago_armado': '$248.000', 'comision': '$107.100', 'repartido': '$0', 'socio_producto': '$248.000', 'socio_ventas': '$107.100', 'horas_producto': '$271', 'horas_ventas': '$222', 'por_hora_producto': '$915', 'por_hora_ventas': '$482'}
+  socios {'ano': 2, 'unidades': 48, 'pago_armado': '$576.000', 'comision': '$285.600', 'repartido': '$0', 'socio_producto': '$576.000', 'socio_ventas': '$285.600', 'horas_producto': '$312', 'horas_ventas': '$276', 'por_hora_producto': '$1.846', 'por_hora_ventas': '$1.035'}
 
-## Base unico: VAN16 $2.272.079 TIRm 0.115 TIRM 1.45 rec 14.522420710590392 cajamin −$543.877
-{'ano': 1, 'unidades': 39, 'ingresos': '$3.826.728', 'variables': '$2.867.269', 'fijos': '$898.605', 'resultado': '$60.854', 'activos_fin': 39}
-{'ano': 2, 'unidades': 114, 'ingresos': '$12.226.212', 'variables': '$7.543.900', 'fijos': '$1.331.257', 'resultado': '$3.351.055', 'activos_fin': 134}
-  socios {'ano': 1, 'unidades': 39, 'pago_armado': '$488.000', 'comision': '$356.400', 'repartido': '$0', 'socio_producto': '$488.000', 'socio_ventas': '$356.400', 'horas_producto': '$301', 'horas_ventas': '$258', 'por_hora_producto': '$1.621', 'por_hora_ventas': '$1.381'}
-  socios {'ano': 2, 'unidades': 114, 'pago_armado': '$1.368.000', 'comision': '$1.128.600', 'repartido': '$783.723', 'socio_producto': '$1.799.047', 'socio_ventas': '$1.481.275', 'horas_producto': '$411', 'horas_ventas': '$408', 'por_hora_producto': '$4.377', 'por_hora_ventas': '$3.631'}
+## Pesimista abono: VAN16 −$1.039.864 TIRm -0.071 TIRM -0.38 rec None cajamin −$1.559.060
+{'ano': 1, 'unidades': 21, 'ingresos': '$2.076.698', 'variables': '$1.906.220', 'fijos': '$1.138.142', 'resultado': '−$967.665', 'activos_fin': 19}
+{'ano': 2, 'unidades': 48, 'ingresos': '$6.753.492', 'variables': '$4.852.393', 'fijos': '$1.558.140', 'resultado': '$342.959', 'activos_fin': 55}
+  socios {'ano': 1, 'unidades': 21, 'pago_armado': '$248.000', 'comision': '$171.840', 'repartido': '$0', 'socio_producto': '$248.000', 'socio_ventas': '$171.840', 'horas_producto': '$271', 'horas_ventas': '$222', 'por_hora_producto': '$915', 'por_hora_ventas': '$774'}
+  socios {'ano': 2, 'unidades': 48, 'pago_armado': '$576.000', 'comision': '$621.283', 'repartido': '$0', 'socio_producto': '$576.000', 'socio_ventas': '$621.283', 'horas_producto': '$312', 'horas_ventas': '$276', 'por_hora_producto': '$1.846', 'por_hora_ventas': '$2.251'}
 
-## Base abono: VAN16 $2.691.807 TIRm 0.106 TIRM 1.42 rec 15.949236580099315 cajamin −$830.791
-{'ano': 1, 'unidades': 39, 'ingresos': '$3.400.493', 'variables': '$2.783.223', 'fijos': '$898.605', 'resultado': '−$281.334', 'activos_fin': 35}
-{'ano': 2, 'unidades': 114, 'ingresos': '$13.210.678', 'variables': '$7.561.426', 'fijos': '$1.344.374', 'resultado': '$4.304.878', 'activos_fin': 123}
-  socios {'ano': 1, 'unidades': 39, 'pago_armado': '$488.000', 'comision': '$300.452', 'repartido': '$0', 'socio_producto': '$488.000', 'socio_ventas': '$300.452', 'horas_producto': '$301', 'horas_ventas': '$258', 'por_hora_producto': '$1.621', 'por_hora_ventas': '$1.165'}
-  socios {'ano': 2, 'unidades': 114, 'pago_armado': '$1.368.000', 'comision': '$1.257.650', 'repartido': '$1.088.575', 'socio_producto': '$1.966.716', 'socio_ventas': '$1.747.508', 'horas_producto': '$411', 'horas_ventas': '$408', 'por_hora_producto': '$4.785', 'por_hora_ventas': '$4.283'}
+## Base hibrido: VAN16 $6.153.286 TIRm 0.196 TIRM 2.59 rec 9.709387303480819 cajamin −$595.002
+{'ano': 1, 'unidades': 39, 'ingresos': '$5.459.706', 'variables': '$3.354.842', 'fijos': '$1.138.142', 'resultado': '$966.722', 'activos_fin': 36}
+{'ano': 2, 'unidades': 114, 'ingresos': '$19.045.204', 'variables': '$10.183.352', 'fijos': '$1.610.608', 'resultado': '$7.251.244', 'activos_fin': 126}
+  socios {'ano': 1, 'unidades': 39, 'pago_armado': '$488.000', 'comision': '$214.200', 'repartido': '$0', 'socio_producto': '$488.000', 'socio_ventas': '$214.200', 'horas_producto': '$301', 'horas_ventas': '$258', 'por_hora_producto': '$1.621', 'por_hora_ventas': '$830'}
+  socios {'ano': 2, 'unidades': 114, 'pago_armado': '$1.368.000', 'comision': '$678.300', 'repartido': '$3.429.531', 'socio_producto': '$3.425.719', 'socio_ventas': '$2.050.113', 'horas_producto': '$411', 'horas_ventas': '$408', 'por_hora_producto': '$8.335', 'por_hora_ventas': '$5.025'}
 
-## Optimista unico: VAN16 $5.483.394 TIRm 0.191 TIRM 2.76 rec 8.985062049750837 cajamin −$534.655
-{'ano': 1, 'unidades': 66, 'ingresos': '$6.499.728', 'variables': '$4.701.449', 'fijos': '$898.605', 'resultado': '$899.674', 'activos_fin': 66}
-{'ano': 2, 'unidades': 186, 'ingresos': '$20.005.128', 'variables': '$12.082.257', 'fijos': '$1.444.613', 'resultado': '$6.478.258', 'activos_fin': 219}
-  socios {'ano': 1, 'unidades': 66, 'pago_armado': '$876.000', 'comision': '$623.700', 'repartido': '$0', 'socio_producto': '$876.000', 'socio_ventas': '$623.700', 'horas_producto': '$350', 'horas_ventas': '$312', 'por_hora_producto': '$2.506', 'por_hora_ventas': '$1.999'}
-  socios {'ano': 2, 'unidades': 186, 'pago_armado': '$2.232.000', 'comision': '$1.841.400', 'repartido': '$2.785.640', 'socio_producto': '$3.764.102', 'socio_ventas': '$3.094.938', 'horas_producto': '$519', 'horas_ventas': '$552', 'por_hora_producto': '$7.253', 'por_hora_ventas': '$5.607'}
+## Base unico: VAN16 $1.545.701 TIRm 0.095 TIRM 0.95 rec 15.079464239219725 cajamin −$627.516
+{'ano': 1, 'unidades': 39, 'ingresos': '$4.576.248', 'variables': '$3.396.975', 'fijos': '$1.138.142', 'resultado': '$41.131', 'activos_fin': 39}
+{'ano': 2, 'unidades': 114, 'ingresos': '$14.506.212', 'variables': '$10.504.591', 'fijos': '$1.558.140', 'resultado': '$2.443.481', 'activos_fin': 134}
+  socios {'ano': 1, 'unidades': 39, 'pago_armado': '$488.000', 'comision': '$214.200', 'repartido': '$0', 'socio_producto': '$488.000', 'socio_ventas': '$214.200', 'horas_producto': '$301', 'horas_ventas': '$258', 'por_hora_producto': '$1.621', 'por_hora_ventas': '$830'}
+  socios {'ano': 2, 'unidades': 114, 'pago_armado': '$1.368.000', 'comision': '$678.300', 'repartido': '$400.122', 'socio_producto': '$1.608.073', 'socio_ventas': '$838.349', 'horas_producto': '$411', 'horas_ventas': '$408', 'por_hora_producto': '$3.913', 'por_hora_ventas': '$2.055'}
 
-## Optimista abono: VAN16 $6.200.546 TIRm 0.164 TIRM 2.55 rec 12.264375079763422 cajamin −$760.483
-{'ano': 1, 'unidades': 66, 'ingresos': '$5.781.160', 'variables': '$4.560.245', 'fijos': '$898.605', 'resultado': '$322.310', 'activos_fin': 59}
-{'ano': 2, 'unidades': 186, 'ingresos': '$21.680.209', 'variables': '$12.118.632', 'fijos': '$1.461.940', 'resultado': '$8.099.637', 'activos_fin': 202}
-  socios {'ano': 1, 'unidades': 66, 'pago_armado': '$876.000', 'comision': '$531.470', 'repartido': '$0', 'socio_producto': '$876.000', 'socio_ventas': '$531.470', 'horas_producto': '$350', 'horas_ventas': '$312', 'por_hora_producto': '$2.506', 'por_hora_ventas': '$1.703'}
-  socios {'ano': 2, 'unidades': 186, 'pago_armado': '$2.232.000', 'comision': '$2.060.073', 'repartido': '$3.295.435', 'socio_producto': '$4.044.490', 'socio_ventas': '$3.543.019', 'horas_producto': '$519', 'horas_ventas': '$552', 'por_hora_producto': '$7.793', 'por_hora_ventas': '$6.419'}
+## Base abono: VAN16 $950.268 TIRm 0.050 TIRM 0.55 rec 19.943325236288146 cajamin −$1.248.372
+{'ano': 1, 'unidades': 39, 'ingresos': '$3.735.984', 'variables': '$3.445.050', 'fijos': '$1.138.142', 'resultado': '−$847.209', 'activos_fin': 35}
+{'ano': 2, 'unidades': 114, 'ingresos': '$15.184.275', 'variables': '$10.826.010', 'fijos': '$1.610.608', 'resultado': '$2.747.657', 'activos_fin': 123}
+  socios {'ano': 1, 'unidades': 39, 'pago_armado': '$488.000', 'comision': '$340.540', 'repartido': '$0', 'socio_producto': '$488.000', 'socio_ventas': '$340.540', 'horas_producto': '$301', 'horas_ventas': '$258', 'por_hora_producto': '$1.621', 'por_hora_ventas': '$1.320'}
+  socios {'ano': 2, 'unidades': 114, 'pago_armado': '$1.368.000', 'comision': '$1.436.222', 'repartido': '$209.554', 'socio_producto': '$1.493.732', 'socio_ventas': '$1.520.043', 'horas_producto': '$411', 'horas_ventas': '$408', 'por_hora_producto': '$3.634', 'por_hora_ventas': '$3.726'}
 
-## Sensibilidad (Base, pago unico)
-| Base | $2.272.079 | 14.5 | −$543.877 |
-| Precio −10 % ($89.100) | $1.211.117 | 17.6 | −$717.843 |
-| Precio +10 % ($108.900) | $3.332.918 | 12.1 | −$482.616 |
-| Ventas −30 % | $859.134 | 18.5 | −$669.178 |
-| Todo en MercadoLibre (D1 $9.247, LCD $6.930, buzzer $3.881) | $1.282.935 | 17.5 | −$761.614 |
-| Placa propia con cables JST comprados armados | $1.497.412 | 16.7 | −$650.904 |
-| La placa propia llega 6 meses tarde (mes 13) | $2.088.688 | 15.6 | −$622.199 |
-| Armado 50 % más lento (pago por unidad +50 %) | $1.473.719 | 16.8 | −$688.404 |
-| Comisión del vendedor 15 % | $1.666.474 | 16.2 | −$626.604 |
-| WhatsApp con un aviso por toma | $799.406 | 18.2 | −$662.304 |
-| Renovación del servicio 30 % | $2.000.596 | 14.5 | −$543.877 |
-| ENACOM cuesta $250.000 | $2.142.079 | 15.2 | −$673.877 |
-| Servidor en Vultr ($19.000) | $2.149.885 | 15.0 | −$579.277 |
-| Venta con seña del 50 % un mes antes | $2.357.195 | 11.9 | −$399.664 |
-| Cobro con link de Mercado Pago (5,19 %) | $1.722.853 | 16.0 | −$618.546 |
+## Optimista hibrido: VAN16 $12.042.364 TIRm 0.285 TIRM 4.10 rec 6.498329110563962 cajamin −$666.103
+{'ano': 1, 'unidades': 66, 'ingresos': '$9.303.981', 'variables': '$5.462.150', 'fijos': '$1.138.142', 'resultado': '$2.703.689', 'activos_fin': 61}
+{'ano': 2, 'unidades': 186, 'ingresos': '$31.191.822', 'variables': '$16.570.268', 'fijos': '$1.870.474', 'resultado': '$12.751.080', 'activos_fin': 207}
+  socios {'ano': 1, 'unidades': 66, 'pago_armado': '$876.000', 'comision': '$374.850', 'repartido': '$0', 'socio_producto': '$876.000', 'socio_ventas': '$374.850', 'horas_producto': '$350', 'horas_ventas': '$312', 'por_hora_producto': '$2.506', 'por_hora_ventas': '$1.201'}
+  socios {'ano': 2, 'unidades': 186, 'pago_armado': '$2.232.000', 'comision': '$1.106.700', 'repartido': '$6.375.540', 'socio_producto': '$6.057.324', 'socio_ventas': '$3.656.916', 'horas_producto': '$519', 'horas_ventas': '$552', 'por_hora_producto': '$11.671', 'por_hora_ventas': '$6.625'}
 
-## Sensibilidad (Base, abono)
-| Base | $2.691.807 | 15.9 | −$830.791 |
-| Precio −10 % ($89.100) | $1.974.818 | 17.5 | −$987.542 |
-| Precio +10 % ($108.900) | $3.418.666 | 14.3 | −$681.248 |
-| Ventas −30 % | $1.203.981 | 18.7 | −$909.925 |
-| Todo en MercadoLibre (D1 $9.247, LCD $6.930, buzzer $3.881) | $1.702.664 | 18.2 | −$1.084.600 |
-| Placa propia con cables JST comprados armados | $1.917.141 | 17.6 | −$973.891 |
-| La placa propia llega 6 meses tarde (mes 13) | $2.508.416 | 16.6 | −$945.185 |
-| Armado 50 % más lento (pago por unidad +50 %) | $1.893.448 | 17.7 | −$1.011.391 |
-| Comisión del vendedor 15 % | $2.691.807 | 15.9 | −$830.791 |
-| WhatsApp con un aviso por toma | $1.350.060 | 18.4 | −$976.415 |
-| Renovación del servicio 30 % | $2.691.807 | 15.9 | −$830.791 |
-| ENACOM cuesta $250.000 | $2.561.807 | 16.4 | −$960.791 |
-| Servidor en Vultr ($19.000) | $2.569.614 | 16.3 | −$889.791 |
-| Venta con seña del 50 % un mes antes | $2.736.724 | 14.7 | −$653.791 |
-| Cobro con link de Mercado Pago (5,19 %) | $2.133.562 | 17.0 | −$925.605 |
+## Optimista unico: VAN16 $4.424.706 TIRm 0.189 TIRM 2.23 rec 8.171348885881846 cajamin −$666.103
+{'ano': 1, 'unidades': 66, 'ingresos': '$7.789.248', 'variables': '$5.534.235', 'fijos': '$1.138.142', 'resultado': '$1.116.871', 'activos_fin': 66}
+{'ano': 2, 'unidades': 186, 'ingresos': '$23.725.128', 'variables': '$17.097.210', 'fijos': '$1.758.618', 'resultado': '$4.869.300', 'activos_fin': 219}
+  socios {'ano': 1, 'unidades': 66, 'pago_armado': '$876.000', 'comision': '$374.850', 'repartido': '$0', 'socio_producto': '$876.000', 'socio_ventas': '$374.850', 'horas_producto': '$350', 'horas_ventas': '$312', 'por_hora_producto': '$2.506', 'por_hora_ventas': '$1.201'}
+  socios {'ano': 2, 'unidades': 186, 'pago_armado': '$2.232.000', 'comision': '$1.106.700', 'repartido': '$2.183.970', 'socio_producto': '$3.542.382', 'socio_ventas': '$1.980.288', 'horas_producto': '$519', 'horas_ventas': '$552', 'por_hora_producto': '$6.825', 'por_hora_ventas': '$3.587'}
 
-## Valor de la cartera de abonos al mes 24 (no entra en el VAN)
-Pesimista 55 $6.255.566 descontado al mes 0: $4.648.905
-Base 123 $14.136.854 descontado al mes 0: $10.505.986
-Optimista 202 $23.231.969 descontado al mes 0: $17.265.138
+## Optimista abono: VAN16 $3.583.188 TIRm 0.109 TIRM 1.43 rec 15.651807518043674 cajamin −$1.090.086
+{'ano': 1, 'unidades': 66, 'ingresos': '$6.356.375', 'variables': '$5.631.026', 'fijos': '$1.138.142', 'resultado': '−$412.793', 'activos_fin': 59}
+{'ano': 2, 'unidades': 186, 'ingresos': '$24.938.621', 'variables': '$17.630.860', 'fijos': '$1.679.916', 'resultado': '$5.627.845', 'activos_fin': 202}
+  socios {'ano': 1, 'unidades': 66, 'pago_armado': '$876.000', 'comision': '$606.950', 'repartido': '$0', 'socio_producto': '$876.000', 'socio_ventas': '$606.950', 'horas_producto': '$350', 'horas_ventas': '$312', 'por_hora_producto': '$2.506', 'por_hora_ventas': '$1.945'}
+  socios {'ano': 2, 'unidades': 186, 'pago_armado': '$2.232.000', 'comision': '$2.355.366', 'repartido': '$1.935.180', 'socio_producto': '$3.393.108', 'socio_ventas': '$3.129.438', 'horas_producto': '$519', 'horas_ventas': '$552', 'por_hora_producto': '$6.538', 'por_hora_ventas': '$5.669'}
 
-## Caja acumulada
-Pesimista [-399664, -399664, -399664, -433411, -368863, -539305, -563241, -601281, -640122, -679762, -818346, -822284, -827422, -833759, -841297, -884979, -823582, -772709, -698929, -626348, -554967, -519731, -476647, -347656, -220065]
-Base [-399664, -399664, -399664, -467159, -372460, -513151, -543877, -508512, -474748, -477527, -507805, -404635, -338810, -203137, -93642, 85604, 286492, 547740, 796597, 1139048, 1444800, 1819637, 2118484, 2573723, 3012245]
-Optimista [-399664, -399664, -399664, -534655, -413402, -464439, -375358, -303533, -185237, 2809, 90956, 277890, 500010, 756917, 1048210, 1406987, 1834022, 2327443, 2867931, 3443563, 4078250, 4804166, 5428906, 6158171, 6978268]
+## Sensibilidad (Base, hibrido)
+| Base | $6.153.286 | 9.7 | −$595.002 | $8.217.966 |
+| Precio $99.000 en vez de $119.000 | $3.841.364 | 12.5 | −$669.059 | $5.388.366 |
+| Precio $129.000 | $7.295.200 | 8.7 | −$595.002 | $9.618.006 |
+| Ventas −30 % | $3.501.256 | 12.2 | −$643.780 | $4.942.297 |
+| Plan WhatsApp a $6.900 en vez de $7.900 | $5.537.156 | 10.0 | −$595.002 | $7.448.270 |
+| WhatsApp con dos avisos por toma, como esta el codigo hoy | $3.391.970 | 11.3 | −$595.002 | $4.768.414 |
+| Todas las familias eligen WhatsApp | $6.757.733 | 9.3 | −$595.002 | $8.964.559 |
+| Bajas del plan WhatsApp 6 % por mes | $5.897.523 | 9.8 | −$595.002 | $7.893.339 |
+| Vende un tercero al 10 % | $5.425.337 | 10.3 | −$595.002 | $7.325.466 |
+| Todo en MercadoLibre (D1 $9.247, LCD $6.930, buzzer $3.881) | $5.187.157 | 10.7 | −$643.737 | $7.082.905 |
+| Placa propia con cables JST comprados armados | $5.397.061 | 10.3 | −$595.002 | $7.289.264 |
+| La placa propia llega 6 meses tarde (mes 13) | $5.968.500 | 10.2 | −$595.002 | $8.006.119 |
+| Armado 50 % mas lento (pago por unidad +50 %) | $5.354.927 | 10.5 | −$595.002 | $7.243.566 |
+| Renovacion de Telegram 30 % | $6.066.098 | 9.7 | −$595.002 | $8.105.665 |
+| ENACOM cuesta $250.000 | $6.023.286 | 10.2 | −$725.002 | $8.217.966 |
+| Servidor en Vultr ($19.000) | $6.031.093 | 10.0 | −$612.702 | $8.094.066 |
+| Venta con sena del 50 % un mes antes | $6.243.880 | 7.8 | −$476.002 | $8.217.966 |
+| Garantia 10 % en vez de 5 % | $5.791.070 | 10.1 | −$595.002 | $7.774.381 |
+| Devoluciones 5 % en vez de 2 % | $6.120.958 | 9.7 | −$595.002 | $8.178.330 |
+| Siempre lotes de 5 | $6.004.874 | 10.0 | −$598.996 | $8.046.474 |
+| Impresion en un taller a $2.000 la hora | $4.978.065 | 10.9 | −$626.593 | $6.787.596 |
+| Cobro con link de Mercado Pago (5,19 %) | $5.290.434 | 10.4 | −$595.002 | $7.156.759 |
+| Venta por MercadoLibre: 17,5 % mas envio | $3.538.175 | 12.8 | −$658.493 | $5.011.716 |
+
+## Valor de las familias con plan WhatsApp al mes 24 (no entra en el VAN)
+Pesimista 38 $2.065.269 descontado al mes 0: $1.534.831
+Base 86 $4.667.268 descontado al mes 0: $3.468.541
+Optimista 142 $7.670.011 descontado al mes 0: $5.700.068
+
+## Caja acumulada (hibrido)
+Pesimista [-401164, -401164, -401164, -559451, -390646, -549111, -610045, -597470, -581245, -624682, -635222, -544326, -448171, -346917, -240718, -226660, -100723, 93105, 300523, 514105, 733667, 862092, 1157448, 1384489, 1701835]
+Base [-401164, -401164, -401164, -595002, -371991, -474221, -508868, -361635, -206868, -141731, 58063, 364867, 565558, 957739, 1328244, 1745351, 2158453, 2743988, 3331236, 3955315, 4645853, 5373535, 6073125, 6977521, 7816802]
+Optimista [-401164, -401164, -401164, -666103, -370233, -305785, -128603, 129466, 463026, 844306, 1186468, 1703649, 2302526, 2901312, 3667600, 4392835, 5304193, 6204779, 7283774, 8369221, 9635755, 10842461, 12107556, 13555428, 15053605]

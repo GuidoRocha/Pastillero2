@@ -18,3 +18,7 @@ node_modules/
 .pio/
 .pio-claude/
 dist/
+
+# Python
+__pycache__/
+*.pyc
