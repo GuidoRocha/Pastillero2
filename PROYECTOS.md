@@ -29,7 +29,7 @@ flowchart TD
 
 | Proyecto | Carpeta | Estado | Último cambio |
 | --- | --- | --- | --- |
-| PastiYa, pastillero inteligente | [proyectos/pastiya](proyectos/pastiya/README.md) | Versión final presentada el 29/10. Informes de mejora listos; falta tu OK para pasarlos a SUGERENCIAS.md | 03/11/2026 |
+| PastiYa, pastillero inteligente | [proyectos/pastiya](proyectos/pastiya/README.md) | Versión final presentada el 29/10. Informes de mejora y plan de empresa con $400.000 listos; falta tu OK para pasarlos a SUGERENCIAS.md y verificar los precios | 05/11/2026 |
 | Cohete de 3 etapas y planeador C3b | [proyectos/cohete-y-planeador](proyectos/cohete-y-planeador/README.md) | En pausa: primero el planeador, con gasto mínimo | 03/11/2026 |
 | Licencia de conducir | [proyectos/licencia-de-conducir](proyectos/licencia-de-conducir/README.md) | Resumen del examen teórico listo | 03/11/2026 |
 | Venta de servicios digitales | [proyectos/servicios-digitales](proyectos/servicios-digitales/README.md) | Falta configurar cuentas para automatizar | 03/11/2026 |

@@ -2,7 +2,7 @@
 
 El código y la documentación de PastiYa están en la raíz del repo, en la copia sin secretos que armó el Claude de la PC. Esta carpeta guarda solo lo que Adriel le pidió al Claude de la nube y lo que salió de eso.
 
-**Estado al 03/11/2026:** versión final, presentada y ganadora el 29/10. Hay cuatro informes de mejora y una placa de circuito diseñada. Nada de esto está en SUGERENCIAS.md todavía: falta el OK de Adriel.
+**Estado al 05/11/2026:** versión final, presentada y ganadora el 29/10. Hay cuatro informes de mejora, una placa de circuito diseñada y el plan de empresa con $400.000 del premio. Nada de esto está en SUGERENCIAS.md todavía: falta el OK de Adriel.
 
 ## Pedidos
 
@@ -18,6 +18,7 @@ El código y la documentación de PastiYa están en la raíz del repo, en la cop
 | 03/11 | Plan de escalabilidad | Hecho | [informes/2026-11-03-escalabilidad.md](informes/2026-11-03-escalabilidad.md) |
 | 03/11 | Diseñar una placa de circuito con los componentes actuales | Hecho, sin fabricar | [pcb-v1/](pcb-v1/LEEME.md) |
 | 03/11 | Comparar impresoras 3D | Hecho | [compartido/impresoras-3d](../compartido/impresoras-3d/README.md) |
+| 05/11 | Plan de empresa con $400.000 del premio: revisar todos los números contra los documentos económicos, abaratar al máximo, lista de compras con enlaces, importación, servidor y WhatsApp, dos socios y cómo cobran, VAN y TIR a 1 y 2 años, precio que maximiza la ganancia, cómo arrancar una empresa en Argentina | Hecho; precios y trámites sin verificar en la fuente | [informes/2026-11-05-plan-de-empresa/](informes/2026-11-05-plan-de-empresa/LEEME.md) y el documento vivo en Claude |
 
 ## Informes
 
@@ -28,10 +29,12 @@ El código y la documentación de PastiYa están en la raíz del repo, en la cop
 | [Economía y clientes](informes/2026-11-03-economia-y-clientes.md) | Precio, modelo de negocio, piloto, clientes, legal y plan de 90 días |
 | [Escalabilidad](informes/2026-11-03-escalabilidad.md) | Etapas de 1 a más de 200 unidades por mes, con cuellos de botella y metas |
 | [Placa v1](pcb-v1/LEEME.md) | Placa de 70 × 50 mm para JLCPCB, mismo firmware, sin fabricar |
+| [Plan de empresa](informes/2026-11-05-plan-de-empresa/LEEME.md) | Costos rehechos ($68.449 hoy, $58.655 con placa propia), piso de $43.000, precio, socios, VAN y TIR a 2 años, legal, lista de compras con enlaces y modelo en Python |
 
 ## Pendientes
 
 - [ ] Que Adriel diga qué informes pasan a SUGERENCIAS.md.
-- [ ] Capturas de los precios sin verificar (lista al final del informe de costos).
+- [ ] Abrir los 6 enlaces de la lista de compras del plan y recalcular el modelo con los precios reales.
+- [ ] Cotizar el registro de ENACOM (RAMATEL) con dos agencias: es el requisito más caro y puede cambiar la placa.
 - [ ] Antes de pedir la placa: medir la bandeja y la tapa, y decidir qué D1 mini va.
 - [ ] Que el Claude de la PC aplique los tres arreglos de prioridad alta del código.
