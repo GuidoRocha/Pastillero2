@@ -10,8 +10,8 @@ Proyectos que Adriel quiere dejar anotados para retomar cuando haya tiempo. Ning
 | 03/11 | Suscripción que da acceso a clases de muchas actividades en muchos lugares | Anotada |
 | 03/11 | Arduino y microchips en autos, por ejemplo con la ECU, para no ir tanto al mecánico | Anotada |
 | 07/11 | Jarvis: asistente personal con voz, llamadas y domótica, y la versión para pymes por abono | Hecho: [proyectos/jarvis](../jarvis/README.md) |
-| 07/11 | Agente que sigue a daytraders y avisa o compra | Anotada; faltan las respuestas D |
-| 07/11 | Granja de videos para Shorts y TikTok con agentes | Anotada; faltan las respuestas E |
+| 07/11 | Agente que sigue a daytraders y avisa o compra | Hecho: [proyectos/trading](../trading/README.md) |
+| 07/11 | Granja de videos para Shorts y TikTok con agentes | Hecho: [proyectos/videos](../videos/README.md) |
 | 07/11 | Jurado de agentes para mejores respuestas | Hecho: [proyectos/compartido/jurado](../compartido/jurado/README.md) |
 | 07/11 | Optimizador de prompts para gastar menos créditos | Hecho: [proyectos/prompter](../prompter/README.md) |
 

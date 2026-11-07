@@ -18,6 +18,8 @@ flowchart TD
     P --> E["proyectos/compartido/<br/>lo que sirve a varios proyectos"]
     P --> G["proyectos/prompter/<br/>prompts y reglas de ahorro para Claude Code"]
     P --> H["proyectos/jarvis/<br/>asistente personal y para pymes"]
+    P --> I["proyectos/trading/<br/>agente que sigue traders, avisa y compra con OK"]
+    P --> J["proyectos/videos/<br/>granja de videos: piloto de un canal"]
     P --> F["proyectos/ideas/<br/>proyectos anotados para más adelante"]
     A --> A1["informes/<br/>código, costos, economía, escalabilidad"]
     A --> A2["pcb-v1/<br/>placa lista para JLCPCB"]
@@ -41,7 +43,9 @@ flowchart TD
 | Jarvis: asistente personal y para pymes | [proyectos/jarvis](proyectos/jarvis/README.md) | Idea general, arquitectura, presupuesto, números del negocio y el prompt de la etapa 1 | 07/11/2026 |
 | Compartido: cuenta de Claude y presupuesto | [proyectos/compartido/cuenta-claude](proyectos/compartido/cuenta-claude/README.md) | Recomendado Max (USD 100); presupuesto mensual con todo adentro | 07/11/2026 |
 | Compartido: jurado de agentes | [proyectos/compartido/jurado](proyectos/compartido/jurado/README.md) | Skill `/jurado` y workflow listos para copiar, con la evidencia y el costo | 07/11/2026 |
-| Ideas para más adelante | [proyectos/ideas](proyectos/ideas/README.md) | Anotadas: agente de trading y granja de videos (en análisis), suscripción a clases, Arduino en autos | 07/11/2026 |
+| Trading: agente que sigue a daytraders | [proyectos/trading](proyectos/trading/README.md) | Idea general, lo que no sirve (tradingpilot.ai), pila gratis con OKX, Freqtrade y Testnet, legal y el prompt de la simulación | 07/11/2026 |
+| Videos: granja de videos cortos | [proyectos/videos](proyectos/videos/README.md) | Qué paga en Argentina, nichos, pila gratis, presupuesto y el prompt del piloto de 30 días | 07/11/2026 |
+| Ideas para más adelante | [proyectos/ideas](proyectos/ideas/README.md) | Anotadas: suscripción a clases, Arduino en autos; el resto ya tiene carpeta | 07/11/2026 |
 
 ## Reglas para mantenerlo ordenado
 

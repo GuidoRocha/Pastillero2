@@ -39,9 +39,9 @@ Fuentes: claude.com/pricing y support.claude.com, artículos 11049741, 17728952 
 | Servidor | 0 | Tu PC prendida. Si hace falta uno afuera: Oracle gratis (2 núcleos, 12 GB, región San Pablo) o Vultr USD 5 |
 | Mensajería | 0 | Telegram es gratis. WhatsApp Cloud API: 1.000 mensajes de servicio gratis por número y mes, después USD 0,026 cada uno |
 | Voz y llamadas | 0 en la primera etapa | Reconocimiento y voz locales en tu PC. Si después querés llamadas: número en Telnyx (USD 1 a 7) o Twilio (USD 8) más minutos |
-| Herramientas de video (proyecto E) | A definir con la segunda tanda | |
-| Trading (proyecto D) | A definir con la segunda tanda | |
-| **Total con lo que ya se sabe** | **121 a 151** | Te quedan entre USD 100 y 130 para video, trading y lo que surja |
+| Videos (proyecto E) | 5 a 8 en el piloto | Pila gratis en tu PC más imágenes por API; la pila paga serían 90 a 180. Detalle en [videos](../../videos/README.md) |
+| Trading (proyecto D) | 1 a 5 | Haiku analizando señales, dentro de los créditos de Max; TradingView 14,95 solo si lo usás. Detalle en [trading](../../trading/README.md) |
+| **Total** | **127 a 164** | Te quedan entre USD 86 y 123 por mes de los USD 250 para lo que surja. Con la pila paga de videos se va a 220 a 340 y no entra |
 
 Lo que no está en la tabla: la luz de la PC prendida todo el día (una PC de escritorio de unos 100 W son unos 70 kWh por mes), y el tipo de cambio que te aplica la tarjeta.
 
