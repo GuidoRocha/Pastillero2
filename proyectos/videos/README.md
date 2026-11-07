@@ -56,12 +56,20 @@ Sobre "si un video explota, copiá la variable y hacé 30 más": no hay ningún 
 
 ## El plan que sí se puede hacer
 
-1. **Un canal, en inglés, a tu nombre**, con un nicho de [NICHOS.md](NICHOS.md) (recomendados: tecnología e IA con capturas propias, o ciencia y "cómo funciona" con gráficos propios; nunca cuentos ni relatos bíblicos con IA, que es lo que YouTube ya barrió, ni finanzas con consejos).
+1. **Un canal de YouTube y una cuenta de TikTok, en inglés, a tu nombre**, los mismos videos el mismo día y a la misma hora en los dos (decisión tuya del 07/11). YouTube es el que paga; TikTok no paga en Argentina y sirve para público y para medir el gancho con otra audiencia. Nicho de [NICHOS.md](NICHOS.md) (recomendados: tecnología e IA con capturas propias, o ciencia y "cómo funciona" con gráficos propios; nunca cuentos ni relatos bíblicos con IA, que es lo que YouTube ya barrió, ni finanzas con consejos).
 2. **Empezar ahora**: la vara se duplica el 01/02/2027 para los que entren después.
 3. **La serie de prompts de [PROMPT.md](PROMPT.md)** en orden: nichos (1), análisis pesimista del nicho elegido (2), ganchos con su imagen (3), producción con presupuesto previo (4), formato ranking con material propio (5), análisis del que explotó y variaciones (6).
 4. **Presupuesto de arranque:** un pack de EUR 8 en Eviolite para probar Veo Lite y Nano Banana, la pila gratis para la voz y los subtítulos, y tope de USD 30 por mes en generación hasta que la planilla diga algo. Ningún plan anual.
 5. **90 días medidos**, 2 o 3 Shorts por día, cada uno revisado por vos antes de publicar (sube como privado por API; vos lo publicás). Planilla por video: tema, gancho, patrón, primer fotograma, duración, voz, costo, mostrado en feed, vistos contra pasados, vistas interactuadas a 7 días, retención, suscriptores.
 6. **A los 30 y a los 90 días, la decisión con la planilla**, según "Cuándo frenar".
+
+Reglas para publicar en los dos a la vez:
+
+- **El archivo limpio en cada plataforma**, subido directo. Nunca bajar el video de una y subirlo a la otra: queda la marca de agua, y las dos plataformas bajan el alcance a lo que viene con logo ajeno.
+- **Una hora fija durante 30 días** y recién después probar otra. Para público en inglés de Estados Unidos, a la tarde de Argentina (ellos están en la mañana o el mediodía); no hay dato público de "mejor hora", así que la que elijas se mantiene para poder comparar. Las dos plataformas dejan programar la publicación: YouTube Studio en "Programar" y TikTok desde la versión web, hasta 10 días adelante (verificar que siga así).
+- **Título, descripción y etiquetas adaptados**: en YouTube el título es el gancho y la descripción lleva fuentes y créditos; en TikTok el texto es corto y los hashtags del nicho. Los mismos videos, no el mismo texto.
+- **Marcar contenido de IA en los dos**: YouTube con "contenido alterado o sintético"; TikTok con su etiqueta de "contenido generado por IA". No marcarlo es motivo de sanción en ambos.
+- **Una planilla con dos columnas por video**: vistas y retención en YouTube y en TikTok a los 7 días. Si un video anda en uno y no en el otro, eso también es dato: TikTok suele reaccionar en horas, YouTube en días o semanas.
 
 Una cosa que no pediste pero que dicen todos los datos: con Shorts solos, incluso llegando al umbral, el techo son USD 130 a 330 por mes. Los mismos guiones en video largo de 8 a 12 minutos pagan 7 a 33 veces más por vista. Es tu decisión; queda anotado.
 

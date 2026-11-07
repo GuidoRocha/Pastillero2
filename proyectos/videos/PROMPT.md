@@ -2,7 +2,7 @@
 
 Son tus seis prompts reescritos para que Claude Code pueda hacerlos de verdad, en orden, y con lo que las reglas de YouTube permiten monetizar (ver [README.md](README.md)). Antes de empezar tené: la clave de la YouTube Data API en un proyecto de Google Cloud (gratis, 10.000 unidades por día) para los prompts 1, 2 y 6; el conector de Eviolite agregado con `claude mcp add --transport http eviolite https://eviolite.app/api/mcp` y autenticado con `/mcp`, con un pack de EUR 8 cargado, para los prompts 3 y 4; y, si preferís imágenes más baratas, una clave de Replicate. Todas las claves en variables de entorno, nunca en el chat. Modelo: Opus 5.5 con esfuerzo `medium` para los prompts 1, 2 y 6 (son de análisis); Sonnet 5.5 para el 3, el 4 y el 5 (son de producción repetitiva). Cada prompt espera tu OK antes de gastar.
 
-Lo que falta de tu lista original y por qué: el ranking con clips de TikTok ajenos y remakeit.io con enlaces de videos de otros no se monetizan en YouTube y traen reclamos de derechos; el prompt 5 hace el mismo formato con material propio. "Muchas cuentas" tampoco: una sola cuenta de AdSense por persona y cada canal tiene que llegar solo a los 10 millones.
+Lo que falta de tu lista original y por qué: el ranking con clips de TikTok ajenos y remakeit.io con enlaces de videos de otros no se monetizan en YouTube y traen reclamos de derechos; el prompt 5 hace el mismo formato con material propio. "Muchas cuentas" tampoco: una sola cuenta de AdSense por persona y cada canal tiene que llegar solo a los 10 millones. Plataformas: YouTube y TikTok, los mismos videos a la misma hora (tu decisión del 07/11); TikTok no paga en Argentina, suma público.
 
 ## Prompt 1: los 20 nichos, con datos de YouTube
 
@@ -85,12 +85,12 @@ CONTEXTO:
 - Voz: Kokoro local; si no rinde en inglés, Azure Speech nivel gratis (AZURE_SPEECH_KEY).
 - Clips: conector de Eviolite (ya agregado y autenticado). Empezá con Veo 3.1 Lite (4 créditos por clip) y Nano Banana para imágenes fijas; Kling y Seedance solo si yo lo pido. Preguntale al conector el saldo antes y después.
 - Montaje: ffmpeg y MoviePy; subtítulos palabra por palabra con faster-whisper; música solo de Pixabay o de la Biblioteca de audio de YouTube; cambio visual cada 3 a 5 segundos; el gancho en texto grande desde el primer fotograma.
-- Subida: YouTube Data API con OAuth, como privado, con la marca de contenido sintético activada. Yo lo publico después de verlo.
-- Planilla (CSV o SQLite): fecha, tema, gancho, patrón, duración, voz, modelo de clips, créditos gastados, costo en USD, fuente y licencia de cada insumo, y columnas para mostrado en feed, vistos contra pasados, vistas interactuadas a 7 días, retención, suscriptores (las que la API no da, las cargo yo desde Studio).
+- Subida: a YouTube por la Data API con OAuth, como privado, con la marca de contenido sintético activada; y a TikTok con el mismo archivo limpio, como borrador, por Upload-Post (gratis hasta 10 por mes) o a mano desde la web hasta que tenga mi propia API auditada. Yo publico los dos a la misma hora después de verlos. Título, descripción y etiquetas distintos para cada plataforma, generados por el guion.
+- Planilla (CSV o SQLite): fecha, tema, gancho, patrón, duración, voz, modelo de clips, créditos gastados, costo en USD, fuente y licencia de cada insumo, hora de publicación, y columnas para YouTube (mostrado en feed, vistos contra pasados, vistas interactuadas a 7 días, retención, suscriptores) y para TikTok (vistas, tiempo medio de visualización, seguidores a 7 días); las que la API no da, las cargo yo.
 
 LÍMITES:
 - Presupuesto: 400 créditos en total hasta que yo diga otra cosa; nunca más de 60 créditos por Short sin preguntar.
-- Un solo canal. Nada se publica solo.
+- Un canal de YouTube y una cuenta de TikTok, los mismos videos. Nada se publica solo.
 - Nada de clips ni imágenes de otros canales, ni de TikTok, ni de películas. Nada de leer Reddit por API.
 - Las claves en un archivo .env fuera del repo; .gitignore en el primer commit. Sin commit ni push sin pedírmelo.
 
