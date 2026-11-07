@@ -6,6 +6,7 @@ El plan completo es un documento vivo en Claude: **PastiYa: plan de empresa con 
 
 | Archivo | Qué es |
 | --- | --- |
+| `RESUMEN-DE-LA-ENTREGA.md` | Qué cambió en la segunda versión, los seis links para abrir primero, los 25 hallazgos de la revisión y qué se hizo con cada uno, y lo que falta de parte de Adriel |
 | `plan-de-empresa.md` | El plan: números revisados, cómo abaratar, lista de compras, importación, servidor y WhatsApp, inversión, precio, socios, plan económico a 1 y 2 años, etapas, procesos, cómo arrancar, forma legal, riesgos, próximos pasos y fuentes |
 | `modelo/modelo_plan.py` | El modelo financiero: materiales, armado, costos de venta, servicio, WhatsApp por aviso, fijos, monotributo, inversión, escenarios, tres modelos de negocio (equipo más plan WhatsApp, pago único, abono), VAN, TIR, TIRM, recupero, caja y reparto entre socios. Cada supuesto lleva su fuente o la marca SUPUESTO / A VERIFICAR |
 | `modelo/reporte.py` | Genera todas las tablas del plan y la sensibilidad a partir del modelo |
