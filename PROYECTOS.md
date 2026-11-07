@@ -16,6 +16,7 @@ flowchart TD
     P --> C["proyectos/licencia-de-conducir/<br/>examen teórico de San Isidro"]
     P --> D["proyectos/servicios-digitales/<br/>páginas web y búsqueda de clientes"]
     P --> E["proyectos/compartido/<br/>lo que sirve a varios proyectos"]
+    P --> G["proyectos/prompter/<br/>prompts y reglas de ahorro para Claude Code"]
     P --> F["proyectos/ideas/<br/>proyectos anotados para más adelante"]
     A --> A1["informes/<br/>código, costos, economía, escalabilidad"]
     A --> A2["pcb-v1/<br/>placa lista para JLCPCB"]
@@ -35,7 +36,8 @@ flowchart TD
 | Venta de servicios digitales | [proyectos/servicios-digitales](proyectos/servicios-digitales/README.md) | Falta configurar cuentas para automatizar | 03/11/2026 |
 | Compartido: impresoras 3D | [proyectos/compartido/impresoras-3d](proyectos/compartido/impresoras-3d/README.md) | Comparación lista; recomendada la Bambu Lab A1 | 03/11/2026 |
 | Compartido: notebook | [proyectos/compartido/notebook](proyectos/compartido/notebook/README.md) | Comparación y tasación listas; recomendada la Lenovo LOQ 15 Gen 9 | 03/11/2026 |
-| Ideas para más adelante | [proyectos/ideas](proyectos/ideas/README.md) | Anotadas: agente de IA para negocios, suscripción a clases, Arduino en autos | 03/11/2026 |
+| Prompter: prompts y reglas de ahorro para Claude Code | [proyectos/prompter](proyectos/prompter/README.md) | Primera versión lista para copiar: `/prompt` con Haiku, hook, reglas y CLAUDE.md | 07/11/2026 |
+| Ideas para más adelante | [proyectos/ideas](proyectos/ideas/README.md) | Anotadas: Jarvis personal y para pymes, agente de trading, granja de videos, jurado de agentes, suscripción a clases, Arduino en autos | 07/11/2026 |
 
 ## Reglas para mantenerlo ordenado
 
