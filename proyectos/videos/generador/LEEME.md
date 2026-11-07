@@ -6,6 +6,17 @@
 
 Es el intento de hacer, con las mismas herramientas gratis, el formato de los explicadores virales (isométrico "3D" con corte transversal, personaje chico para la escala, animación progresiva, cambio de clima y cámara que se acerca): el amortiguador de masa de 660 toneladas de Taipei 101. Dura 90 segundos. Reusa la voz, la música y los subtítulos de `make_shorts.py` e importa de ahí; el edificio, el hueco, la esfera, los cables, los pistones, el viento y la tormenta están dibujados con polígonos isométricos en Pillow. Datos usados: 508 m de altura, esfera de 5,5 m y 660 toneladas entre los pisos 87 y 92, reducción del balanceo de hasta 40 %, tifón Soulik de 2013 con 1 m de desplazamiento. Se corre igual: `python make_tmd.py salida`.
 
+## Versión 2 (07/11, tarde): música, subtítulos y cámara
+
+Después de ver el Reel de referencia y los primeros resultados, los generadores pasaron a la versión 2:
+
+- `music_engine.py`: música alegre y distinta por video (tempo, tonalidad, progresión y patrones cambian con el número de video; secciones de 8 compases para que no sea monótona) y `duck()`, que baja la música 9 dB mientras habla la voz. Si existe una carpeta `music/` con pistas libres (Pixabay, por ejemplo), usa una por video en vez de sintetizar.
+- `captions.py`: subtítulos que aparecen palabra por palabra a medida que se dicen, de a una a tres palabras, blancos con contorno oscuro y un "pop" al entrar, como en los Reels virales. Los tiempos se estiman por letras; para sincronía exacta haría falta un alineador de voz.
+- `make_shorts_v2.py` y `make_tmd_v2.py`: los mismos cuatro videos con la música nueva, los subtítulos nuevos y cámara en movimiento continuo (zoom y paneo lentos, y un pequeño corte al empezar cada escena). Se corren igual: `python make_shorts_v2.py salida [carpeta_musica]`.
+- `blender_tmd.py`: la misma escena de Taipei 101 pero en 3D de verdad con Blender (low-poly isométrico, hueco con tres losas, esfera dorada, cables, pistones, personaje, ciudad, cielo que se pone de tormenta, cámara que se acerca). En esta máquina sin placa de video se probó con Cycles por CPU (7,6 s por cuadro a 1080 por 1920 con 8 muestras); en tu PC con Blender 4.x y la GTX 1650 con Eevee debería salir en 10 a 30 minutos los 1.800 cuadros. Instrucciones al final del script: `blender -b -P blender_tmd.py -- --out C:\shorts\frames --engine EEVEE`, después pintar los subtítulos con `captions.py` y ensamblar con ffmpeg junto al wav de la voz.
+
+Lo que investigamos sobre cómo se hacen esos Reels, la música con licencia y los subtítulos está en [2026-11-07-como-se-hacen-los-reels-3d.md](../2026-11-07-como-se-hacen-los-reels-3d.md).
+
 ## Qué hace falta
 
 - Python 3 con `pillow`, `numpy`, `kokoro-onnx` y `soundfile` (`pip install pillow numpy kokoro-onnx soundfile`).
