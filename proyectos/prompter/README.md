@@ -24,6 +24,7 @@ Están en `para-copiar/`. Se copian tal cual a la raíz de tu repo (o a `~/.clau
 | `.claude/skills/prompt/SKILL.md` | El comando `/prompt`. Corre en un subagente nuevo (`context: fork`) con `model: haiku` y `effort: low`, espera el resultado (`background: false`) y no se puede disparar solo (`disable-model-invocation: true`) | El fork evita dos cosas: que el prompt mejorado ocupe tu contexto y que cambiar de modelo rompa la caché de la conversación |
 | `.claude/hooks/prompt-hint.js` | Un hook `UserPromptSubmit`: si tu pedido tiene menos de 12 palabras y no nombra archivos, le agrega a Claude dos líneas: "confirmá qué entendiste antes de leer el repo; una sola pregunta si algo bloquea". Si pegaste más de 4.000 caracteres, le pide que no lo repita | Solo actúa cuando hace falta. Un hook que agrega texto en cada mensaje gastaría más de lo que ahorra |
 | `.claude/settings.json` | Esfuerzo `medium` por defecto, subagentes con Haiku salvo que se pida otro, y el hook registrado | El default de Fable es `high`. `medium` alcanza para lo cotidiano; subís con `/effort high` cuando la tarea lo merece |
+| `.claude/agents/explorador.md` | Un subagente con Haiku, esfuerzo bajo y solo herramientas de lectura, que no carga el CLAUDE.md y devuelve diez líneas como máximo | Para leer logs, buscar en el repo y resumir salidas largas sin gastar el contexto principal. Decile a Claude "usá el explorador para…" |
 
 ## Cómo instalarlo
 
@@ -43,10 +44,10 @@ Están en `para-copiar/`. Se copian tal cual a la raíz de tu repo (o a `~/.clau
 
 ## Cómo medir si ahorra
 
-1. `/usage` muestra las barras del plan, qué porcentaje del gasto fue a skills, subagentes y MCP, y el porcentaje de caché aprovechada. `/context` muestra qué ocupa el contexto ahora.
+1. `/usage` muestra las barras del plan, qué porcentaje del uso reciente explica cada cosa (skills, subagentes, MCP, un CLAUDE.md pesado) con una recomendación por fila (la tecla `f` aplica las que puede), y la línea `Prompt cache (main)` con el porcentaje de caché aprovechada: la meta es más de 85 %. Ojo: el porcentaje de cada fila dice a qué parte del uso aplica, no cuánto ahorra. `/context` muestra qué ocupa el contexto ahora.
 2. Durante una semana, anotá en una planilla: fecha, tarea, pedido original, pedido mejorado (sí o no), modelo, barra de `/usage` antes y después, y si salió a la primera.
 3. Compará tareas parecidas con y sin `/prompt`. Lo que importa son dos números: consumo por tarea terminada e idas y vueltas por tarea.
-4. Si querés el detalle en tokens por sesión, hay herramientas de terceros que leen los transcriptos locales (ccusage y similares). No hacen falta para arrancar.
+4. Si querés el detalle en tokens por sesión, `npx ccusage@latest daily --breakdown` (github.com/ccusage/ccusage, MIT) lee los transcriptos locales y muestra tokens por día y por modelo, y `blocks` muestra cuánto de cada ventana de 5 h se comió cada tarea. Los dólares que calcula son a precio de API, no lo que paga la suscripción: lo que importa es el porcentaje del límite.
 
 ## Lo que no hace todavía, y los pasos que siguen
 

@@ -9,10 +9,10 @@ Proyectos que Adriel quiere dejar anotados para retomar cuando haya tiempo. Ning
 | 03/11 | Agente de inteligencia artificial personalizado para empresas, negocios o locales | Anotada |
 | 03/11 | Suscripción que da acceso a clases de muchas actividades en muchos lugares | Anotada |
 | 03/11 | Arduino y microchips en autos, por ejemplo con la ECU, para no ir tanto al mecánico | Anotada |
-| 07/11 | Jarvis: asistente personal con voz, llamadas y domótica, y la versión para pymes por abono | En análisis: respuestas en [2026-11-07-respuestas-de-adriel.md](2026-11-07-respuestas-de-adriel.md) |
+| 07/11 | Jarvis: asistente personal con voz, llamadas y domótica, y la versión para pymes por abono | Hecho: [proyectos/jarvis](../jarvis/README.md) |
 | 07/11 | Agente que sigue a daytraders y avisa o compra | Anotada; faltan las respuestas D |
 | 07/11 | Granja de videos para Shorts y TikTok con agentes | Anotada; faltan las respuestas E |
-| 07/11 | Jurado de agentes para mejores respuestas | En análisis |
+| 07/11 | Jurado de agentes para mejores respuestas | Hecho: [proyectos/compartido/jurado](../compartido/jurado/README.md) |
 | 07/11 | Optimizador de prompts para gastar menos créditos | Hecho: [proyectos/prompter](../prompter/README.md) |
 
 ## 1. Agente de IA personalizado para negocios
