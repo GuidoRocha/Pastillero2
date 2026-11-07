@@ -15,6 +15,8 @@ Después de ver el Reel de referencia y los primeros resultados, los generadores
 - `make_shorts_v2.py` y `make_tmd_v2.py`: los mismos cuatro videos con la música nueva, los subtítulos nuevos y cámara en movimiento continuo (zoom y paneo lentos, y un pequeño corte al empezar cada escena). Se corren igual: `python make_shorts_v2.py salida [carpeta_musica]`.
 - `blender_tmd.py`: la misma escena de Taipei 101 pero en 3D de verdad con Blender (low-poly isométrico, hueco con tres losas, esfera dorada, cables, pistones, personaje, ciudad, cielo que se pone de tormenta, cámara que se acerca). En esta máquina sin placa de video se probó con Cycles por CPU (7,6 s por cuadro a 1080 por 1920 con 8 muestras); en tu PC con Blender 4.x y la GTX 1650 con Eevee debería salir en 10 a 30 minutos los 1.800 cuadros. Instrucciones al final del script: `blender -b -P blender_tmd.py -- --out C:\shorts\frames --engine EEVEE`, después pintar los subtítulos con `captions.py` y ensamblar con ffmpeg junto al wav de la voz.
 
+- `compose_blender.py`: toma los cuadros que sacó Blender, los escala a 1080 por 1920, pinta la etiqueta, los subtítulos palabra por palabra y la barra, y los ensambla con la voz y la música: `python compose_blender.py carpeta_cuadros f 24 salida.mp4`. Con esto se hizo el quinto video, la versión 3D de Taipei 101, renderizada acá por CPU en una hora (2.165 cuadros a 648 por 1152, 24 cuadros por segundo).
+
 Lo que investigamos sobre cómo se hacen esos Reels, la música con licencia y los subtítulos está en [2026-11-07-como-se-hacen-los-reels-3d.md](../2026-11-07-como-se-hacen-los-reels-3d.md).
 
 ## Qué hace falta
