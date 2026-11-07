@@ -35,13 +35,14 @@ Lo que no sale de la captura y el asesor necesita: precio promedio de compra de 
 - **Estás dispuesto a mover:** "si es necesario vender un día y comprar otra cosa al otro, se tiene que tomar esa decisión". El asesor puede recomendar rotaciones; vos decidís con un botón.
 - **Querés tres avisos por día:** apertura, mediodía y cierre del mercado, para saber qué hacer.
 - **El asesor te conoce desde el principio:** lee este archivo antes de cada aviso.
+- **Aportás todos los meses entre ARS 20.000 y 60.000**, y cada mes querés que el asesor busque la mejor opción para esa plata.
 
 Decisiones que faltan, porque cambian las recomendaciones:
 
 1. **[¿En qué moneda medís "no perder"?]** La cartera está en dólares en un 96 %. Si medís en pesos, un día que baja el dólar vas a "perder" aunque no haya pasado nada; si medís en dólares MEP, un día que sube el dólar no te va a alegrar de más. Mi propuesta: **dólar MEP como medida principal y pesos ajustados por inflación como segunda**.
 2. **[¿Para cuándo es esta plata?]** Si en menos de un año la vas a necesitar, la parte en acciones (CEDEARs, 66 %) es mucha. Si es para dentro de cinco años o más, está bien.
 3. **[¿Cuánto estás dispuesto a ver caer la cartera en un mes malo sin vender?]** Un 5 %, un 10 %, un 20 %. El S&P 500 cae 10 % casi todos los años en algún momento y 20 % cada pocos años. La respuesta define los avisos de riesgo.
-4. **[¿Vas a aportar todos los meses?]** Si sí, cuánto. Cambia la estrategia: con aportes, las bajas son oportunidad.
+4. **Aportes: sí, entre ARS 20.000 y 60.000 por mes** (lo dijiste el 07/11). Cambia la estrategia: con aportes, las bajas son oportunidad, y el aporte es la forma barata de rebalancear sin vender. [¿Qué día del mes llega la plata?]
 5. **[¿Hay algo que no quieras tener nunca?]** Por ejemplo criptomonedas, acciones argentinas, bonos del Estado.
 
 ## Las reglas con las que arranca el asesor
@@ -55,6 +56,7 @@ Son las reglas que convierten "no perder plata" en algo que una máquina puede c
 - **Regla de costos:** una venta y una compra en IOL cuestan, entre comisión, IVA y derechos de mercado, cerca del 1,5 % ida y vuelta (a confirmar en el tarifario). Ninguna rotación se recomienda si la ventaja esperada no es, como mínimo, el doble de ese costo y se puede explicar en dos líneas. Con ARS 200.000, cada cambio son unos ARS 3.000 que se van sí o sí.
 - **Avisos de riesgo, no ventas automáticas:** si un activo cae 10 % desde su máximo de los últimos tres meses, o si YPF tiene una noticia de crédito, el asesor te avisa y te propone qué hacer. Nunca vende solo.
 - **Liquidación:** en el mercado argentino las operaciones se liquidan al día hábil siguiente (24 horas, a confirmar); "vender hoy y comprar mañana" es posible, pero la plata de la venta de hoy está disponible para comprar recién mañana.
+- **El aporte del mes se decide con una regla, no con una corazonada:** primero completa la liquidez hasta el 10 %; después va al bloque que esté más lejos de su peso objetivo por debajo (hoy sería liquidez y después cualquier cosa que no sea YPF ni consumo masivo); nunca a un activo que ya esté sobre su tope. Con ARS 20.000 a 60.000 hay dos cosas a mirar antes de elegir: el precio de una unidad (un CEDEAR puede valer más que el aporte entero; en ese caso se junta con el fondo de liquidez hasta el mes siguiente) y la comisión mínima por operación, que en montos chicos pesa más que el porcentaje (a confirmar en el tarifario de IOL). Para montos chicos, los fondos comunes y las Lecaps suelen salir sin comisión o con comisión baja, y son el estacionamiento natural hasta juntar para una compra que valga la pena.
 - **Dividendos de CEDEARs:** llegan en pesos, con la retención del 30 % de Estados Unidos ya descontada; el asesor los anota y propone dónde reinvertirlos.
 - **Impuestos:** se anotan todas las operaciones con fecha y precio desde el día uno, por si algún día hace falta declarar; con este tamaño de cartera, lo que corresponda es chico, pero el registro tiene que existir.
 
@@ -62,7 +64,7 @@ Son las reglas que convierten "no perder plata" en algo que una máquina puede c
 
 - **No puede predecir** si el S&P 500 sube mañana ni si el dólar baja la semana que viene. Nadie puede de forma confiable, y los estudios sobre inversores minoristas que rotan seguido muestran que, en promedio, pierden contra los que se quedan quietos (Barber y Odean, "Trading is hazardous to your wealth", y los datos de daytraders que ya vimos en el [README](README.md)).
 - **Sí puede** hacer lo que un buen asesor hace y una persona sola no sostiene: vigilar las reglas de riesgo todos los días, calcular los costos antes de cada cambio, leer las noticias que tocan tus activos y resumirlas, recordarte los dividendos y cupones, compararte contra referencias honestas (el S&P 500 en dólares, el dólar MEP, un plazo fijo), y decirte "hoy no hay nada que hacer" cuando no hay nada que hacer, que va a ser la mayoría de los días.
-- **La recomendación más valiosa que te va a dar en los primeros meses** no es un activo: es bajar la concentración en YPF, subir la liquidez al 10 % y no tocar el resto.
+- **La recomendación más valiosa que te va a dar en los primeros meses** no es un activo: es bajar la concentración en YPF, subir la liquidez al 10 % y no tocar el resto. Con los aportes de ARS 20.000 a 60.000 por mes, eso se logra en dos o tres meses sin vender nada ni pagar comisiones de venta.
 
 ## Lo legal
 
