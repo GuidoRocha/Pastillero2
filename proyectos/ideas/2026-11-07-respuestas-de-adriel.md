@@ -74,3 +74,11 @@ Preguntas que le hice para armar los prompts y el presupuesto de sus próximos p
 51. Le gustaría que todo ande antes de fin de año, pero sabe que hay cosas que no son lógicas: esforzarse en lo que deje más plata cuanto antes.
 52. Está solo.
 53. Cada proyecto con su propia carpeta en el repo, con un documento que explique la idea general y después cada cosa que necesite.
+
+## G. Datos cortos (07/11, más tarde)
+
+- Tiene 18 años cumplidos.
+- La máquina es la PC de escritorio (i9-10900K, 16 GB, GTX 1650 Super de 4 GB).
+- Celular Android.
+- Cuenta bancaria a su nombre, además de Mercado Pago.
+- En casa no hay nada inteligente (ni enchufes, ni luces, ni Alexa). No hay que presupuestarlo: la domótica es para saber cómo tiene que funcionar Jarvis y qué puede hacer.
