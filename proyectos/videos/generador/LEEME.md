@@ -2,6 +2,10 @@
 
 `make_shorts.py` produce tres Shorts verticales de unos 37 segundos (1080 por 1920, 30 cuadros por segundo), uno por cada uno de los tres nichos de mayor RPM de [NICHOS.md](../NICHOS.md): tecnología e IA, finanzas educativas sin consejos, y casos de empresas. Todo gratis y local: voz Kokoro (modelo abierto, corre en CPU), gráficos propios dibujados con Pillow, música sintetizada con numpy y montaje con ffmpeg. Sin clips ni imágenes de terceros, así que no hay nada que reclamar por derechos.
 
+## El cuarto video: `make_tmd.py`
+
+Es el intento de hacer, con las mismas herramientas gratis, el formato de los explicadores virales (isométrico "3D" con corte transversal, personaje chico para la escala, animación progresiva, cambio de clima y cámara que se acerca): el amortiguador de masa de 660 toneladas de Taipei 101. Dura 90 segundos. Reusa la voz, la música y los subtítulos de `make_shorts.py` e importa de ahí; el edificio, el hueco, la esfera, los cables, los pistones, el viento y la tormenta están dibujados con polígonos isométricos en Pillow. Datos usados: 508 m de altura, esfera de 5,5 m y 660 toneladas entre los pisos 87 y 92, reducción del balanceo de hasta 40 %, tifón Soulik de 2013 con 1 m de desplazamiento. Se corre igual: `python make_tmd.py salida`.
+
 ## Qué hace falta
 
 - Python 3 con `pillow`, `numpy`, `kokoro-onnx` y `soundfile` (`pip install pillow numpy kokoro-onnx soundfile`).
