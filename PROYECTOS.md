@@ -44,7 +44,7 @@ flowchart TD
 | Compartido: cuenta de Claude y presupuesto | [proyectos/compartido/cuenta-claude](proyectos/compartido/cuenta-claude/README.md) | Recomendado Max (USD 100); presupuesto mensual con todo adentro | 07/11/2026 |
 | Compartido: jurado de agentes | [proyectos/compartido/jurado](proyectos/compartido/jurado/README.md) | Skill `/jurado` y workflow listos para copiar, con la evidencia y el costo | 07/11/2026 |
 | Trading: agente que sigue a daytraders | [proyectos/trading](proyectos/trading/README.md) | Idea general, lo que no sirve (Invo, tradingpilot.ai, tradingpilotai.com), pila gratis con OKX, Freqtrade y Testnet, el experimento de lectura de gráficos por imagen, legal y el prompt de la simulación | 07/11/2026 |
-| Videos: Shorts en masa con IA | [proyectos/videos](proyectos/videos/README.md) | Reglas y números de YouTube, Eviolite y remakeit.io evaluados, 20 nichos y la serie de seis prompts para un canal | 07/11/2026 |
+| Videos: Shorts en masa con IA | [proyectos/videos](proyectos/videos/README.md) | Reglas y números de YouTube, Eviolite, remakeit.io y Higgsfield evaluados, 20 nichos, la serie de prompts y el generador de los tres Shorts de prueba; YouTube y TikTok con los mismos videos | 07/11/2026 |
 | Ideas para más adelante | [proyectos/ideas](proyectos/ideas/README.md) | Anotadas: suscripción a clases, Arduino en autos; el resto ya tiene carpeta | 07/11/2026 |
 
 ## Reglas para mantenerlo ordenado

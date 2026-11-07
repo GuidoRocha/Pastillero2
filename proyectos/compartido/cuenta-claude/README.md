@@ -39,7 +39,7 @@ Fuentes: claude.com/pricing y support.claude.com, artículos 11049741, 17728952 
 | Servidor | 0 | Tu PC prendida. Si hace falta uno afuera: Oracle gratis (2 núcleos, 12 GB, región San Pablo) o Vultr USD 5 |
 | Mensajería | 0 | Telegram es gratis. WhatsApp Cloud API: 1.000 mensajes de servicio gratis por número y mes, después USD 0,026 cada uno |
 | Voz y llamadas | 0 en la primera etapa | Reconocimiento y voz locales en tu PC. Si después querés llamadas: número en Telnyx (USD 1 a 7) o Twilio (USD 8) más minutos |
-| Videos (proyecto E) | 5 a 70 | Con imágenes y voz gratis, 2 a 6 por 90 Shorts; con clips de IA baratos (Veo Lite en Eviolite o Hailuo a 512p), 30 a 70; con tarjeta argentina sumá hasta 51 % de impuestos. Detalle en [videos](../../videos/README.md) |
+| Videos (proyecto E) | 5 a 70 | Con imágenes y voz gratis, 2 a 6 por 90 Shorts; con clips de IA baratos (Veo Lite en Eviolite o Hailuo a 512p), 30 a 70; una prueba única de Higgsfield Content Factory, 15 (23 con impuestos); con tarjeta argentina sumá hasta 51 % de impuestos. Detalle en [videos](../../videos/README.md) |
 | Trading (proyecto D) | 1 a 5 | Haiku analizando señales, dentro de los créditos de Max; TradingView 14,95 solo si lo usás. Detalle en [trading](../../trading/README.md) |
 | **Total** | **127 a 226** | Te quedan entre USD 24 y 123 por mes de los USD 250 para lo que surja. Con clips de Kling o Seedance en todos los Shorts se va arriba de 400 y no entra |
 

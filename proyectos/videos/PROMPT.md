@@ -104,6 +104,32 @@ ENTREGA:
 LISTO CUANDO: corro el comando con un tema, en menos de 15 minutos tengo el Short subido como privado, la planilla tiene la fila con su costo, y gasté lo que aprobé.
 ```
 
+## Prompt 4 bis: un episodio de 2 minutos con Higgsfield Content Factory, una sola prueba
+
+Antes: cuenta de Higgsfield con el plan Starter (200 créditos, unos USD 23 con impuestos), el MCP agregado con `claude mcp add --transport http --scope user higgsfield https://mcp.higgsfield.ai/mcp` y la sesión iniciada con `/mcp`. Es tu prompt del 07/11 pasado por el prompter: de 600 palabras a 200, con tope de créditos y OK previo.
+
+```
+OBJETIVO: producir un episodio original de 2 minutos (o tres de 1 minuto si rinde más), vertical 9:16, de animación 3D explicativa sobre ciencia, ingeniería, supervivencia o situaciones hipotéticas, con narración y subtítulos grandes, para medir si la herramienta sirve antes de pagar más.
+
+CONTEXTO: referencia de formato: <enlace de TikTok o Instagram>. Sirve solo para ritmo, encuadres y estructura; no se copia guion, personajes ni historia. Herramienta: Higgsfield Content Factory por MCP. Estilo pedido: 3D isométrico con cortes transversales, un personaje chico, cámara moderada, luz y clima cuando aporten; si no hay un preset así, elegí el más cercano y decime cuál. Idioma: inglés para el canal; si la herramienta permite elegir, generá también la voz en castellano neutro en un clip de 15 segundos para comparar. Guion: gancho de 2 segundos, planteo, desarrollo, escalada, clímax y cierre que resuelve la pregunta inicial; frases cortas; cada escena muestra lo que dice la voz.
+
+LÍMITES:
+- Antes de generar, mostrame el guion y la lista de escenas con el costo exacto en créditos que informa la herramienta; esperá mi OK. Tope: 200 créditos en total.
+- Datos científicos con fuente al pie del guion; ningún número inventado.
+- Sin presentador superpuesto si la herramienta no lo hace bien; decime cómo agregarlo después.
+- No compres créditos ni cambies el plan: si no alcanza, parás y me avisás.
+
+ENTREGA: guion, escenas, el mp4 final, los subtítulos, los créditos gastados, y tu opinión en cinco líneas: calidad del 3D, consistencia del personaje, sincronía de voz y animación, y si lo publicarías.
+
+LISTO CUANDO: tengo el mp4 de unos 2 minutos, la voz coincide con la animación en cada escena y el gasto no pasó de 200 créditos.
+
+SUPUESTOS: el MCP está conectado y el plan Starter cargado.
+
+PREGUNTAS: ¿qué tema? Si no, propongo 5 y elegís.
+```
+
+Qué decide esta prueba: si el resultado sale con voz aceptable, personaje consistente y un 3D que no da vergüenza, se compara contra los Shorts de la pila gratis en la planilla, con las mismas reglas (subido como privado, etiqueta de IA, vistas a 7 días). Si no, se archiva y no se paga un segundo mes.
+
 ## Prompt 5: el formato ranking, con material propio
 
 ```

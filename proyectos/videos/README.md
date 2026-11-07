@@ -33,6 +33,35 @@ Lo que sí se puede hacer, y es lo que arman los prompts: del video que explotó
 
 Un Short de 45 segundos con 9 clips de Kling 3.0 cuesta en Eviolite USD 6,80 (plan Creator) a 9,50 (pack); con Seedance 2, 5,90 a 8,30; con "Veo Lite" a 4 créditos, 0,33 a 0,46 si la calidad sirve. Ir directo al proveedor no es más caro: Kling 2.5 Turbo en fal.ai sale 3,15 por Short y la API oficial de Kling un 40 % menos; Hailuo 2.3 de MiniMax a 512p, 0,75 a 0,80 por Short (precio oficial) y a 768p, 2,24; Wan 3.0 en fal, 2,25 a 480p y 4,50 a 720p; Runway Gen-4 Turbo por API, 2,25. La ventaja de Eviolite es tener todo con una cuenta y el conector; el precio no.
 
+## Higgsfield Content Factory, en concreto
+
+Es la herramienta del Reel que me pegaste el 07/11 (el análisis venía de otra IA; lo verifiqué punto por punto con un investigador y un escéptico).
+
+| Qué | Lo que encontré | Estado |
+| --- | --- | --- |
+| Qué es | Un botón que, a partir de un tema, escribe el guion por escenas, elige personajes, genera los visuales y la voz y arma el montaje; de 15 segundos a 5 minutos, 1 a 4 episodios por generación; más de 50 presets y presets propios a partir de un enlace de TikTok o Instagram de referencia (dice no copiar palabras, historia ni personajes: promesa del fabricante, sin prueba independiente) | Oficial |
+| Tres productos parecidos | Content Factory (hasta 5 minutos, 1,05 créditos por segundo); Faceless Content Factory (hasta 10 minutos, con subtítulos, música y narración; precio sin dato); Faceless Studio (246 créditos por minuto, 4 veces más caro). Si el estilo 3D solo sale bien en Faceless Studio, un video de 2 minutos pasa de 126 a unos 490 créditos | Oficial los productos; cuál hace el "3D", sin dato |
+| Créditos | 15,75 por 15 segundos, 63 por 1 minuto, 315 por 5 minutos con un episodio; con 4 episodios, por cuatro. Los 126 por 2 minutos son interpolados, no publicados. Se cobra por intento, no por video terminado | Oficial la fila de 15 segundos; el resto de una fuente oficial sin releer |
+| Planes | Conviven dos tarifas en 2026 según cuenta y región: Starter USD 15 por 200 créditos o USD 19 por 270; Plus USD 49 por 1.000 o USD 59 por 1.200 (47 anual); Ultra USD 129 por 3.000 (99 anual). Los créditos de suscripción vencen cada mes sin acumularse; los packs extra, a los 90 días. Gratis: 0 créditos y marca de agua que no se quita pagando después | Oficial (ayuda de Higgsfield) y terceros |
+| Licencia y reembolsos | Uso comercial solo en planes pagos (terceros; sin leer los términos); cancelar no devuelve plata y el anual no está cubierto; quejas en Trustpilot y G2 por cobros después de cancelar y créditos perdidos en generaciones que fallan | Mixto |
+| Claude Code | Existe el servidor MCP: `claude mcp add --transport http --scope user higgsfield https://mcp.higgsfield.ai/mcp` y después `/mcp` para entrar. Gasta los mismos créditos que la web. El comando `/content-factory` no es oficial: es una skill de terceros | Oficial el MCP; la skill sin verificar |
+| Lo que nadie confirma | Voz en castellano latino neutro (Kling 3.0 tiene español con acentos, pero nadie dice que Content Factory lo exponga), subtítulos sincronizados (solo en el Faceless), un preset "3D explicativo con cortes transversales" (los presets nombrados son stickman, motion graphics, pizarra, acuarela, pixel art y plastilina), el presentador en ventana, qué modelos usa por detrás, medios de pago con tarjeta argentina, y ninguna reseña del producto | Sin dato |
+| Empresa | Higgsfield AI, San Francisco, fundadores kazajos; USD 400 millones de inversión en agosto de 2026 a USD 5.400 millones de valuación; la mayor parte del ingreso ya viene de empresas, no de creadores | Corroborado |
+
+Costo real con 3 videos de 2 minutos por semana (13 por mes):
+
+| Escenario | Plan | USD por mes | Con 51 % de impuestos | Videos que salen |
+| --- | --- | --- | --- | --- |
+| Probar una vez | Starter (200 créditos) | 15 | 23 | 1 de 2 minutos o 3 de 1 minuto; si falla, no queda crédito para repetir |
+| 13 por mes | Plus (1.000) | 49 | 74 | 7, no 13 |
+| 13 por mes | Ultra (3.000) | 129 | 195 | 13, y vencen 1.360 créditos |
+| 13 por mes con 30 % de regeneraciones | Ultra | 129 | 195 | 13 |
+| 30 por mes (la cuenta del análisis que pegaste) | Ultra más packs | 129 más packs sin precio | más de 195 | 30 |
+
+Sobre el formato "explicador 3D de 2 minutos": la referencia grande es Zack D. Films (29 millones de suscriptores), pero sus videos son largos y la animación la hace a mano en Blender; no apareció ningún canal con fuente que haga el estilo iglú con corte transversal en Shorts, y el propio Higgsfield promociona el nicho "faceless", lo que suele indicar que ya tiene cola. Los USD 42.000 del Reel usan un RPM de USD 2 por mil vistas; los Shorts pagan 0,01 a 0,10. Y la salida cruda de un botón, con la misma voz y el mismo molde en cada episodio, es lo que YouTube describe como "producido en masa": pasa si hay guion propio, edición y variedad.
+
+Lo que haría: **una sola prueba con Starter** (USD 23 con impuestos) para ver si la voz y el "3D" sirven, con el prompt 4 bis de [PROMPT.md](PROMPT.md). Como producción sostenida no cierra con USD 250: el Ultra con impuestos es el 78 % del presupuesto, antes de Claude y antes de que YouTube pague nada.
+
 ## Cuánto cuesta producir en masa
 
 Con 3 Shorts por día (90 por mes), sin contar regeneraciones (un clip de cada 3 o 4 se tira: multiplicá por 1,3 a 1,5), ni la luz de la PC, ni tu tiempo.
@@ -43,6 +72,7 @@ Con 3 Shorts por día (90 por mes), sin contar regeneraciones (un clip de cada 3
 | Clips Hailuo 2.3 a 512p o "Veo Lite" de Eviolite | USD 0,35 a 0,80 | USD 30 a 70 | Video "de verdad" al precio más bajo; la calidad a 512p y la del Veo Lite de Eviolite hay que verla |
 | Clips Wan 3.0 480p, Runway Gen-4 Turbo, Hailuo 768p | USD 2,25 | USD 200 | Se come casi todo el presupuesto |
 | Clips Kling 2.5 o 3.0, Seedance 2 | USD 3 a 9,50 | USD 280 a 850 | Fuera de presupuesto |
+| Higgsfield Content Factory, episodio de 2 minutos con voz y montaje | USD 6 a 24 según el producto, sin impuestos | USD 74 a 195 por 7 a 13 videos | Ver la sección de Higgsfield; una prueba con Starter y nada más |
 
 Pagar con tarjeta argentina suma 21 % de IVA y 30 % de percepción a cuenta de Ganancias (RG 5617; las fuentes dudan entre 30 y 35 %): **hasta un 51 % más** sobre cada precio, salvo que pagues el resumen con dólares propios. Confirmalo en ARCA antes de cargar una tarjeta.
 
@@ -56,7 +86,7 @@ Sobre "si un video explota, copiá la variable y hacé 30 más": no hay ningún 
 
 ## El plan que sí se puede hacer
 
-1. **Un canal de YouTube y una cuenta de TikTok, en inglés, a tu nombre**, los mismos videos el mismo día y a la misma hora en los dos (decisión tuya del 07/11). YouTube es el que paga; TikTok no paga en Argentina y sirve para público y para medir el gancho con otra audiencia. Nicho de [NICHOS.md](NICHOS.md) (recomendados: tecnología e IA con capturas propias, o ciencia y "cómo funciona" con gráficos propios; nunca cuentos ni relatos bíblicos con IA, que es lo que YouTube ya barrió, ni finanzas con consejos).
+1. **Un canal de YouTube y una cuenta de TikTok, en inglés, a tu nombre**, los mismos videos el mismo día y a la misma hora en los dos (decisión tuya del 07/11). YouTube es el que paga; TikTok no paga por vistas en Argentina (el Creator Rewards en Latinoamérica está en Brasil y México; Argentina sí está en el Effect Creator Rewards, que paga por efectos, otro programa) y sirve para público, marcas y para medir el gancho con otra audiencia. Comprobalo en la app: TikTok Studio, Monetización. Facebook e Instagram tampoco pagan por vistas acá (Facebook por invitación sin criterios públicos; Instagram solo regalos y suscripciones, y Argentina no figura). Nicho de [NICHOS.md](NICHOS.md) (recomendados: tecnología e IA con capturas propias, o ciencia y "cómo funciona" con gráficos propios; nunca cuentos ni relatos bíblicos con IA, que es lo que YouTube ya barrió, ni finanzas con consejos).
 2. **Empezar ahora**: la vara se duplica el 01/02/2027 para los que entren después.
 3. **La serie de prompts de [PROMPT.md](PROMPT.md)** en orden: nichos (1), análisis pesimista del nicho elegido (2), ganchos con su imagen (3), producción con presupuesto previo (4), formato ranking con material propio (5), análisis del que explotó y variaciones (6).
 4. **Presupuesto de arranque:** un pack de EUR 8 en Eviolite para probar Veo Lite y Nano Banana, la pila gratis para la voz y los subtítulos, y tope de USD 30 por mes en generación hasta que la planilla diga algo. Ningún plan anual.
