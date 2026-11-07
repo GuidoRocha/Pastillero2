@@ -14,6 +14,7 @@ Proyectos que Adriel quiere dejar anotados para retomar cuando haya tiempo. Ning
 | 07/11 | Granja de videos para Shorts y TikTok con agentes | Hecho: [proyectos/videos](../videos/README.md) |
 | 07/11 | Jurado de agentes para mejores respuestas | Hecho: [proyectos/compartido/jurado](../compartido/jurado/README.md) |
 | 07/11 | Optimizador de prompts para gastar menos créditos | Hecho: [proyectos/prompter](../prompter/README.md) |
+| 07/11 | Copiloto eco: computadora conectada al puerto OBD-II del auto que lee revoluciones, velocidad y acelerador y avisa por voz cuándo pasar el cambio o acelerar menos | Anotada; es la versión realista de la idea 3; falta saber el auto para arrancar el programa con simulador |
 
 ## 1. Agente de IA personalizado para negocios
 
@@ -47,3 +48,4 @@ Proyectos que Adriel quiere dejar anotados para retomar cuando haya tiempo. Ning
   2. Anotar qué datos da el auto y cuáles sirven.
   3. Armar el registrador con ESP32 y CAN.
 - **Por qué vale la pena:** encaja con Ingeniería Mecánica y reusa lo aprendido con el ESP8266 del pastillero.
+- **Variante pedida el 07/11, "copiloto eco":** en vez de solo registrar, que dé feedback por voz mientras se maneja: subir o bajar el cambio según revoluciones y carga, acelerar más suave, dejar rodar antes de frenar, apagar el motor si está detenido más de un minuto, y un resumen por viaje con consumo estimado. Hardware: ELM327 v1.5 por USB o Bluetooth (ARS 15.000 a 40.000, a confirmar) más el celular, una Raspberry Pi Zero 2 W con parlante o una notebook. Programa: Python con python-OBD a 5 a 10 lecturas por segundo, reglas de conducción eficiente con umbrales por auto, voz Kokoro sin internet, registro de viajes. Reglas fijas: solo lectura, nunca escribir en la ECU; feedback solo por voz, sin pantalla; el conductor decide. Primer paso: ELM327 Bluetooth y la app Car Scanner para ver qué datos da el auto; después el programa con un simulador, probado sin auto, y recién al final el ajuste con viajes reales.
