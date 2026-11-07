@@ -1,6 +1,6 @@
 # Respuestas de Adriel a las preguntas del 07/11/2026
 
-Preguntas que le hice para armar los prompts y el presupuesto de sus próximos proyectos (cuenta propia de Claude, Jarvis, optimizador de prompts, trading, granja de videos). Contestó A, B y C; D, E y F vienen después.
+Preguntas que le hice para armar los prompts y el presupuesto de sus próximos proyectos (cuenta propia de Claude, Jarvis, optimizador de prompts, trading, granja de videos). Contestó todo el 07/11.
 
 ## A. Cuenta propia y presupuesto general
 
@@ -42,6 +42,35 @@ Preguntas que le hice para armar los prompts y el presupuesto de sus próximos p
 28. Que yo defina qué lo hace gastar de más, pero tiene que resolver todos esos problemas (respuestas largas, trabajo repetido, no entender a la primera, leer archivos de más).
 29. Medir: tokens ahorrados por el prompt y qué tan mejor es el prompt según el trabajo que hace.
 
-## D, E y F
+## D. Agente de trading
 
-Pendientes: trading, granja de videos y preguntas generales.
+30. Mercados: todos los que admita el software de IA analista; hay que buscar cuáles.
+31. Broker: el que haga falta por la API.
+32. tradingpilot.ai: no lo usó y no sabe qué es; supone que es una IA que recomienda y manda alertas para daytrading.
+33. Fuentes de los daytraders: una aplicación y sitios de copytrading que admitan automatización de una forma u otra.
+34. Capital: $100.000 para probar.
+35. Siempre un aviso primero y después se ejecuta la compra.
+36. En principio para él; si tiene negocio, se vende. Que yo investigue la regulación.
+37. Sí a arrancar con simulación para probar el modelo.
+38. Todo explicado.
+39. Datos de mercado: lo menos posible.
+
+## E. Granja de videos
+
+40. Todas las plataformas que paguen, la mayor cantidad de canales y cuentas, a nombre de una sociedad o suyo. Regla: el costo marginal nunca puede superar el ingreso marginal de las cuentas.
+41. Todo tipo de video que deje ingresos. Antes de elegir nicho, buscar los 20 más importantes y cuáles dejaron más ganancia últimamente.
+42. Todos los idiomas y países que dejen plata.
+43. "Evolite": que yo busque qué es; cree que es una herramienta de IA para hacer videos automáticos. Buscar también cómo automatizar toda la producción y la subida.
+44. Volumen: lo que maximice la producción con una calidad decente.
+45. Que yo busque los requisitos de monetización de cada plataforma.
+46. Lo que deje plata; intentar que las herramientas sean gratuitas.
+47. Subida automática total.
+48. Aviso con el costo estimado y él aprueba.
+49. Éxito a 3 meses: plata y que el sistema ande solo.
+
+## F. Para todos los proyectos
+
+50. Acepta el riesgo de que una plataforma le cierre una cuenta por automatización.
+51. Le gustaría que todo ande antes de fin de año, pero sabe que hay cosas que no son lógicas: esforzarse en lo que deje más plata cuanto antes.
+52. Está solo.
+53. Cada proyecto con su propia carpeta en el repo, con un documento que explique la idea general y después cada cosa que necesite.
