@@ -1,6 +1,6 @@
 # Trading: el agente que sigue a daytraders, analiza con IA, te avisa y compra con tu OK
 
-Para Adriel, 07/11/2026. Es la idea general, lo que se puede y lo que no, cómo se arma, el presupuesto, lo legal y los pasos. El prompt para dárselo a tu Claude está en [PROMPT.md](PROMPT.md). Lo que dice "sin verificar" sale de blogs o de una sola fuente porque desde esta sesión no se abren los sitios oficiales: antes de poner plata, se confirma en la página de cada uno.
+Para Adriel, 07/11/2026. Es la idea general, lo que se puede y lo que no, cómo se arma, el presupuesto, lo legal y los pasos. El prompt para dárselo a tu Claude está en [PROMPT.md](PROMPT.md). Aparte, y para tu cartera real de IOL, está el asesor que te escribe tres veces por día: tu perfil y tus reglas en [CARTERA.md](CARTERA.md) y su prompt en [PROMPT-ASESOR.md](PROMPT-ASESOR.md). Lo que dice "sin verificar" sale de blogs o de una sola fuente porque desde esta sesión no se abren los sitios oficiales: antes de poner plata, se confirma en la página de cada uno.
 
 ## La idea, y la parte que hay que decir con honestidad
 
