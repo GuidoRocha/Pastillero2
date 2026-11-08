@@ -203,9 +203,17 @@ Sirve para ver que la ruta responde antes de tocar el panel. Un cuerpo vacío v�
 nada y devuelve `{"ok":true}`; sin firma devuelve 401. Es lo mismo que hace la prueba de
 integración (`tests/integration/whatsapp-webhook.test.ts`, líneas 227-258).
 
+Corrélo desde la raíz del backend (`pastiya-migracion/2-proyecto/Pastillero`, donde está el
+`.env`). Un `.env` no exporta variables a la shell, así que el comando lo carga él mismo con
+`process.loadEnvFile` (lo mismo que hace `scripts/whatsapp-plantillas.mjs`); si
+`META_APP_SECRET` ya está exportada en la shell, gana la shell. Si no la encuentra, avisa y
+`SIG` queda vacía: no sigas con los `curl`, porque los dos darían 401 aunque el servidor esté
+bien.
+
 ```bash
 BODY='{"object":"whatsapp_business_account","entry":[]}'
-SIG=$(node -e 'const c=require("node:crypto");process.stdout.write("sha256="+c.createHmac("sha256",process.env.META_APP_SECRET).update(process.argv[1]).digest("hex"))' "$BODY")
+SIG=$(node -e 'try{process.loadEnvFile(".env")}catch{};const k=process.env.META_APP_SECRET;if(!k){console.error("falta META_APP_SECRET: exportala o corre esto desde la carpeta del .env");process.exit(1)};const c=require("node:crypto");process.stdout.write("sha256="+c.createHmac("sha256",k).update(process.argv[1]).digest("hex"))' "$BODY")
+[ -n "$SIG" ] || echo "SIG vacia: no sigas, mira el aviso de arriba" >&2
 curl -s -X POST localhost:3000/webhooks/whatsapp -H "content-type: application/json" -H "x-hub-signature-256: $SIG" --data "$BODY"
 # -> {"ok":true}
 curl -s -o /dev/null -w '%{http_code}\n' -X POST localhost:3000/webhooks/whatsapp -H "content-type: application/json" --data "$BODY"
@@ -231,7 +239,10 @@ sin tabs ni más de 4 espacios seguidos, y se recorta a 128 caracteres (`templat
 ### Cómo cargarlas
 
 Opción A, el script sin dependencias de esta carpeta (lee los textos del código, imprime los
-payloads y solo manda si se lo pedís):
+payloads y solo manda si se lo pedís). Los textos los toma de `dist/` si existe y está al día
+con `src/`; si no, de `src/texts/es-AR.ts`. La primera línea que imprime, `Origen de los
+textos`, dice cuál usó. Si cambiaste textos o plantillas, corré `npm run build` o borrá `dist/`
+antes (`dist/` está en `.gitignore`, así que un `git pull` no lo actualiza):
 
 ```bash
 cd pastiya-migracion/2-proyecto/Pastillero
@@ -278,8 +289,10 @@ La aprobación suele tardar minutos; Meta dice hasta 24 horas. Mientras una plan
 ### Cuerpos y ejemplos, tal cual están en el código
 
 Copiados de `src/texts/es-AR.ts` (`texts.templates`) y `src/modules/channels/whatsapp/templates.ts`.
-Si cambian en el código, cambian acá: `node scripts/whatsapp-plantillas.mjs` los imprime
-siempre desde el fuente.
+Si cambian en el código, cambian acá: `node scripts/whatsapp-plantillas.mjs` los imprime desde
+`dist/` si existe y está al día; si no, desde `src/texts/es-AR.ts` (la línea `Origen de los
+textos` dice cuál usó). Si `dist/` quedó más viejo que `src/`, el script avisa y usa el fuente;
+para que `--enviar` y `--estado` usen el compilado, `npm run build` o borrá `dist/`.
 
 1. **`pastillero_sonando`**
    Cuerpo: `Está sonando el pastillero: {{1}}, {{2}}. Cuando la tomes, apretá el botón.`
@@ -369,10 +382,23 @@ código a la noche y apretó CONFIRMAR en el pastillero al día siguiente. Son u
    `ok acepto` (`src/modules/conversation/reducer.ts`, línea 52 y 523-525). Cambio de código,
    propuesto, no hecho:
    - `src/modules/channels/whatsapp/templates.ts`, líneas 96-105: quitar la propiedad `buttons`
-     de `pastillero_consentimiento`. El adapter solo agrega botones si la definición los tiene
-     (`adapter.ts`, línea 172), así que queda consistente solo.
-   - `tests/unit/whatsapp.test.ts`, líneas 339-350: la prueba espera el componente `BUTTONS`;
-     actualizarla.
+     de `pastillero_consentimiento`. Con eso solo **no alcanza**: el adapter usa primero los
+     botones que trae la notificación (`adapter.ts`, línea 172:
+     `template.buttons ?? definition.buttons`; `sender.ts`, líneas 129-131, los copia del
+     payload, y `service.ts`, líneas 621-624, siempre los carga en el consentimiento). Si la
+     plantilla de Meta no tiene botones y el adapter manda dos componentes `quick_reply`, Meta
+     rechaza el envío por componentes que no coinciden con la plantilla (familia de errores
+     `1320xx`) y el aviso queda `failed`: la persona nunca recibe el pedido de consentimiento.
+   - `src/modules/channels/whatsapp/adapter.ts`, línea 172: dejar
+     `const buttons = definition.buttons ?? [];`. Es el único lugar que lee `template.buttons`;
+     `sendButtons`, que es lo que sale dentro de la ventana, sigue usando los del payload.
+     **No tocar `enqueueDirect`** en `service.ts`: si el payload pierde los botones, `sender.ts`
+     (líneas 134-136) deja de intentar el mensaje interactivo y el consentimiento saldría
+     siempre como plantilla (paga, y con el riesgo Marketing), y por Telegram se perderían
+     Acepto / No acepto (`telegram/adapter.ts`, líneas 130-135, manda solo texto).
+   - `tests/unit/whatsapp.test.ts`, líneas 339-350: la prueba espera el componente `BUTTONS` al
+     crear la plantilla; y líneas 520-570: la prueba de envío espera dos `quick_reply` para
+     `pastillero_consentimiento`. Actualizar las dos.
    - `docs/plantillas.md`, sección `pastillero_consentimiento`.
    - Rechazar por texto hoy no existe (solo con botón): habría que sumar `no acepto` /
      `no` a un `REJECT_WORDS` en `reducer.ts`, al lado de `ACCEPT_WORDS`. Sin eso, quien no
@@ -474,15 +500,16 @@ se aprueban igual (la WABA es la misma). Límites: solo llega a los 5 números p
 
 Qué mirar si algo no anda (resumen del runbook §13):
 
-| Síntoma                                  | Causa probable                                                                                                         |
-| ---------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- |
-| El `GET` de verificación falla           | `META_VERIFY_TOKEN` distinto al del panel, o la URL no termina en `/webhooks/whatsapp`                                 |
-| `POST` responde 401                      | `META_APP_SECRET` no es el de **esa** app                                                                              |
-| Llega el webhook pero el bot no contesta | `webhook de otro numero emisor` en el log → `META_PHONE_NUMBER_ID` equivocado; o el worker no corre (`WORKER_ENABLED`) |
-| `error_code = 131030`                    | El destinatario no está en los 5 números permitidos                                                                    |
-| `error_code = 131047`                    | Fuera de la ventana de 24 h: texto/botones no salen; las plantillas sí                                                 |
-| `error_code = 132001` / `132015`         | Plantilla inexistente, no aprobada o pausada: `--estado`                                                               |
-| `error_code = 130429`                    | Rate limit de Meta: pg-boss reintenta solo                                                                             |
+| Síntoma                                        | Causa probable                                                                                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| El `GET` de verificación falla                 | `META_VERIFY_TOKEN` distinto al del panel, o la URL no termina en `/webhooks/whatsapp`                                                                             |
+| `POST` responde 401                            | `META_APP_SECRET` no es el de **esa** app                                                                                                                          |
+| 401 también en la prueba local de la sección 7 | `SIG` quedó vacía: el secreto no estaba disponible para el comando (corrélo desde la carpeta del `.env` o exportá `META_APP_SECRET`); el servidor puede estar bien |
+| Llega el webhook pero el bot no contesta       | `webhook de otro numero emisor` en el log → `META_PHONE_NUMBER_ID` equivocado; o el worker no corre (`WORKER_ENABLED`)                                             |
+| `error_code = 131030`                          | El destinatario no está en los 5 números permitidos                                                                                                                |
+| `error_code = 131047`                          | Fuera de la ventana de 24 h: texto/botones no salen; las plantillas sí                                                                                             |
+| `error_code = 132001` / `132015`               | Plantilla inexistente, no aprobada o pausada: `--estado`                                                                                                           |
+| `error_code = 130429`                          | Rate limit de Meta: pg-boss reintenta solo                                                                                                                         |
 
 **Pasar al número real.** Cambiá `META_PHONE_NUMBER_ID` por el del chip (paso 3). Si la WABA es
 la misma, `META_WABA_ID`, las plantillas y la suscripción del webhook quedan. Reiniciá el

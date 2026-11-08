@@ -14,11 +14,11 @@
  *   node scripts/whatsapp-plantillas.mjs --enviar --si       # sin pregunta (para una terminal sin teclado)
  *   node scripts/whatsapp-plantillas.mjs --enviar --permitir-cambio-categoria
  *
- * De donde salen los textos (en este orden):
- *   1. `dist/modules/channels/whatsapp/templates.js`, si corriste `npm run build`: se importa el
- *      modulo compilado y se usa su `templateCreatePayload`, asi el payload es identico al del
- *      servidor.
- *   2. Si no hay `dist/`, se leen los cuerpos de `src/texts/es-AR.ts` (bloque `templates`) y los
+ * De donde salen los textos (en este orden; la primera linea, por stderr, dice cual se uso):
+ *   1. `dist/modules/channels/whatsapp/templates.js`, si corriste `npm run build` y `dist/` no
+ *      quedo mas viejo que `src/` (se comparan fechas de modificacion): se importa el modulo
+ *      compilado y se usa su `templateCreatePayload`, asi el payload es identico al del servidor.
+ *   2. Si no hay `dist/` o quedo viejo, se leen los cuerpos de `src/texts/es-AR.ts` (bloque `templates`) y los
  *      titulos de los botones (`bot.consentAccept` / `bot.consentReject`) directo del archivo.
  *      El orden de variables, los ejemplos y que plantilla lleva botones se replican abajo en
  *      `METADATOS`, espejo de `src/modules/channels/whatsapp/templates.ts`.
@@ -31,7 +31,7 @@
  * El token no se imprime nunca, ni siquiera en los errores.
  */
 
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { createInterface } from 'node:readline/promises';
 import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -155,10 +155,35 @@ function leerDesdeFuente() {
   return { plantillas, origen: 'src/texts/es-AR.ts (texto) + METADATOS del script' };
 }
 
-/** Si hay build, el modulo compilado manda: mismo payload que el servidor. */
+/** Archivos de `dist/` de los que salen los payloads, con el fuente del que se compilan. */
+const DIST_Y_FUENTE = [
+  ['dist/texts/es-AR.js', 'src/texts/es-AR.ts'],
+  ['dist/modules/channels/whatsapp/templates.js', 'src/modules/channels/whatsapp/templates.ts'],
+];
+
+function fechaDe(rutaRelativa) {
+  return statSync(join(RAIZ, rutaRelativa), { throwIfNoEntry: false })?.mtimeMs;
+}
+
+/**
+ * Si hay build, el modulo compilado manda: mismo payload que el servidor. Pero `dist/` esta en
+ * .gitignore y sobrevive a cualquier `git pull`: si quedo mas viejo que el fuente, se avisa por
+ * stderr y se usa `src/`. tsconfig no es incremental, asi que cada build reescribe todo `dist/`
+ * y las fechas de modificacion son confiables.
+ */
 async function leerDesdeDist() {
   const ruta = join(RAIZ, 'dist', 'modules', 'channels', 'whatsapp', 'templates.js');
   if (!existsSync(ruta)) return null;
+  const viejos = DIST_Y_FUENTE.filter(([compilado, fuente]) => {
+    const fechaCompilado = fechaDe(compilado);
+    return fechaCompilado === undefined || fechaCompilado < (fechaDe(fuente) ?? 0);
+  }).map(([compilado]) => compilado);
+  if (viejos.length > 0) {
+    console.error(
+      `dist/ mas viejo que src/ (${viejos.join(', ')}): uso el fuente; corre npm run build o borra dist/`,
+    );
+    return null;
+  }
   const mod = await import(pathToFileURL(ruta).href);
   return {
     plantillas: mod.WHATSAPP_TEMPLATES,
@@ -350,6 +375,8 @@ async function main() {
   }
 
   const fuente = (await leerDesdeDist()) ?? leerDesdeFuente();
+  // Por stderr para que se vea siempre (tambien con --json, --estado y --enviar) sin ensuciar stdout.
+  console.error(`Origen de los textos: ${fuente.origen}`);
   let lista = Object.values(fuente.plantillas);
   if (values.solo !== undefined) {
     lista = lista.filter((t) => t.name === values.solo);
@@ -447,7 +474,6 @@ async function main() {
   }
 
   // Dry-run (default): resumen legible y despues los payloads.
-  console.log(`Origen de los textos: ${fuente.origen}`);
   console.log(
     `Idioma ${IDIOMA} · categoria ${CATEGORIA} · ${lista.length} plantilla(s)${permitirCambio ? ' · con allow_category_change' : ''}`,
   );
