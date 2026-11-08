@@ -17,6 +17,8 @@ Después de ver el Reel de referencia y los primeros resultados, los generadores
 
 - `compose_blender.py`: toma los cuadros que sacó Blender, los escala a 1080 por 1920, pinta la etiqueta, los subtítulos palabra por palabra y la barra, y los ensambla con la voz y la música: `python compose_blender.py carpeta_cuadros f 24 salida.mp4`. Con esto se hizo el quinto video, la versión 3D de Taipei 101, renderizada acá por CPU en una hora (2.165 cuadros a 648 por 1152, 24 cuadros por segundo).
 
+- `clipper.py` y `make_fake_stream.py` (08/11): el clipper de streams. `python clipper.py stream.mp4 clip.mp4 [--cam x,y,w,h] [--dur 25]` encuentra el tramo más fuerte por el audio, corta, pasa a vertical con cámara arriba y juego abajo, transcribe sin internet (necesita `pip install sherpa-onnx opencv-python-headless` y el modelo `sherpa-onnx-whisper-base.en` de los releases de k2-fsa/sherpa-onnx en GitHub, descomprimido en `models/`), y pone subtítulos pop, gancho y barra. `make_fake_stream.py` genera el stream de prueba con material propio. Solo para grabaciones propias o con permiso escrito del streamer.
+
 Lo que investigamos sobre cómo se hacen esos Reels, la música con licencia y los subtítulos está en [2026-11-07-como-se-hacen-los-reels-3d.md](../2026-11-07-como-se-hacen-los-reels-3d.md).
 
 ## Qué hace falta

@@ -62,6 +62,23 @@ Sobre el formato "explicador 3D de 2 minutos": la referencia grande es Zack D. F
 
 Lo que haría: **una sola prueba con Starter** (USD 23 con impuestos) para ver si la voz y el "3D" sirven, con el prompt 4 bis de [PROMPT.md](PROMPT.md). Como producción sostenida no cierra con USD 250: el Ultra con impuestos es el 78 % del presupuesto, antes de Claude y antes de que YouTube pague nada.
 
+## Clips de streamers (pregunta del 08/11)
+
+Recortar clips de streamers y subirlos para cobrar publicidad de YouTube no funciona: es contenido reutilizado aunque tengas permiso, esas vistas no cuentan para el programa de socios, el feed de Shorts le baja el alcance a las resubidas desde el 01/10/2026, Instagram castiga a las cuentas "agregadoras" desde el 30/04/2026, y sin permiso es un reclamo de derechos (los clips son del streamer; sin uso justo en Argentina). La versión legal es **que te pague el streamer**: los programas de "clippers" (Content Rewards de Whop, el programa oficial de Kick, agencias) pagan por cada mil vistas de clips que vos editás y subís con permiso. Lo verificado el 08/11 ([informe](2026-11-08-clips-de-streamers.md)):
+
+| Qué | Dato | Estado |
+| --- | --- | --- |
+| Cuánto pagan | Alrededor de USD 1 por cada mil vistas aprobadas como mediana de las campañas de Whop (rango anunciado 0,20 a 6; música 0,30); el programa directo de Kick, USD 0,40 a 0,50 por mil según documentos filtrados a Business Insider en abril de 2026, no los USD 1 a 5 que dicen los vendedores | Corroborado el orden de magnitud; las tarifas altas son de vendedores |
+| Comisiones | Whop se queda 7 %; retirar cuesta 4 a 5 % más USD 1 según el método; el presupuesto de cada campaña se agota por orden de llegada; retención de fondos hasta 120 días si sospechan vistas infladas, y lista negra | Oficial |
+| Cobrar desde Argentina | Whop paga por banco, billetera o cripto en más de 200 países, pero Argentina no está en Stripe y hay clippers de países sin Stripe que no pueden retirar; probablemente quede solo cripto. El BCRA (A 8330, 09/2025) sacó el tope de USD 36.000 pero exige ingresar los dólares a un banco local en 20 días hábiles, lo que choca con cobrar en cripto. Monotributo, CUIT e Ingresos Brutos para facturar en blanco | Sin dato oficial sobre Argentina: hay que probarlo en el panel de Whop antes del primer clip |
+| Lo que hace falta producir | Con USD 1 por mil y 3.000 vistas por clip: USD 100 netos por mes son 113.000 vistas aprobadas, 38 clips (más de uno por día) y unas 19 horas: unos USD 5 la hora. USD 1.000 por mes serían 1.120.000 vistas, más de 12 clips por día | Cuenta propia sobre datos corroborados; es un piso optimista |
+| Competencia | Kick gastó unos USD 700.000 en un mes promoviendo clips de un solo streamer y los streamers grandes pagan a agencias con equipos; Content Rewards dice haber pagado USD 2,58 millones acumulados en toda su historia a todos los clippers; ni un testimonio independiente con cifras en Reddit o foros | La plata grande ya está tomada |
+| Riesgos | Campañas que se agotan o no pagan, retenciones sin criterio publicado, cuentas de TikTok o Instagram restringidas por reposteo, el streamer que retira el permiso, tres strikes y el canal se cierra | |
+
+Veredicto: no como fuente de ingresos. Si querés probar un mes como experimento: Content Rewards de Whop, una campaña con calificación y aprobaciones recientes visibles, nada de música ni apuestas; antes del primer clip, confirmar en el panel de Whop que te deja cobrar con dirección argentina y con qué método, leer tarifa, mínimo, tope por clip, ventana de conteo y plataformas aceptadas; editar con voz y texto propios, sin marca de agua ajena, con el crédito del streamer visible, y repartir el canal entre varios streamers para que un cambio de idea no te lo tire.
+
+**La herramienta ya existe y está probada**: `generador/clipper.py` toma la grabación de un stream, encuentra el momento más fuerte por el audio, lo corta, lo pasa a vertical con la cámara del streamer arriba y el juego abajo (la cámara se detecta con OpenCV o se indica), lo transcribe sin internet con Whisper, pone subtítulos palabra por palabra, un gancho automático con la frase más fuerte y la barra. La prueba se hizo con un stream falso de 60 segundos generado con material propio (`generador/make_fake_stream.py`), nunca con video de nadie: el clip de 25 segundos salió solo en 36 segundos de proceso. Con un clip que te autorice un streamer, el mismo programa lo procesa.
+
 ## Cuánto cuesta producir en masa
 
 Con 3 Shorts por día (90 por mes), sin contar regeneraciones (un clip de cada 3 o 4 se tira: multiplicá por 1,3 a 1,5), ni la luz de la PC, ni tu tiempo.
