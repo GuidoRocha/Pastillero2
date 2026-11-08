@@ -19,7 +19,7 @@ flowchart TD
     P --> G["proyectos/prompter/<br/>prompts y reglas de ahorro para Claude Code"]
     P --> H["proyectos/jarvis/<br/>asistente personal y para pymes"]
     P --> I["proyectos/trading/<br/>agente que sigue traders, avisa y compra con OK"]
-    P --> J["proyectos/videos/<br/>Shorts en masa con IA: un canal, solo YouTube"]
+    P --> J["proyectos/videos/<br/>Shorts en masa con IA: YouTube y TikTok"]
     P --> K["proyectos/copiloto-eco/<br/>el auto avisa por voz cuándo cambiar (OBD-II)"]
     P --> F["proyectos/ideas/<br/>proyectos anotados para más adelante"]
     A --> A1["informes/<br/>código, costos, economía, escalabilidad"]
@@ -34,19 +34,19 @@ flowchart TD
 
 | Proyecto | Carpeta | Estado | Último cambio |
 | --- | --- | --- | --- |
-| PastiYa, pastillero inteligente | [proyectos/pastiya](proyectos/pastiya/README.md) | Versión final presentada el 29/10. Informes de mejora y plan de empresa con $400.000 listos; falta tu OK para pasarlos a SUGERENCIAS.md y verificar los precios | 05/11/2026 |
-| Cohete de 3 etapas y planeador C3b | [proyectos/cohete-y-planeador](proyectos/cohete-y-planeador/README.md) | En pausa: primero el planeador, con gasto mínimo | 03/11/2026 |
+| PastiYa, pastillero inteligente | [proyectos/pastiya](proyectos/pastiya/README.md) | Versión final presentada el 29/10. En la copia ya están aplicados los arreglos de prioridad alta del firmware y del servidor (doble dosis, webhook, polling) con pruebas en verde, el canal de WhatsApp quedó documentado y con script listo para usar desde la PC, y hay una auditoría a fondo del firmware en curso; informes de mejora y plan de empresa esperan tu OK para pasar a SUGERENCIAS.md | 08/11/2026 |
+| Cohete de 3 etapas y planeador C3b | [proyectos/cohete-y-planeador](proyectos/cohete-y-planeador/README.md) | Diseño completo del planeador escuela de 800 mm (fórmulas, materiales con precios estimados, tres formas de construirlo, plano y paso a paso) más calculadora; el cohete sigue en pausa | 08/11/2026 |
 | Licencia de conducir | [proyectos/licencia-de-conducir](proyectos/licencia-de-conducir/README.md) | Resumen del examen teórico listo | 03/11/2026 |
-| Venta de servicios digitales | [proyectos/servicios-digitales](proyectos/servicios-digitales/README.md) | Demo de restaurante con carta para el cliente y panel del dueño, probada; falta configurar cuentas para automatizar la búsqueda de clientes | 08/11/2026 |
+| Venta de servicios digitales | [proyectos/servicios-digitales](proyectos/servicios-digitales/README.md) | Dos sitios completos publicados con enlace directo, para celular y compu: restaurante (carta, reservas, QR, panel del dueño) y plomería/electricidad (urgencias, precios desde, presupuesto con foto); falta configurar cuentas para automatizar la búsqueda de clientes | 08/11/2026 |
 | Compartido: impresoras 3D | [proyectos/compartido/impresoras-3d](proyectos/compartido/impresoras-3d/README.md) | Comparación lista; recomendada la Bambu Lab A1 | 03/11/2026 |
 | Compartido: notebook | [proyectos/compartido/notebook](proyectos/compartido/notebook/README.md) | Comparación y tasación listas; recomendada la Lenovo LOQ 15 Gen 9 | 03/11/2026 |
-| Prompter: prompts y reglas de ahorro para Claude Code | [proyectos/prompter](proyectos/prompter/README.md) | Primera versión lista para copiar: `/prompt` con Haiku, hook, reglas y CLAUDE.md | 07/11/2026 |
+| Prompter: prompts y reglas de ahorro para Claude Code | [proyectos/prompter](proyectos/prompter/README.md) | Completo en tres pasos: `/prompt` con Haiku, hook, reglas y CLAUDE.md (paso 1), reescritor de pedidos desde afuera (paso 2) y medidor de tokens que compara tareas con y sin prompter leyendo los transcriptos (paso 3) | 08/11/2026 |
 | Jarvis: asistente personal y para pymes | [proyectos/jarvis](proyectos/jarvis/README.md) | Esqueleto de la etapa 1 probado sin claves (memoria, autonomía por capas, Telegram); idea general, arquitectura, presupuesto y números del negocio | 08/11/2026 |
 | Compartido: cuenta de Claude y presupuesto | [proyectos/compartido/cuenta-claude](proyectos/compartido/cuenta-claude/README.md) | Recomendado Max (USD 100); presupuesto mensual con todo adentro | 07/11/2026 |
 | Compartido: jurado de agentes | [proyectos/compartido/jurado](proyectos/compartido/jurado/README.md) | Skill `/jurado` y workflow listos para copiar, con la evidencia y el costo | 07/11/2026 |
-| Trading: agente que sigue a daytraders | [proyectos/trading](proyectos/trading/README.md) | Simulador programado y probado (recolector de OKX, backtest honesto, agente con aprobación solo en Testnet); idea general, lo que no sirve (Invo, tradingpilot.ai, tradingpilotai.com), legal y prompts; aparte, el asesor de la cartera real de IOL: perfil, reglas, prompt y el programa probado con la cartera del 07/11 | 08/11/2026 |
-| Copiloto eco: feedback por voz desde el OBD-II del auto | [proyectos/copiloto-eco](proyectos/copiloto-eco/LEEME.md) | Programa completo con simulador, reglas en archivo, voz y resumen por viaje; 8 pruebas pasan. Falta el ELM327 y el auto | 08/11/2026 |
-| Videos: Shorts en masa con IA | [proyectos/videos](proyectos/videos/README.md) | Reglas y números de YouTube, Eviolite, remakeit.io y Higgsfield evaluados, 20 nichos, la serie de prompts y el generador de los tres Shorts de prueba; YouTube y TikTok con los mismos videos | 07/11/2026 |
+| Trading: agente que sigue a daytraders | [proyectos/trading](proyectos/trading/README.md) | Simulador completo y probado (recolector de OKX, backtest honesto con veredicto contra bitcoin, agente con aprobación solo en Testnet, velas de referencia e informe semanal por Telegram); idea general, lo que no sirve (Invo, tradingpilot.ai, tradingpilotai.com), legal y prompts; aparte, el asesor de la cartera real de IOL: perfil, reglas, prompt y el programa probado con la cartera del 07/11 | 08/11/2026 |
+| Copiloto eco: feedback por voz desde el OBD-II del auto | [proyectos/copiloto-eco](proyectos/copiloto-eco/LEEME.md) | Dos versiones: programa en la PC (simulador, reglas, voz, resumen; 8 pruebas) y dispositivo ESP32 que se enchufa al USB del auto, lee el ELM327 por Bluetooth, cinco modos (eco, ahorro, ciudad, sport, carrera), luz de cambio, buzzer y app para el celular; firmware compilado, falta la placa y el auto | 08/11/2026 |
+| Videos: Shorts en masa con IA | [proyectos/videos](proyectos/videos/README.md) | 30 Shorts originales renderizados la noche del 08/11 (15 datos curiosos y 15 rankings de streamers) con guiones verificados, renderizador por plantillas, subtítulos palabra por palabra y documento para subir; más reglas de YouTube, herramientas evaluadas, 20 nichos y prompts | 08/11/2026 |
 | Ideas para más adelante | [proyectos/ideas](proyectos/ideas/README.md) | Anotadas: suscripción a clases, Arduino en autos; el resto ya tiene carpeta | 07/11/2026 |
 
 ## Reglas para mantenerlo ordenado

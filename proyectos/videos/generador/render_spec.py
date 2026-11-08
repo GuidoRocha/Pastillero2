@@ -253,8 +253,9 @@ def st_event(d, sc, k, acc, rng, t):
             x = gx + 60 + (i * 97) % (gw - 120); y = gy + gh - 60 - (i * 53) % 300
             d.ellipse((x - 8, y - 8, x + 8, y + 8), fill=mix(acc, (255, 255, 255), (i % 5) / 8))
         if ev == "crowd":
-            d.rectangle((gx + 150, gy + 80, gx + gw - 150, gy + 260), fill=(40, 40, 70), outline=acc, width=4)
-            d.text((gx + 190, gy + 140), "STAGE", font=font(54), fill=acc)
+            # escenario debajo de la cifra y la etiqueta (que ocupan gy+70..gy+300), encima del publico
+            d.rectangle((gx + 200, gy + 310, gx + gw - 200, gy + 400), fill=(40, 40, 70), outline=acc, width=4)
+            sf_ = font(44); d.text(((W - d.textlength("STAGE", font=sf_)) / 2, gy + 330), "STAGE", font=sf_, fill=acc)
     elif ev == "clock":
         cx = W / 2; r = 190; cy = gy + gh / 2 + 130
         d.ellipse((cx - r, cy - r, cx + r, cy + r), fill=(20, 22, 44), outline=acc, width=10)
@@ -290,7 +291,9 @@ def st_event(d, sc, k, acc, rng, t):
         vf = fit_text(d, val, W - 200, 150, 70)
         d.text(((W - d.textlength(val, font=vf)) / 2, gy + 70), val, font=vf, fill=acc, stroke_width=9, stroke_fill=(10, 10, 20))
     if label:
-        lf = font(44); d.text(((W - d.textlength(label, font=lf)) / 2, gy + 70 + 160), label, font=lf, fill=(255, 255, 255), stroke_width=4, stroke_fill=(10, 10, 20))
+        lf = fit_text(d, label, W - 120, 44, 34); yy = gy + 70 + 160
+        for ln in wrap(d, label, lf, W - 120)[:2]:
+            d.text(((W - d.textlength(ln, font=lf)) / 2, yy), ln, font=lf, fill=(255, 255, 255), stroke_width=4, stroke_fill=(10, 10, 20)); yy += lf.size * 1.2
 
 
 SCENES = {"text": sc_text, "counter": sc_counter, "bars": sc_bars, "timeline": sc_timeline, "compare": sc_compare, "flow": sc_flow, "stack": sc_stack, "iso": sc_iso}
