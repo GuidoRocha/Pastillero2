@@ -12,6 +12,7 @@ Proyecto personal de Adriel Rocha, estudiante de primer año de Ingeniería Mec�
 | Antes del 03/11 | Diseñar el planeador en tres rondas | Hecho: se eligió el C3b | [Planos de las tres rondas](https://claude.ai/artifact/NZJNNUSyUcocnxCrkwQZpx) y [doc de diseño v0](https://claude.ai/artifact/Q9DP64HUJcArowYWFRteBu) |
 | 03/11 | Empezar por el planeador, con presupuesto de estudiante | Hecho | Plan de gasto mínimo, abajo |
 | 03/11 | Comparar impresoras 3D, también para el planeador | Hecho | [compartido/impresoras-3d](../compartido/impresoras-3d/README.md) |
+| 08/11 | Diseño del planeador escuela para lanzar a mano o con gomera: forma y medidas con el porqué, tres opciones de construcción, materiales y precios en Argentina, instrucciones de armado, centrado y primeros vuelos, y una calculadora | Hecho | [2026-11-08-diseno-planeador.md](2026-11-08-diseno-planeador.md) y [calculo_planeador.py](calculo_planeador.py) |
 
 ## El proyecto
 
@@ -73,3 +74,8 @@ Proyecto personal de Adriel Rocha, estudiante de primer año de Ingeniería Mec�
 - [ ] Revisar qué regla de ANAC aplica al planeador.
 - [ ] Practicar ala fija en un simulador.
 - [ ] Planos de la maqueta 1:3 para imprimir en hojas A4.
+
+## Archivos
+
+- `2026-11-08-diseno-planeador.md`: diseño del planeador escuela (800 mm, lanzado a mano o con gomera), tres opciones de construcción, lista de compra con precios estimados en Argentina e instrucciones de armado, centrado y vuelo. Marca qué quedó verificado y qué no.
+- `calculo_planeador.py`: calculadora sin dependencias. `python3 calculo_planeador.py` imprime el diseño recomendado; `--probar` corre sus pruebas.
