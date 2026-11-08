@@ -354,12 +354,13 @@ def render(spec, out_dir):
             if fi % 14 == 0 and stype == "streamer_item":
                 for _ in range(2 if k > 0.6 else 1):
                     chat_log.append((rng.choice(NAMES), rng.choice(CHAT), rng.choice([(255, 120, 120), (120, 200, 255), (160, 255, 160), (255, 220, 120)])))
-                chat_log = chat_log[-12:]
-            yy = H - 60; sf = font(30, False)
+                chat_log = chat_log[-7:]
+            yy = H - 56; sf = font(30, False)
             for nm, msg, col in reversed(chat_log):
                 d.text((40, yy), nm + ":", font=sf, fill=col); d.text((60 + d.textlength(nm + ":", font=sf), yy), msg, font=sf, fill=(230, 230, 230)); yy -= 38
-                if yy < 1400: break
-            draw_pop_captions(im, timings[si], t, FONT_B, acc, 1250, size=84, hook=(si == 0))
+                if yy < 1640: break
+            # subtitulos sobre la franja del chat, para no pisar los graficos del evento (620..1380)
+            draw_pop_captions(im, timings[si], t, FONT_B, acc, 1500, size=84, hook=(si == 0))
         else:
             im = bg.copy(); d = ImageDraw.Draw(im)
             try: SCENES.get(stype, sc_text)(d, sc if stype in SCENES else {"big": "", "small": ""}, k, acc)
