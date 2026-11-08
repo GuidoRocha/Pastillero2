@@ -20,6 +20,7 @@ flowchart TD
     P --> H["proyectos/jarvis/<br/>asistente personal y para pymes"]
     P --> I["proyectos/trading/<br/>agente que sigue traders, avisa y compra con OK"]
     P --> J["proyectos/videos/<br/>Shorts en masa con IA: un canal, solo YouTube"]
+    P --> K["proyectos/copiloto-eco/<br/>el auto avisa por voz cuándo cambiar (OBD-II)"]
     P --> F["proyectos/ideas/<br/>proyectos anotados para más adelante"]
     A --> A1["informes/<br/>código, costos, economía, escalabilidad"]
     A --> A2["pcb-v1/<br/>placa lista para JLCPCB"]
@@ -44,6 +45,7 @@ flowchart TD
 | Compartido: cuenta de Claude y presupuesto | [proyectos/compartido/cuenta-claude](proyectos/compartido/cuenta-claude/README.md) | Recomendado Max (USD 100); presupuesto mensual con todo adentro | 07/11/2026 |
 | Compartido: jurado de agentes | [proyectos/compartido/jurado](proyectos/compartido/jurado/README.md) | Skill `/jurado` y workflow listos para copiar, con la evidencia y el costo | 07/11/2026 |
 | Trading: agente que sigue a daytraders | [proyectos/trading](proyectos/trading/README.md) | Idea general, lo que no sirve (Invo, tradingpilot.ai, tradingpilotai.com), pila gratis con OKX, Freqtrade y Testnet, el experimento de lectura de gráficos por imagen, legal y el prompt de la simulación; aparte, el asesor de la cartera real de IOL (perfil, reglas y prompt) | 07/11/2026 |
+| Copiloto eco: feedback por voz desde el OBD-II del auto | [proyectos/copiloto-eco](proyectos/copiloto-eco/LEEME.md) | Programa completo con simulador, reglas en archivo, voz y resumen por viaje; 8 pruebas pasan. Falta el ELM327 y el auto | 08/11/2026 |
 | Videos: Shorts en masa con IA | [proyectos/videos](proyectos/videos/README.md) | Reglas y números de YouTube, Eviolite, remakeit.io y Higgsfield evaluados, 20 nichos, la serie de prompts y el generador de los tres Shorts de prueba; YouTube y TikTok con los mismos videos | 07/11/2026 |
 | Ideas para más adelante | [proyectos/ideas](proyectos/ideas/README.md) | Anotadas: suscripción a clases, Arduino en autos; el resto ya tiene carpeta | 07/11/2026 |
 

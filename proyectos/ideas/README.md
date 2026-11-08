@@ -14,7 +14,7 @@ Proyectos que Adriel quiere dejar anotados para retomar cuando haya tiempo. Ning
 | 07/11 | Granja de videos para Shorts y TikTok con agentes | Hecho: [proyectos/videos](../videos/README.md) |
 | 07/11 | Jurado de agentes para mejores respuestas | Hecho: [proyectos/compartido/jurado](../compartido/jurado/README.md) |
 | 07/11 | Optimizador de prompts para gastar menos créditos | Hecho: [proyectos/prompter](../prompter/README.md) |
-| 07/11 | Copiloto eco: computadora conectada al puerto OBD-II del auto que lee revoluciones, velocidad y acelerador y avisa por voz cuándo pasar el cambio o acelerar menos | Anotada; es la versión realista de la idea 3; falta saber el auto para arrancar el programa con simulador |
+| 07/11 | Copiloto eco: computadora conectada al puerto OBD-II del auto que lee revoluciones, velocidad y acelerador y avisa por voz cuándo pasar el cambio o acelerar menos | Hecho el programa con simulador: [proyectos/copiloto-eco](../copiloto-eco/LEEME.md); falta el auto y el ELM327 |
 
 ## 1. Agente de IA personalizado para negocios
 

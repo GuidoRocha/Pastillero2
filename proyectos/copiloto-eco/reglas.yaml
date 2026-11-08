@@ -1,0 +1,44 @@
+# Reglas del copiloto eco. Umbrales iniciales según las guías de conducción eficiente; se ajustan al auto con
+# los primeros viajes (ver LEEME.md). Todo es solo lectura: el programa nunca escribe en la ECU.
+
+auto:
+  combustible: nafta          # nafta | diesel
+  cilindrada_l: 1.6           # solo para estimar consumo si el auto no informa caudal de aire (MAF)
+  nombre: "mi auto"
+
+umbrales:
+  nafta:
+    rpm_subir_cambio: 2500    # por encima de esto, con poca carga, conviene pasar a la marcha siguiente
+    rpm_bajar_cambio: 1200    # por debajo de esto, con mucho acelerador, el motor "tironea": bajar una marcha
+    rpm_alto: 3200            # tiempo por encima de esto se cuenta como revoluciones altas en el resumen
+  diesel:
+    rpm_subir_cambio: 2000
+    rpm_bajar_cambio: 1000
+    rpm_alto: 2600
+  acelerador_poca_carga_pct: 70     # "poca carga": acelerador por debajo de este porcentaje
+  acelerador_mucha_carga_pct: 60    # "mucha carga" para la regla de bajar cambio
+  aceleracion_brusca_pct_por_s: 60  # subida del acelerador más rápida que esto (puntos por segundo) = brusca
+  velocidad_minima_rodar_kmh: 40    # soltar el acelerador por encima de esta velocidad se felicita como "dejar rodar"
+  ralenti_segundos: 60              # detenido con el motor en marcha más de esto: sugerir apagar
+  velocidad_detenido_kmh: 2
+
+avisos:
+  segundos_entre_avisos: 12         # no repetir el mismo aviso antes de este tiempo
+  segundos_entre_cualquier_aviso: 5 # silencio mínimo entre dos avisos distintos
+  voz: auto                         # auto (Kokoro si está, si no texto) | texto | kokoro
+  idioma_voz: es                    # voces Kokoro en castellano: ef_dora, em_alex, em_santa (ninguna rioplatense)
+  voz_kokoro: em_alex
+
+frases:
+  subir_cambio: "Subí el cambio."
+  bajar_cambio: "Bajá un cambio, va tironeando."
+  brusco: "Más suave con el acelerador."
+  rodar: "Bien, dejalo rodar."
+  ralenti: "Más de un minuto parado. Si va a seguir, apagá el motor."
+  rpm_alto: "Muchas vueltas. Cambiá antes."
+  inicio: "Copiloto listo. Buen viaje."
+  fin: "Fin del viaje. Resumen guardado."
+
+resumen:
+  carpeta_viajes: viajes
+  nota_maxima: 100
