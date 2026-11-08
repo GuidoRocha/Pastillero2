@@ -19,6 +19,8 @@ Después de ver el Reel de referencia y los primeros resultados, los generadores
 
 - `clipper.py` y `make_fake_stream.py` (08/11): el clipper de streams. `python clipper.py stream.mp4 clip.mp4 [--cam x,y,w,h] [--dur 25]` encuentra el tramo más fuerte por el audio, corta, pasa a vertical con cámara arriba y juego abajo, transcribe sin internet (necesita `pip install sherpa-onnx opencv-python-headless` y el modelo `sherpa-onnx-whisper-base.en` de los releases de k2-fsa/sherpa-onnx en GitHub, descomprimido en `models/`), y pone subtítulos pop, gancho y barra. `make_fake_stream.py` genera el stream de prueba con material propio. Solo para grabaciones propias o con permiso escrito del streamer.
 
+- `make_ranking_demo.py` (08/11): el formato ranking como remake legal: cinco "momentos de streamers" ficticios dibujados (juego, avatar que reacciona, chat), cuenta regresiva del 5 al 1 con el mejor al final, narración, música y subtítulos pop. Ningún clip ni cara real: los hechos se cuentan y se dibujan, la grabación ajena no se usa. `python make_ranking_demo.py salida.mp4`.
+
 Lo que investigamos sobre cómo se hacen esos Reels, la música con licencia y los subtítulos está en [2026-11-07-como-se-hacen-los-reels-3d.md](../2026-11-07-como-se-hacen-los-reels-3d.md).
 
 ## Qué hace falta
