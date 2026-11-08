@@ -1,0 +1,173 @@
+{
+  "slug": "how-noise-cancelling-headphones-work",
+  "niche": "technology",
+  "voice": "af_bella",
+  "accent": [
+    142,
+    68,
+    173
+  ],
+  "hook": "Noise-cancelling headphones quiet a jet engine by adding more sound.",
+  "lines": [
+    {
+      "text": "Noise-cancelling headphones quiet a jet engine by adding more sound.",
+      "tts": "Noise-cancelling headphones quiet a jet engine by adding more sound.",
+      "scene": {
+        "type": "text",
+        "big": "Noise + anti-noise = quiet",
+        "small": "the trick inside every ANC headphone"
+      }
+    },
+    {
+      "text": "Sound is a pressure wave: air squeezed, then stretched. A jet cabin's rumble sits mostly below 400 Hz.",
+      "tts": "Sound is a pressure wave: air squeezed, then stretched. A jet cabin's rumble sits mostly below four hundred hertz.",
+      "scene": {
+        "type": "counter",
+        "label": "Jet cabin rumble, mostly below",
+        "from": 0,
+        "to": 400,
+        "unit": "Hz",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Tiny microphones on the outside of each ear cup catch the noise before it reaches you.",
+      "tts": "Tiny microphones on the outside of each ear cup catch the noise before it reaches you.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Outside mic hears the noise",
+          "Chip flips the wave",
+          "Speaker plays anti-noise",
+          "Waves cancel at your ear"
+        ]
+      }
+    },
+    {
+      "text": "A chip flips the wave and the speaker plays it back: anti-noise, 180° out of phase.",
+      "tts": "A chip flips the wave, and the speaker plays it back: anti-noise, one hundred eighty degrees out of phase.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Noise",
+          "value": "peak ↑"
+        },
+        "right": {
+          "label": "Anti-noise",
+          "value": "trough ↓ (180° shifted)"
+        }
+      }
+    },
+    {
+      "text": "Peak meets trough. They add up to zero. That's destructive interference.",
+      "tts": "Peak meets trough, and they add up to zero. That's destructive interference.",
+      "scene": {
+        "type": "text",
+        "big": "+1 + (−1) = 0",
+        "small": "destructive interference"
+      }
+    },
+    {
+      "text": "A second mic inside the cup checks what you actually hear, and the chip keeps correcting.",
+      "tts": "A second microphone inside the cup checks what you actually hear, and the chip keeps correcting.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Inside mic listens",
+          "Compares to target",
+          "Adjusts the anti-noise"
+        ]
+      }
+    },
+    {
+      "text": "It works best on low, steady hums. Above 1,000 Hz the waves get too short to match, so foam padding takes over.",
+      "tts": "It works best on low, steady hums. Above a thousand hertz the waves get too short to match, so foam padding takes over.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Low rumble, under 1 kHz",
+          "value": "ANC wins"
+        },
+        "right": {
+          "label": "Voices and clatter, over 1 kHz",
+          "value": "foam padding wins"
+        }
+      }
+    },
+    {
+      "text": "Amar Bose got the idea on a noisy flight in 1978. Pilots got the first headset in 1989. Consumers, in 2000.",
+      "tts": "Amar Bose got the idea on a noisy flight in nineteen seventy-eight. Pilots got the first headset in nineteen eighty-nine. Consumers, in two thousand.",
+      "scene": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "1978",
+            "label": "Bose sketches the idea on a flight"
+          },
+          {
+            "year": "1986",
+            "label": "Prototype flown"
+          },
+          {
+            "year": "1989",
+            "label": "First aviation ANC headset"
+          },
+          {
+            "year": "2000",
+            "label": "QuietComfort for consumers"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Your headphones aren't blocking the noise. They're erasing it with its mirror image.",
+      "tts": "Your headphones aren't blocking the noise. They're erasing it with its mirror image. Follow for more tech facts.",
+      "scene": {
+        "type": "text",
+        "big": "Quiet, made of sound",
+        "small": "Follow for more tech facts"
+      }
+    }
+  ],
+  "title": "Noise-Cancelling Headphones Quiet a Jet Engine by Adding Sound",
+  "description": "Active noise cancellation uses microphones on the outside of the ear cup to capture incoming noise, a chip that inverts the wave (180 degrees out of phase) and a speaker that plays that anti-noise so the two cancel by destructive interference; a second microphone inside the cup corrects the result. It works best on low, steady sounds (aircraft cabin noise is mostly below 400 Hz) and struggles above about 1 kHz, where passive padding takes over. Amar Bose got the idea on a 1978 flight; Bose shipped its first aviation headset in 1989 and the consumer QuietComfort in 2000.\nSources: Bose (Our History) and Bose Aviation (History); freeCodeCamp; Dyson; SoundGuys; APEX; aircraft cabin noise review (CyberLeninka); Wikipedia (List of Bose headphones).",
+  "hashtags": [
+    "#Headphones",
+    "#Technology",
+    "#HowItWorks",
+    "#Physics",
+    "#Shorts"
+  ],
+  "sources": [
+    {
+      "claim": "ANC headphones use microphones to monitor outside noise, generate an inverted (180-degree out of phase) wave and cancel it by destructive interference; some designs add inside microphones",
+      "url": "https://www.freecodecamp.org/news/how-noise-cancelling-headphones-work/ ; https://www.dyson.co.uk/discover/insights/audio/how-do-noise-cancelling-headphones-work ; https://www.soundguys.com/how-noise-cancelling-headphones-work-12380",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "ANC works best on low-frequency, predictable sounds; above roughly 1 kHz headphones rely on passive isolation",
+      "url": "https://www.soundguys.com/how-noise-cancelling-headphones-work-12380 ; https://maketecheasier.com/how-active-noise-cancellation-works/ ; https://www.patsnap.com/resources/blog/articles/passive-vs-active-noise-cancellation-in-aviation-headsets/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Aircraft interior noise is mostly low frequency, below about 400 Hz, where active control is most effective",
+      "url": "https://cyberleninka.ru/article/n/some-insights-in-active-control-of-noise-and-vibration-in-aircraft-cabins ; https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/10176794",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Amar Bose conceived noise cancellation on a 1978 flight when engine noise ruined the airline headphones; Bose flew a prototype in 1986",
+      "url": "https://Bose.com/about/our-history ; https://apex.aero/?p=5194 ; https://homegrown.co.in/homegrown-creators/meet-the-indian-american-engineer-who-created-the-first-noise-cancelling-headphones",
+      "estado": "CORROBORADO (1986 solo en la pagina oficial de Bose)"
+    },
+    {
+      "claim": "Bose's first commercial aviation noise cancelling headset launched in 1989; the consumer QuietComfort arrived in 2000",
+      "url": "https://boseaviation.com/about/history/ ; https://en.wikipedia.org/wiki/List_of_Bose_headphones ; https://apex.aero/?p=5194",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "In 1999 Bose offered noise-cancelling headphones to American Airlines premium passengers; development took 15 years and over 50 million dollars",
+      "url": "https://apex.aero/?p=5194",
+      "estado": "SIN VERIFICAR (una sola fuente, no entra al guion)"
+    }
+  ]
+}

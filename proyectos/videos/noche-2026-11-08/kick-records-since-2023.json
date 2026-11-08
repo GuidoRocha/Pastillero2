@@ -1,0 +1,201 @@
+{
+  "slug": "kick-records-since-2023",
+  "niche": "streamers",
+  "voice": "am_michael",
+  "accent": [
+    83,
+    252,
+    24
+  ],
+  "hook": "Kick hit four point six million live viewers in under three years.",
+  "lines": [
+    {
+      "text": "Kick hit 4.6 million live viewers in under three years.",
+      "tts": "Kick hit four point six million live viewers in under three years.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    },
+    {
+      "text": "#3 Kick passes 1 billion hours watched in one quarter (Q2 2025): 1.1B.",
+      "tts": "Number three. Spring twenty twenty-five. Streams Charts counts Kick past one billion hours watched in a single quarter: one point one billion, up twenty-eight percent.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 3,
+        "name": "Kick, Q2 2025",
+        "shirt": [
+          83,
+          252,
+          24
+        ],
+        "hair": [
+          20,
+          20,
+          20
+        ],
+        "event": "clock",
+        "value_text": "1.1B",
+        "label": "hours watched in one quarter (Streams Charts)"
+      }
+    },
+    {
+      "text": "That made Kick the fourth big live platform, with YouTube, TikTok and Twitch.",
+      "tts": "That made Kick the fourth big live platform, next to YouTube, TikTok and Twitch.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "YouTube Live, Q2 2025",
+          "value": "14.8B hrs"
+        },
+        "right": {
+          "label": "Kick, Q2 2025",
+          "value": "1.1B hrs"
+        }
+      }
+    },
+    {
+      "text": "#2 elZein's La Noche Dorada (Peru, Aug 2025): Kick peaks at 2.55M viewers.",
+      "tts": "Number two. August twenty twenty-five. Peruvian streamer elZein hosts La Noche Dorada, a streamer boxing night. Kick as a platform hits two point five five million viewers at once, a record at the time.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 2,
+        "name": "elZein",
+        "shirt": [
+          212,
+          175,
+          55
+        ],
+        "hair": [
+          60,
+          40,
+          30
+        ],
+        "event": "crowd",
+        "value_text": "2.55M",
+        "label": "Kick platform peak, Aug 2025"
+      }
+    },
+    {
+      "text": "His channel alone: 1.36M peak viewers.",
+      "tts": "His own channel alone peaked at one point three six million.",
+      "scene": {
+        "type": "text",
+        "big": "1.36M",
+        "small": "on elZein's channel alone, Aug 2025"
+      }
+    },
+    {
+      "text": "#1 WestCol's Stream Fighters 4 (Colombia, Oct 18, 2025): Kick peaks at 4.6M viewers.",
+      "tts": "Number one. October eighteenth, twenty twenty-five. Colombian streamer WestCol's Stream Fighters four. Kick as a platform hits four point six million viewers at once, its all-time record. Over four million of them on his channel alone.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 1,
+        "name": "WestCol",
+        "shirt": [
+          30,
+          80,
+          200
+        ],
+        "hair": [
+          20,
+          20,
+          20
+        ],
+        "event": "crowd",
+        "value_text": "4.6M",
+        "label": "Kick platform peak, all-time record"
+      }
+    },
+    {
+      "text": "The record nearly doubled in eleven weeks. A year earlier: 1.75M.",
+      "tts": "The record nearly doubled in eleven weeks. A year earlier, Kick's best night was one point seven five million.",
+      "scene": {
+        "type": "bars",
+        "unit": "M viewers",
+        "items": [
+          {
+            "label": "Oct 2024 record",
+            "value": 1.75
+          },
+          {
+            "label": "La Noche Dorada, Aug 2025",
+            "value": 2.55
+          },
+          {
+            "label": "Stream Fighters 4, Oct 2025",
+            "value": 4.6
+          }
+        ]
+      }
+    },
+    {
+      "text": "Under three years in, Kick's biggest nights are Latin American boxing. Follow for more Kick stats.",
+      "tts": "Under three years in, Kick's biggest nights are Latin American boxing. Follow for more Kick stats.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    }
+  ],
+  "title": "3 Records Kick Broke Since Launch",
+  "description": "A billion-hour quarter, La Noche Dorada and WestCol's Stream Fighters 4: the three biggest records on Kick since 2023, ranked. Sources: Streams Charts, NetInfluencer and GamingHQ on Kick's 1.1B-hour quarter (streamscharts.com/news/q2-2025-global-livestreaming-landscape); Streams Charts on the 2.55M platform record and La República on La Noche Dorada; Tubefilter and Streams Charts on Stream Fighters 4's 4.6M peak (tubefilter.com/2025/10/21/influencer-boxing-westcol-stream-fighters-kick-record/); Statista on the 1.75M Oct 2024 record.",
+  "hashtags": [
+    "#kick",
+    "#westcol",
+    "#streaming",
+    "#livestream",
+    "#kickstreaming"
+  ],
+  "sources": [
+    {
+      "claim": "Kick surpassed 1 billion hours watched in Q2 2025 (about 1.1B, +28.1% vs Q1), joining YouTube Live, TikTok Live and Twitch as the fourth major platform; YouTube Live did 14.83B",
+      "url": "https://streamscharts.com/news/q2-2025-global-livestreaming-landscape",
+      "estado": "CORROBORADO (Streams Charts, NetInfluencer, GamingHQ). NOTA: Stream Hatchet mide 983M horas para el mismo trimestre con otra metodologia; por eso el guion atribuye la cifra a Streams Charts."
+    },
+    {
+      "claim": "Livestreaming sees shift as Kick joins the 'big four' in Q2 2025",
+      "url": "https://www.netinfluencer.com/livestreaming-sees-shift-as-kick-joins-big-four-in-q2-2025/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Kick surpasses 1 billion hours watched in Q2 2025",
+      "url": "https://gaminghq.eu/2025/07/13/kick-surpasses-1-billion-hours-watched-q2-2025",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "La Noche Dorada (elZein, Aug 2025) set a Kick platform record of 2,556,123 peak viewers; elZein's channel peaked at about 1.36M, #2 on Kick's all-time list",
+      "url": "https://streamscharts.com/news/kick-hits-new-platform-viewers-record",
+      "estado": "CORROBORADO (Streams Charts; Win.gg y Tubefilter replican el 2.55M como record previo). El puesto #2 all-time del canal quedo desactualizado tras octubre 2025 y se quito del guion."
+    },
+    {
+      "claim": "Kick August 2025 recap: platform-wide record above 2.55M peak viewers during La Noche Dorada",
+      "url": "https://streamscharts.com/news/kick-august-2025",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "La Noche Dorada: streamer boxing event by elZein, streamed on Kick, early August 2025 (event coverage, fights and schedule)",
+      "url": "https://larepublica.pe/streamers/2025/08/01/la-noche-dorada-zein-en-vivo-por-kick-horario-donde-ver-y-quienes-pelean-en-el-evento-de-box-de-streamers-evat-39954",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "WestCol's Stream Fighters 4 (Oct 18, 2025, Colombia) set a new Kick platform record with 4.6M concurrent viewers; WestCol's own channel peaked above 4M",
+      "url": "https://www.tubefilter.com/2025/10/21/influencer-boxing-westcol-stream-fighters-kick-record/",
+      "estado": "CORROBORADO (Tubefilter, Streams Charts, NetInfluencer, Win.gg)"
+    },
+    {
+      "claim": "WestCol Kick all-time records: peak viewership 4,600,683 (Oct 19, 2025 UTC)",
+      "url": "https://streamscharts.com/news/westcol-kick-all-time-records-peak-viewership",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Kick all-time viewership records: previous platform peak 1,753,766 (Oct 21, 2024)",
+      "url": "https://www.statista.com/statistics/1609994/kick-all-time-viewership-records",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Kick's hall of fame of record-breaking moments (platform peaks over time)",
+      "url": "https://streamscharts.com/news/kicks-hall-fame-record-breaking-moments",
+      "estado": "CORROBORADO"
+    }
+  ],
+  "descartado": "El contrato de xQc (hasta $100M, 2023) es un record de Kick pero no se repitio aca para no duplicar el video 1. 'Kick sumo 1M de usuarios nuevos tras fichar a xQc y Amouranth' (Tubefilter): una sola fuente, no entra. Record mensual de marzo 2025 (317M horas) quedo afuera por redundante con el trimestre de 1.1B. Verificacion 08/11/2026: el 4.6M se presenta como pico de la plataforma (el canal de WestCol solo: 4M+); se quito el '#2 all-time' del canal de elZein por desactualizado; el 1.1B de horas se atribuye a Streams Charts porque Stream Hatchet da 983M."
+}

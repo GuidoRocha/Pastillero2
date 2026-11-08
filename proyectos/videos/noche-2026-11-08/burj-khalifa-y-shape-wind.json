@@ -1,0 +1,160 @@
+{
+  "slug": "burj-khalifa-y-shape-wind",
+  "niche": "engineering",
+  "voice": "af_heart",
+  "accent": [
+    241,
+    196,
+    15
+  ],
+  "hook": "The tallest building on Earth is Y-shaped to beat the wind.",
+  "lines": [
+    {
+      "text": "The tallest building on Earth is Y-shaped to beat the wind.",
+      "tts": "The tallest building on Earth is Y-shaped to beat the wind.",
+      "scene": {
+        "type": "text",
+        "big": "828 m",
+        "small": "Burj Khalifa: a Y shape built to confuse the wind"
+      }
+    },
+    {
+      "text": "828 meters tall. Up there, the enemy isn't gravity. It's wind.",
+      "tts": "Eight hundred twenty-eight meters tall. Up there, the real enemy isn't gravity. It's wind.",
+      "scene": {
+        "type": "counter",
+        "label": "Height",
+        "from": 0,
+        "to": 828,
+        "unit": "m",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Wind peels off a tower in swirls: left, right, left, right. Vortex shedding.",
+      "tts": "Wind hitting a tower peels off in swirls: left, right, left, right. Engineers call it vortex shedding.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Wind hits the tower",
+          "Swirl peels off left",
+          "Swirl peels off right",
+          "Push, pull, push, pull"
+        ]
+      }
+    },
+    {
+      "text": "If the swirls match the tower's own rhythm, it sways harder. Resonance.",
+      "tts": "If those swirls match the tower's own rhythm, it sways harder and harder. That's resonance.",
+      "scene": {
+        "type": "text",
+        "big": "Resonance",
+        "small": "wind rhythm = tower rhythm = bigger sway"
+      }
+    },
+    {
+      "text": "Step one: a Y-shaped plan. Three wings braced against a central core.",
+      "tts": "So engineers broke the rhythm. Step one: a Y-shaped plan, three wings braced against a central core.",
+      "scene": {
+        "type": "text",
+        "big": "Y",
+        "small": "three wings, one hexagonal core"
+      }
+    },
+    {
+      "text": "Step two: setbacks. The wings step back as the tower rises, in a spiral.",
+      "tts": "Step two: setbacks. As the tower rises, the wings step back, spiraling upward.",
+      "scene": {
+        "type": "iso",
+        "blocks": 8,
+        "label": "setbacks spiraling up the tower"
+      }
+    },
+    {
+      "text": "Each step changes the width. Swirls form at different rhythms at different heights. They never line up.",
+      "tts": "Each step changes the width, so the swirls form at different rhythms at different heights. They never line up.",
+      "scene": {
+        "type": "stack",
+        "count": 8,
+        "label": "each tier a different width, a different rhythm"
+      }
+    },
+    {
+      "text": "Tested in a wind tunnel again and again, moving the setbacks until the forces dropped.",
+      "tts": "The shape was tested in a wind tunnel again and again, moving the setbacks until the forces dropped.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Scale model",
+          "Wind tunnel",
+          "Measure forces",
+          "Adjust setbacks",
+          "Repeat"
+        ]
+      }
+    },
+    {
+      "text": "The core takes the twisting. The wings take the shear. A buttressed core.",
+      "tts": "The core takes the twisting. The wings take the shear. They call it a buttressed core.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Hexagonal core",
+          "value": "takes the twist"
+        },
+        "right": {
+          "label": "Three wings",
+          "value": "take the shear"
+        }
+      }
+    },
+    {
+      "text": "330,000 m³ of concrete, shaped to confuse the wind.",
+      "tts": "Three hundred thirty thousand cubic meters of concrete, shaped to confuse the wind. Follow for more building science.",
+      "scene": {
+        "type": "counter",
+        "label": "Concrete poured",
+        "from": 0,
+        "to": 330000,
+        "unit": "m³",
+        "format": "int"
+      }
+    }
+  ],
+  "title": "Why the Burj Khalifa Is Shaped Like a Y (It Confuses the Wind)",
+  "description": "At 828 m, the Burj Khalifa's biggest enemy is wind. Its Y-shaped plan and spiraling setbacks change the tower's width at every tier, so wind vortices shed at different rhythms and never sync up into a resonant sway. The three wings brace a hexagonal core: the buttressed core system.\nSources: Burj Khalifa official site (structures), SOM (William F. Baker on form and structure), RWDI wind engineering project page, Architectural Record, Emaar.",
+  "hashtags": [
+    "#BurjKhalifa",
+    "#Engineering",
+    "#Skyscraper",
+    "#Architecture",
+    "#Shorts"
+  ],
+  "sources": [
+    {
+      "claim": "Height 828 m; about 330,000 m3 of concrete used",
+      "url": "https://www.burjkhalifa.ae/the-tower/structures/ ; https://www.emaar.com/en/other-emaar-businesses/burj-khalifa",
+      "estado": "CORROBORADO (fuentes oficiales)"
+    },
+    {
+      "claim": "Y-shaped plan adopted specifically to confuse the wind; three wings around a hexagonal core (buttressed core); core resists torsion, wings resist shear",
+      "url": "https://rwdi.com/en_ca/projects/burj-khalifa ; https://www.burjkhalifa.ae/the-tower/structures/ ; https://www.som.com/news/william-f-baker-the-innovative-form-and-structure-of-burj-khalifa/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Setbacks in a spiraling pattern; changing their number and spacing reduced wind forces by making vortex shedding unsynchronized over the height; the setbacks were evened out to keep wind from organizing into vortices",
+      "url": "https://rwdi.com/en_ca/projects/burj-khalifa ; https://architecturalrecord.com/articles/11017-burj-khalifa ; https://www.som.com/projects/burj-khalifa/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Shape refined through repeated wind tunnel testing (high-frequency force balance, crosswind vortex shedding)",
+      "url": "https://rwdi.com/en_ca/projects/burj-khalifa ; https://www.building.co.uk/news/burj-dubai-top-of-the-world/3123781.article",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Exactly 27 setbacks; wind tunnel tests in Guelph 2003-2005; setbacks every 10 floors with a full cycle every 30",
+      "url": "https://www.studiomatrx.org/guides/burj-khalifa ; https://www.som.com/news/william-f-baker-the-innovative-form-and-structure-of-burj-khalifa/",
+      "estado": "SIN VERIFICAR (fuentes debiles o unicas, no entra al guion)"
+    }
+  ]
+}

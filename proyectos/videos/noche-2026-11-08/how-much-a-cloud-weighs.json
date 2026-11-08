@@ -1,0 +1,164 @@
+{
+  "slug": "how-much-a-cloud-weighs",
+  "niche": "science",
+  "voice": "am_michael",
+  "accent": [
+    255,
+    122,
+    89
+  ],
+  "hook": "A fluffy summer cloud weighs over a million pounds. Here's the math.",
+  "lines": [
+    {
+      "text": "A fluffy summer cloud weighs over a million pounds. Here's the math.",
+      "tts": "A fluffy summer cloud weighs over a million pounds. Here's the math.",
+      "scene": {
+        "type": "text",
+        "big": "1.1 million lb",
+        "small": "the weight of one ordinary cumulus cloud"
+      }
+    },
+    {
+      "text": "Take a cumulus cloud, the cotton-ball kind. About 1 km wide, long and tall.",
+      "tts": "Take a cumulus cloud, the cotton-ball kind. A typical one is about a kilometer wide, long, and tall.",
+      "scene": {
+        "type": "iso",
+        "blocks": 8,
+        "label": "1 km wide × 1 km long × 1 km tall"
+      }
+    },
+    {
+      "text": "That's 1,000,000,000 cubic meters of cloud.",
+      "tts": "That's one billion cubic meters of cloud.",
+      "scene": {
+        "type": "counter",
+        "label": "Cloud volume",
+        "from": 0,
+        "to": 1000000000,
+        "unit": "m³",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Each cubic meter holds about 0.5 g of liquid water. A few drops.",
+      "tts": "Each cubic meter holds about half a gram of liquid water. A few drops.",
+      "scene": {
+        "type": "counter",
+        "label": "Water per cubic meter",
+        "from": 0,
+        "to": 0.5,
+        "unit": "g",
+        "format": "float1"
+      }
+    },
+    {
+      "text": "0.5 g × 1 billion = 500,000 kg. 500 metric tons. About 1.1 million pounds.",
+      "tts": "Half a gram times a billion: five hundred thousand kilograms. Five hundred metric tons. About one point one million pounds.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "0.5 g/m³",
+          "× 1 billion m³",
+          "= 500,000 kg",
+          "≈ 1.1 million lb"
+        ]
+      }
+    },
+    {
+      "text": "Why doesn't it fall? The weight is spread into countless droplets, each a few hundredths of a millimeter across.",
+      "tts": "So why doesn't it fall? Because that weight is spread into countless droplets, each a few hundredths of a millimeter across.",
+      "scene": {
+        "type": "stack",
+        "count": 12,
+        "label": "spread into countless tiny droplets"
+      }
+    },
+    {
+      "text": "A droplet that small falls about 1 cm per second.",
+      "tts": "A droplet that small falls about one centimeter per second.",
+      "scene": {
+        "type": "text",
+        "big": "1 cm/s",
+        "small": "how fast a cloud droplet falls"
+      }
+    },
+    {
+      "text": "Warm air rises through the cloud at centimeters to meters per second. The updraft wins.",
+      "tts": "Meanwhile, warm air rises through the cloud at centimeters to meters per second. The updraft wins.",
+      "scene": {
+        "type": "bars",
+        "unit": "cm/s",
+        "items": [
+          {
+            "label": "Droplet falls",
+            "value": 1
+          },
+          {
+            "label": "Air rises (up to)",
+            "value": 100
+          }
+        ]
+      }
+    },
+    {
+      "text": "Moist cloud air is lighter than the dry air around it. The whole thing floats, like oil on water.",
+      "tts": "And the moist air inside a cloud is lighter than the dry air around it, so the whole thing floats, like oil on water.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Moist cloud air",
+          "value": "lighter"
+        },
+        "right": {
+          "label": "Dry air around it",
+          "value": "heavier"
+        }
+      }
+    },
+    {
+      "text": "A million pounds of water, carried by gentle rising air.",
+      "tts": "A million pounds of water, carried by gentle rising air. Follow for more science facts.",
+      "scene": {
+        "type": "text",
+        "big": "1.1 million lb, floating",
+        "small": "Follow for more science facts"
+      }
+    }
+  ],
+  "title": "A Cloud Weighs 1.1 Million Pounds. Here's Why It Floats",
+  "description": "A typical cumulus cloud is about 1 km on each side: one billion cubic meters holding roughly 0.5 g of liquid water each. That adds up to about 500,000 kg, or 1.1 million pounds. It stays up because the droplets are tiny and fall only about a centimeter per second, slower than the air rising through the cloud, and because moist cloud air is less dense than the dry air around it.\nSources: USGS Water Science School, Stull, Practical Meteorology (LibreTexts), Live Science, ScienceAlert, Britannica.",
+  "hashtags": [
+    "#Clouds",
+    "#Science",
+    "#Weather",
+    "#DidYouKnow",
+    "#Shorts"
+  ],
+  "sources": [
+    {
+      "claim": "A typical cumulus is about 1 km x 1 km x 1 km (one billion cubic meters) with about 0.5 g of liquid water per cubic meter; total about 500,000 kg or 1.1 million pounds",
+      "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh ; https://www.sciencealert.com/this-is-how-much-a-cloud-weighs ; https://livescience.com/how-much-does-a-cloud-weigh",
+      "estado": "CORROBORADO (USGS oficial + dos medios)"
+    },
+    {
+      "claim": "Cloud droplets of roughly 10-20 micrometers fall about 1 cm/s; an updraft of about 1.2 cm/s holds a 10-micrometer-radius droplet aloft",
+      "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_(Stull)/07%3A_Precipitation_Processes/7.06%3A_Collision_and_Collection ; https://livescience.com/planet-earth/why-do-clouds-float",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Updrafts inside clouds run from centimeters to meters per second, faster than droplet fall speed, so droplets are carried up",
+      "url": "https://geo.libretexts.org/Bookshelves/Meteorology_and_Climate_Science/Practical_Meteorology_(Stull)/07%3A_Precipitation_Processes/7.06%3A_Collision_and_Collection ; https://livescience.com/planet-earth/why-do-clouds-float",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Moist air in clouds is less dense than the surrounding dry air, so clouds float like oil on water",
+      "url": "https://www.usgs.gov/water-science-school/science/how-much-does-a-cloud-weigh ; https://www.britannica.com/video/240883/How-Much-Does-a-Cloud-Weigh",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "A cumulonimbus holds about six times the water of a cumulus; the cloud weighs about 100 elephants",
+      "url": "https://www.mentalfloss.com/article/49786/how-much-does-cloud-weigh",
+      "estado": "SIN VERIFICAR (una sola fuente en la busqueda, no entra al guion)"
+    }
+  ]
+}

@@ -1,0 +1,173 @@
+{
+  "slug": "why-phone-batteries-die-in-the-cold",
+  "niche": "technology",
+  "voice": "am_michael",
+  "accent": [
+    20,
+    184,
+    166
+  ],
+  "hook": "Your phone isn't dead in the cold. It's lying to you.",
+  "lines": [
+    {
+      "text": "Your phone isn't dead in the cold. It's lying to you.",
+      "tts": "Your phone isn't dead in the cold. It's lying to you.",
+      "scene": {
+        "type": "text",
+        "big": "32°F",
+        "small": "Below this, your battery starts lying"
+      }
+    },
+    {
+      "text": "Apple rates the iPhone for 32 to 95 degrees Fahrenheit. Step outside in January and you're already out of range.",
+      "tts": "Apple rates the iPhone for thirty-two to ninety-five degrees Fahrenheit. Step outside in January, and you're already out of range.",
+      "scene": {
+        "type": "bars",
+        "unit": "°F",
+        "items": [
+          {
+            "label": "iPhone minimum",
+            "value": 32
+          },
+          {
+            "label": "iPhone maximum",
+            "value": 95
+          }
+        ]
+      }
+    },
+    {
+      "text": "Inside, lithium ions swim through a liquid electrolyte from one electrode to the other. That flow is your power.",
+      "tts": "Inside, lithium ions swim through a liquid electrolyte from one electrode to the other. That flow is your power.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Anode",
+          "Ions cross the electrolyte",
+          "Cathode",
+          "Current to your phone"
+        ]
+      }
+    },
+    {
+      "text": "Cold makes that liquid thicker, like honey from the fridge. Ions slow down. Internal resistance goes up.",
+      "tts": "Cold makes that liquid thicker, like honey from the fridge. Ions slow down. Internal resistance goes up.",
+      "scene": {
+        "type": "text",
+        "big": "THICKER",
+        "small": "Cold electrolyte, slower ions, more resistance"
+      }
+    },
+    {
+      "text": "Your phone guesses the percentage from voltage. Resistance makes voltage sag under load, so the gauge drops and the phone shuts off with charge still inside.",
+      "tts": "Your phone guesses the percentage from voltage. Resistance makes voltage sag under load. So the gauge drops, and the phone shuts off, with charge still inside.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Charge actually stored",
+          "value": "still there"
+        },
+        "right": {
+          "label": "What the gauge shows",
+          "value": "much lower"
+        }
+      }
+    },
+    {
+      "text": "In deep cold it can lose a third of its usable capacity, sometimes more. Warm it up and it comes back. Apple calls it temporary.",
+      "tts": "In deep cold, it can lose a third of its usable capacity, sometimes more. Warm it up, and it comes back. Apple calls it temporary.",
+      "scene": {
+        "type": "counter",
+        "label": "Usable capacity lost in deep cold, up to",
+        "from": 0,
+        "to": 30,
+        "unit": "%",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Just don't charge it while it's freezing. Below 32°F, lithium can plate onto the electrode as metal, and that damage is permanent.",
+      "tts": "Just don't charge it while it's freezing. Below thirty-two degrees, lithium can plate onto the electrode as metal. And that damage is permanent.",
+      "scene": {
+        "type": "stack",
+        "count": 10,
+        "label": "Lithium plating, one cold charge at a time"
+      }
+    },
+    {
+      "text": "Heat is the real killer, though. Apple's own guidance: cold shortens battery life temporarily. Heat shortens it permanently.",
+      "tts": "Heat is the real killer, though. Apple's own guidance: cold shortens battery life temporarily. Heat shortens it permanently.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Cold",
+          "value": "temporary loss"
+        },
+        "right": {
+          "label": "Heat",
+          "value": "permanent damage"
+        }
+      }
+    },
+    {
+      "text": "Inside pocket. Warm it before charging. And it stops lying. Follow for more tech explainers.",
+      "tts": "Inside pocket. Warm it before charging. And it stops lying. Follow for more tech explainers.",
+      "scene": {
+        "type": "text",
+        "big": "WARM IT",
+        "small": "Follow for more tech explainers"
+      }
+    }
+  ],
+  "title": "Your phone isn't dead in the cold. It's lying to you",
+  "description": "Lithium-ion batteries don't lose their charge in the cold; they lose the ability to deliver it. Cold thickens the electrolyte, ions slow down, internal resistance rises and the voltage gauge drops, so the phone shuts off with energy still inside. Apple rates iPhones for 32-95°F and calls the cold loss temporary. Charging below freezing is the real risk: lithium plating is permanent.\nSources: Apple Support, LG Energy Solution, Grepow, P3 Group cell report, Journal of Power Sources (UCL), ChemistryViews.",
+  "hashtags": [
+    "#tech",
+    "#science",
+    "#battery",
+    "#iphone",
+    "#shorts"
+  ],
+  "sources": [
+    {
+      "claim": "iPhone designed for ambient 0-35 C (32-95 F); very cold use may temporarily shorten battery life and cause shutdown; may not charge when too cold",
+      "url": "https://support.apple.com/en-us/ht201678",
+      "estado": "CORROBORADO (oficial Apple)"
+    },
+    {
+      "claim": "Cold decreases battery life temporarily and performance returns when warm; heat can permanently shorten battery life",
+      "url": "https://www.apple.com/ug/batteries/maximizing-performance/",
+      "estado": "CORROBORADO (oficial Apple)"
+    },
+    {
+      "claim": "Cold raises electrolyte viscosity, slows lithium-ion movement and raises internal resistance; voltage drops so the phone reports lower percentage",
+      "url": "https://inside.lgensol.com/en/2026/08/questions-about-all-batteries-of-the-world-do-batteries-die-faster-in-cold-weather/",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Same mechanism: thicker electrolyte, higher internal resistance, harder to deliver current in cold",
+      "url": "https://www.grepow.com/blog/how-does-cold-weather-affect-batteries.html",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Low temperature slows lithium diffusion; capacity loss of up to 30% or larger depending on temperature and rate; charging slower than discharging at -20 C",
+      "url": "https://www.p3-group.com/wp-content/uploads/2024/04/P3-Cell_behavior_at_low_temperatures.pdf",
+      "estado": "CORROBORADO (2 fuentes, rango depende de química y corriente)"
+    },
+    {
+      "claim": "Capacity loss can reach up to 50% between -20 C and 0 C (vendor blog)",
+      "url": "https://www.evlithium.com/Blog/low-temperature-lifepo4-battery-performance.html",
+      "estado": "CORROBORADO como segunda fuente del 'un tercio o más'; cifra exacta no usada"
+    },
+    {
+      "claim": "Lithium plating when cycling below 0 C (UCL, Journal of Power Sources 2025)",
+      "url": "https://discovery.ucl.ac.uk/id/eprint/10215263",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Conventional cells charged at 0 C sustained only 50 cycles before losing 20% capacity due to lithium plating",
+      "url": "https://www.chemistryviews.org/?p=33195",
+      "estado": "Plating CORROBORADO; la cifra de 50 ciclos es de una sola fuente y NO entra al guion"
+    }
+  ]
+}

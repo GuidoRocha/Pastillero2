@@ -1,0 +1,174 @@
+{
+  "slug": "f1-car-could-drive-upside-down",
+  "niche": "engineering",
+  "voice": "am_adam",
+  "accent": [
+    230,
+    57,
+    70
+  ],
+  "hook": "Around 125 mph, a Formula 1 car could drive upside down.",
+  "lines": [
+    {
+      "text": "Around 125 mph, a Formula 1 car could drive upside down.",
+      "tts": "Around one hundred twenty-five miles per hour, a Formula One car could drive upside down.",
+      "scene": {
+        "type": "text",
+        "big": "125 mph",
+        "small": "the speed where an F1 car could drive on the ceiling"
+      }
+    },
+    {
+      "text": "Under the 2026 rules, it weighs at least 768 kg, driver included.",
+      "tts": "Under the twenty twenty-six rules, it weighs at least seven hundred sixty-eight kilograms, driver included.",
+      "scene": {
+        "type": "counter",
+        "label": "Minimum weight, 2026 rules",
+        "from": 0,
+        "to": 768,
+        "unit": "kg",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Its wings and floor are upside-down airplane wings. Air pushes the car into the track: downforce.",
+      "tts": "Its wings and floor are upside-down airplane wings. Air pushes the car into the track. That's downforce.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Air hits wings + floor",
+          "Low pressure under the car",
+          "Car pushed into the track"
+        ]
+      }
+    },
+    {
+      "text": "Downforce grows with the square of speed. Double the speed, four times the push.",
+      "tts": "Downforce grows with the square of speed. Double the speed, four times the push.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "100 km/h",
+          "value": "1× push"
+        },
+        "right": {
+          "label": "200 km/h",
+          "value": "4× push"
+        }
+      }
+    },
+    {
+      "text": "Around 200 km/h (125 mph), downforce equals the car's own weight.",
+      "tts": "Around two hundred kilometers per hour, the downforce equals the car's own weight.",
+      "scene": {
+        "type": "bars",
+        "unit": "kg",
+        "items": [
+          {
+            "label": "Car weight",
+            "value": 768
+          },
+          {
+            "label": "Downforce at 200 km/h",
+            "value": 768
+          }
+        ]
+      }
+    },
+    {
+      "text": "At 300 km/h it's 3 to 4 times its weight. Flip the car: the ceiling holds it.",
+      "tts": "At three hundred, it's three to four times its weight. Flip the car: the ceiling holds it.",
+      "scene": {
+        "type": "stack",
+        "count": 4,
+        "label": "× its weight in downforce at 300 km/h"
+      }
+    },
+    {
+      "text": "Leicester physics students ran the numbers for the Monaco tunnel: about 211 km/h.",
+      "tts": "Leicester physics students ran the numbers for the Monaco tunnel: about two hundred eleven kilometers per hour.",
+      "scene": {
+        "type": "counter",
+        "label": "Leicester estimate, Monaco tunnel",
+        "from": 0,
+        "to": 211,
+        "unit": "km/h",
+        "format": "int"
+      }
+    },
+    {
+      "text": "So why hasn't anyone done it? At that speed the tires barely grip. One twitch, and you fall.",
+      "tts": "So why hasn't anyone done it? At that speed the tires barely grip. One twitch, and you fall.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Downforce needed",
+          "value": "≈ car weight"
+        },
+        "right": {
+          "label": "Grip left for steering",
+          "value": "almost none"
+        }
+      }
+    },
+    {
+      "text": "The math works. No real F1 car has ever tested it.",
+      "tts": "The math works. No real Formula One car has ever tested it.",
+      "scene": {
+        "type": "text",
+        "big": "Never tested",
+        "small": "the math works, the risk doesn't"
+      }
+    },
+    {
+      "text": "At speed, this car pushes down harder than gravity pulls.",
+      "tts": "At speed, this car pushes down harder than gravity pulls. Follow for more engineering facts.",
+      "scene": {
+        "type": "text",
+        "big": "Downforce > gravity",
+        "small": "Follow for more engineering facts"
+      }
+    }
+  ],
+  "title": "An F1 Car Could Drive Upside Down at 125 mph. Here's the Physics",
+  "description": "A 2026 Formula 1 car weighs at least 768 kg including the driver. Its wings and floor generate downforce that grows with the square of speed; around 200 km/h (about 125 mph) that downforce equals the car's weight, and at 300 km/h it reaches three to four times the weight. A University of Leicester physics paper estimated about 211 km/h for the Monaco tunnel, but found the grip at that speed too low for stable control. It has never been tested with a real F1 car.\nSources: Journal of Physics Special Topics, University of Leicester (P1_2 Ceiling It); PlanetF1; Mercedes-AMG Petronas F1 (Downforce explained); GPFans and Speedcafe on 2026 minimum weight; BBC Science Focus; The Drive.",
+  "hashtags": [
+    "#F1",
+    "#Formula1",
+    "#Engineering",
+    "#Physics",
+    "#Shorts"
+  ],
+  "sources": [
+    {
+      "claim": "Minimum weight for 2026 F1 cars is 768 kg including driver (722 kg car and driver plus 46 kg nominal tyre mass)",
+      "url": "https://www.gpfans.com/en/f1-news/1077929/f1-2026-regulations-explained/ ; https://speedcafe.com/f1-technical-rules-reveal-increase-to-2026-minimum-weight/ ; https://www.motorsportmagazine.com/articles/single-seaters/f1/how-the-f1-chassis-is-changing-under-2026-regulations",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Downforce (aerodynamic force) scales with the square of speed; the Leicester paper uses F = 1/2 rho v^2 C A",
+      "url": "https://journals.le.ac.uk/index.php/pst/article/view/5066 ; https://www.mercedesamgf1.com/news/feature-downforce-in-formula-one-explained",
+      "estado": "CORROBORADO (fisica basica)"
+    },
+    {
+      "claim": "At roughly 200 km/h an average F1 car generates downforce equal to its own mass; Leicester's Monaco-tunnel estimate is about 211 km/h (131 mph) and notes the grip at that speed is insufficient for stability",
+      "url": "https://www.planetf1.com/features/revealed-can-f1-car-drive-upside-down ; https://journals.le.ac.uk/index.php/pst/article/view/5066 ; https://www.sciencefocus.com/future-technology/in-theory-could-you-drive-an-f1-car-on-the-roof-of-a-tunnel",
+      "estado": "CORROBORADO (otras fuentes dan 125 a 150 km/h segun el auto; el guion dice 'around 200')"
+    },
+    {
+      "claim": "At the end of a straight (around 300 km/h) an F1 car produces three to four times its weight in downforce",
+      "url": "https://www.mercedesamgf1.com/news/feature-downforce-in-formula-one-explained ; https://f1chronicle.com/how-do-formula-1-cars-generate-downforce-f1-tech ; https://formula1-dictionary.net/downforce.html",
+      "estado": "CORROBORADO (algunas webs dicen hasta 5 veces; el guion usa 3 a 4)"
+    },
+    {
+      "claim": "No real-world test with an actual F1 car exists; a YouTuber team has planned a purpose-built attempt",
+      "url": "https://www.thedrive.com/news/how-a-youtuber-plans-to-drive-an-f1-style-car-upside-down-for-real ; https://thevarsity.ca/2022/11/20/could-a-formula-one-car-drive-upside-down/",
+      "estado": "CORROBORADO (a la fecha de las fuentes)"
+    },
+    {
+      "claim": "Engine oil and fuel systems are not designed to run inverted",
+      "url": "https://oversteer48.com/?p=15976",
+      "estado": "SIN VERIFICAR (una sola fuente, no entra al guion)"
+    }
+  ]
+}

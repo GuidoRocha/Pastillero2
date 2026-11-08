@@ -1,0 +1,187 @@
+{
+  "slug": "why-airplane-windows-are-round",
+  "niche": "engineering",
+  "voice": "am_michael",
+  "accent": [
+    56,
+    189,
+    248
+  ],
+  "hook": "Square windows tore two jetliners apart, and that's why yours are round.",
+  "lines": [
+    {
+      "text": "Square windows tore two jetliners apart, and that's why yours are round.",
+      "tts": "Square windows tore two jetliners apart. And that's why yours are round.",
+      "scene": {
+        "type": "text",
+        "big": "SQUARE",
+        "small": "The window shape that broke the first jetliner"
+      }
+    },
+    {
+      "text": "In 1952 the de Havilland Comet became the first jet airliner to carry paying passengers.",
+      "tts": "In nineteen fifty-two, the de Havilland Comet became the first jet airliner to carry paying passengers.",
+      "scene": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "1952",
+            "label": "First jet airliner in service"
+          },
+          {
+            "year": "1954",
+            "label": "Two Comets break apart in flight"
+          },
+          {
+            "year": "1958",
+            "label": "Redesigned Comet 4 flies"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Every flight pumped the pressurized cabin up like a balloon, then let it down again.",
+      "tts": "Every flight pumped the pressurized cabin up like a balloon, then let it down again.",
+      "scene": {
+        "type": "stack",
+        "count": 12,
+        "label": "One pressure cycle per flight"
+      }
+    },
+    {
+      "text": "January 1954: a Comet broke apart near Elba, 35 on board. April: another near Naples, 21 more.",
+      "tts": "January, nineteen fifty-four: a Comet broke apart near Elba, thirty-five on board. April: another near Naples. Twenty-one more.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Jan 1954 · Elba",
+          "value": "35 killed"
+        },
+        "right": {
+          "label": "Apr 1954 · Naples",
+          "value": "21 killed"
+        }
+      }
+    },
+    {
+      "text": "The fleet was grounded. Investigators sank a whole Comet in a water tank and pumped it up and down until it split.",
+      "tts": "The fleet was grounded. Investigators sank a whole Comet in a water tank, and pumped it up and down until it split.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Comet sealed in a water tank",
+          "Cabin pressurized",
+          "Pressure released",
+          "Repeat until the skin cracks"
+        ]
+      }
+    },
+    {
+      "text": "The maker's test section had survived 16,000 cycles. The Elba plane failed after 1,290 flights.",
+      "tts": "The maker's test section had survived sixteen thousand cycles. The Elba plane failed after one thousand two hundred ninety flights.",
+      "scene": {
+        "type": "bars",
+        "unit": "pressure cycles",
+        "items": [
+          {
+            "label": "Factory test",
+            "value": 16000
+          },
+          {
+            "label": "Elba Comet",
+            "value": 1290
+          }
+        ]
+      }
+    },
+    {
+      "text": "The crack began at a rivet hole in the corner of a square cutout. Sharp corners pile up stress, like a chip bag's notch.",
+      "tts": "The crack began at a rivet hole in the corner of a square cutout. Sharp corners pile up stress, like a chip bag's notch.",
+      "scene": {
+        "type": "text",
+        "big": "CORNERS",
+        "small": "Stress concentrates where the edge turns sharp"
+      }
+    },
+    {
+      "text": "The fix: oval windows and thicker skin. The Comet 4 flew in 1958, and every jet since has rounded windows.",
+      "tts": "The fix: oval windows and thicker skin. The Comet four flew in nineteen fifty-eight, and every jet since has rounded windows.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Comet 1 · 1952",
+          "value": "square windows"
+        },
+        "right": {
+          "label": "Comet 4 · 1958",
+          "value": "oval windows"
+        }
+      }
+    },
+    {
+      "text": "Round windows aren't a style choice. They're the lesson of 56 lives. Follow for more engineering stories.",
+      "tts": "Round windows aren't a style choice. They're the lesson of fifty-six lives. Follow for more engineering stories.",
+      "scene": {
+        "type": "text",
+        "big": "ROUND",
+        "small": "Follow for more engineering stories"
+      }
+    }
+  ],
+  "title": "Square windows tore the first jet airliner apart. Twice.",
+  "description": "In 1952 the de Havilland Comet opened the jet age. In 1954 two of them broke apart in flight, and the investigation traced metal fatigue cracks to the corners of square cutouts in the fuselage. That is why every window on your flight is rounded.\nSources: FAA Lessons Learned (Comet G-ALYV), Aviation Safety Network (G-ALYP), FlightGlobal, Guinness World Records, Aeroxplorer, This Day in Aviation.",
+  "hashtags": [
+    "#aviation",
+    "#engineering",
+    "#history",
+    "#planes",
+    "#shorts"
+  ],
+  "sources": [
+    {
+      "claim": "First scheduled jet passenger service: BOAC Comet 1, 2 May 1952, London-Johannesburg",
+      "url": "https://flightglobal.com/flight-international/how-comets-debut-service-launched-the-passenger-jet-age/148341.article",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "First commercial jet-powered aircraft, service began 2 May 1952",
+      "url": "https://www.guinnessworldrecords.com/world-records/first-aircraft-commercial-jet-powered",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "BOAC 781, 10 Jan 1954, breakup near Elba, 35 killed; 1,290 pressurized flights in 3,681 h; cause fatigue of pressure cabin",
+      "url": "https://aviation-safety.net/wikibase/335195",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Comet 1: fatigue fingerprint at the ADF window cutout; squarish windows created higher stress concentrations than anticipated; 16,000 test cycles had suggested much longer life",
+      "url": "https://www.faa.gov/lessonslearned/transport_airplane/accidents/G-ALYV",
+      "estado": "CORROBORADO (oficial FAA)"
+    },
+    {
+      "claim": "10 Jan 1954 Elba crash, 35 killed; RAE water-tank pressurization test on a Comet airframe",
+      "url": "https://www.thisdayinaviation.com/10-january-1954/",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "SAA Flight 201, 8 Apr 1954, breakup near Naples, 21 killed; fleet grounded; Comet 4 with thicker skin and elliptical windows entered service 1958",
+      "url": "https://aeroxplorer.com/articles/the-de-havilland-comet-a-pioneer-with-a-fatal-flaw.php",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Naples crash 21 killed; Comet 4 redesign 1958 with oval windows",
+      "url": "https://migflug.com/jetflights/de-havilland-comet-metal-fatigue-square-windows-investigation-1954/",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Comet 1 regresó al servicio el 23 de marzo de 1954 tras dos meses en tierra",
+      "url": "https://aviation-safety.net/wikibase/335195",
+      "estado": "SIN VERIFICAR (fuentes chocan), NO entra al guion"
+    },
+    {
+      "claim": "Primer vuelo del prototipo 27 de julio de 1949 (Guinness dice 2 de junio de 1949)",
+      "url": "https://www.guinnessworldrecords.com/world-records/first-aircraft-commercial-jet-powered",
+      "estado": "SIN VERIFICAR (fuentes chocan), NO entra al guion"
+    }
+  ]
+}

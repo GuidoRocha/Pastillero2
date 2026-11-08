@@ -1,0 +1,203 @@
+{
+  "slug": "record-gaming-streams",
+  "niche": "streamers",
+  "voice": "am_adam",
+  "accent": [
+    0,
+    200,
+    255
+  ],
+  "hook": "Three gaming streams so massive they rewrote every viewership record.",
+  "lines": [
+    {
+      "text": "Three gaming streams so massive they rewrote every viewership record.",
+      "tts": "Three gaming streams so massive they rewrote every viewership record.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    },
+    {
+      "text": "#3 Ninja & Drake play Fortnite (March 2018): 628K peak viewers.",
+      "tts": "Number three. March twenty eighteen. Drake jumps into Ninja's Fortnite stream. Six hundred twenty-eight thousand people watch at once, a Twitch record for a single channel.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 3,
+        "name": "Ninja & Drake",
+        "shirt": [
+          255,
+          215,
+          0
+        ],
+        "hair": [
+          30,
+          120,
+          255
+        ],
+        "event": "game",
+        "value_text": "628K",
+        "label": "peak viewers, Twitch confirmed"
+      }
+    },
+    {
+      "text": "Old record: 388K. Ninja's normal night: about 70K.",
+      "tts": "The old record was three hundred eighty-eight thousand. Ninja's normal night was around seventy thousand.",
+      "scene": {
+        "type": "bars",
+        "unit": "K viewers",
+        "items": [
+          {
+            "label": "Ninja's usual night",
+            "value": 70
+          },
+          {
+            "label": "Old record",
+            "value": 388
+          },
+          {
+            "label": "Drake night",
+            "value": 628
+          }
+        ]
+      }
+    },
+    {
+      "text": "#2 TheGrefg reveals his Fortnite skin (Jan 2021): 2.4M+ concurrent viewers.",
+      "tts": "Number two. January twenty twenty-one. Spanish streamer TheGrefg reveals his own Fortnite skin. Over two point four million concurrent viewers, a new Twitch all-time record.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 2,
+        "name": "TheGrefg",
+        "shirt": [
+          20,
+          20,
+          20
+        ],
+        "hair": [
+          70,
+          45,
+          30
+        ],
+        "event": "game",
+        "value_text": "2.4M",
+        "label": "peak viewers, skin reveal"
+      }
+    },
+    {
+      "text": "2M+ were waiting before the reveal. Old record: 1.1M.",
+      "tts": "Over two million were already waiting before he showed anything. The old record was one point one million.",
+      "scene": {
+        "type": "text",
+        "big": "2M+ waiting",
+        "small": "tuned in before the reveal; the old record was 1.1M"
+      }
+    },
+    {
+      "text": "#1 Worlds 2024 Final, T1 vs BLG (Nov 2024): 6.94M peak viewers.",
+      "tts": "Number one. November twenty twenty-four. The League of Legends Worlds final, T1 versus Bilibili Gaming. Six point nine four million peak viewers, the most watched esports match ever.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 1,
+        "name": "Worlds 2024 Final",
+        "shirt": [
+          227,
+          18,
+          11
+        ],
+        "hair": [
+          235,
+          235,
+          235
+        ],
+        "event": "trophy",
+        "value_text": "6.94M",
+        "label": "peak viewers (Esports Charts)"
+      }
+    },
+    {
+      "text": "11x the Drake night, six years later. And that excludes China.",
+      "tts": "Eleven times the Drake night, six years later. And that number doesn't even count Chinese platforms.",
+      "scene": {
+        "type": "bars",
+        "unit": "M viewers",
+        "items": [
+          {
+            "label": "Ninja & Drake 2018",
+            "value": 0.63
+          },
+          {
+            "label": "TheGrefg 2021",
+            "value": 2.4
+          },
+          {
+            "label": "Worlds Final 2024",
+            "value": 6.94
+          }
+        ]
+      }
+    },
+    {
+      "text": "Three streams, three eras, every record shattered. Follow for more gaming records.",
+      "tts": "Three streams, three eras, every record shattered. Follow for more gaming records.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    }
+  ],
+  "title": "3 Gaming Streams That Broke the Internet",
+  "description": "Ninja and Drake's Fortnite night, TheGrefg's skin reveal and the Worlds 2024 final: the gaming streams that set viewership records, ranked. Sources: Engadget, GameSpot and TheWrap on the 628K Twitch record (engadget.com/2018-03-15-ninja-drake-twitch.html); Business Insider, Shacknews and Hypebeast on TheGrefg's 2.4M (shacknews.com/article/122155); esports.gg, KitGuru and Dexerto on Worlds 2024's 6.94M peak per Esports Charts (esports.gg/news/league-of-legends/worlds-2024-finals-most-watched-esports-match/).",
+  "hashtags": [
+    "#fortnite",
+    "#leagueoflegends",
+    "#esports",
+    "#twitch",
+    "#ninja"
+  ],
+  "sources": [
+    {
+      "claim": "Ninja's Fortnite stream with Drake (March 15, 2018) peaked at 628K concurrent viewers, confirmed by Twitch; previous record 388K",
+      "url": "https://www.engadget.com/2018-03-15-ninja-drake-twitch.html",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Drake played Fortnite on Twitch and the stream set a new record",
+      "url": "https://www.gamespot.com/articles/drake-played-fortnite-on-twitch-and-the-stream-set/1100-6457422/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Drake on Twitch with Ninja quickly broke viewing record; Ninja usually pulled about 70K",
+      "url": "https://www.thewrap.com/drake-twitch-fortnite-view-record/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "TheGrefg's Fortnite skin reveal (Jan 11, 2021) drew over 2.4M concurrent viewers, a Twitch all-time record; over 2M tuned in before the reveal",
+      "url": "https://www.businessinsider.in/tech/news/over-2-4-million-people-watched-a-spanish-fortnite-streamer-reveal-his-in-game-skin-and-it-smashed-through-twitch-records-for-concurrent-viewers/articleshow/80223784.cms",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "TheGrefg breaks concurrent viewer record with over 2.4M viewers; previous ~1.1M (ELEAGUE)",
+      "url": "https://shacknews.com/article/122155/twitch-streamer-thegrefg-breaks-concurrent-viewer-record-with-over-24-million-viewers?amphtml=1",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "TheGrefg smashes Twitch's all-time viewership record",
+      "url": "https://hypebeast.com/2021/1/thegrefg-fortnite-streamer-new-twitch-all-time-viewership-record-news",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Worlds 2024 final (T1 vs BLG) peaked at 6,941,610 viewers per Esports Charts, most-watched esports match in history; excludes Chinese platforms",
+      "url": "https://esports.gg/news/league-of-legends/worlds-2024-finals-most-watched-esports-match/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "League of Legends Worlds 2024 hits record high with 6.94M peak concurrent viewers",
+      "url": "https://www.kitguru.net/?p=677190",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Worlds 2024 beat LoL's own record for most viewed esports event ever",
+      "url": "https://jamtest.dexerto.com/league-of-legends/worlds-2024-has-beaten-lols-own-record-for-most-viewed-esports-event-ever-2970356",
+      "estado": "CORROBORADO"
+    }
+  ],
+  "descartado": "Cifra de Riot de '50 millones de pico mundial' para Worlds 2024 (incluye China): una sola fuente (Insider Gaming), SIN VERIFICAR, no entra. Evento de Ninja en Las Vegas 2018 (680K segun Forbes, no confirmado por Twitch): no entra."
+}

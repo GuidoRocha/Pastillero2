@@ -1,0 +1,172 @@
+{
+  "slug": "eiffel-tower-summer-myth",
+  "niche": "science",
+  "voice": "am_adam",
+  "accent": [
+    167,
+    139,
+    250
+  ],
+  "hook": "The Eiffel Tower does not grow six inches in summer. It moves.",
+  "lines": [
+    {
+      "text": "The Eiffel Tower does not grow six inches in summer. It moves.",
+      "tts": "The Eiffel Tower does not grow six inches in summer. It moves.",
+      "scene": {
+        "type": "text",
+        "big": "6 INCHES?",
+        "small": "The summer fact everyone gets half wrong"
+      }
+    },
+    {
+      "text": "You've seen the claim: heat expands iron, so the tower gets 15 centimeters taller every summer.",
+      "tts": "You've seen the claim: heat expands iron, so the tower gets fifteen centimeters taller every summer.",
+      "scene": {
+        "type": "counter",
+        "label": "The viral claim: taller by",
+        "from": 0,
+        "to": 15,
+        "unit": "cm",
+        "format": "int"
+      }
+    },
+    {
+      "text": "7,300 tons of iron, 18,038 parts, 2.5 million rivets. And hot iron really does expand.",
+      "tts": "Seven thousand three hundred tons of iron. Eighteen thousand thirty-eight parts. Two and a half million rivets. And hot iron really does expand.",
+      "scene": {
+        "type": "iso",
+        "blocks": 10,
+        "label": "7,300 tons of iron"
+      }
+    },
+    {
+      "text": "So how much taller does it get? The tower's own operator says: a few millimeters.",
+      "tts": "So how much taller does it get? The tower's own operator says: a few millimeters.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "The viral claim",
+          "value": "15 cm taller"
+        },
+        "right": {
+          "label": "Official site",
+          "value": "a few millimeters"
+        }
+      }
+    },
+    {
+      "text": "Here's the part nobody posts. The sun hits only one of the four sides at a time. That side warms up and expands.",
+      "tts": "Here's the part nobody posts. The sun hits only one of the four sides at a time. That side warms up and expands.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Sun warms one side",
+          "That side expands",
+          "Top leans away from the sun"
+        ]
+      }
+    },
+    {
+      "text": "So the top leans away from the sun, and follows it around all day: east, south, west.",
+      "tts": "So the top leans away from the sun, and follows it around all day: east, south, west.",
+      "scene": {
+        "type": "text",
+        "big": "LEANS",
+        "small": "Away from the sun, all day long"
+      }
+    },
+    {
+      "text": "Over 24 hours the tip traces a circle about 15 centimeters across. That's where the number comes from.",
+      "tts": "Over twenty-four hours, the tip traces a circle about fifteen centimeters across. That's where the number comes from.",
+      "scene": {
+        "type": "counter",
+        "label": "Circle traced by the tip",
+        "from": 0,
+        "to": 15,
+        "unit": "cm",
+        "format": "int"
+      }
+    },
+    {
+      "text": "The tower did grow for real: 300 meters in 1889, 330 today. Not from heat. From antennas.",
+      "tts": "The tower did grow for real: three hundred meters in eighteen eighty-nine, three hundred thirty today. Not from heat. From antennas.",
+      "scene": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "1889",
+            "label": "300 m of iron"
+          },
+          {
+            "year": "2000",
+            "label": "324 m, TV antenna"
+          },
+          {
+            "year": "2022",
+            "label": "330 m, radio antenna"
+          }
+        ]
+      }
+    },
+    {
+      "text": "It doesn't stretch six inches. It circles six inches, every single day. Follow for more science stories.",
+      "tts": "It doesn't stretch six inches. It circles six inches, every single day. Follow for more science stories.",
+      "scene": {
+        "type": "text",
+        "big": "15 cm",
+        "small": "A circle, not a stretch · Follow for more science stories"
+      }
+    }
+  ],
+  "title": "The Eiffel Tower does NOT grow 6 inches in summer",
+  "description": "Everyone repeats that the Eiffel Tower gets 15 cm taller in summer. The tower's official site says heat adds only a few millimeters. The 15 cm is something else: the sun warms one side at a time, the top leans away from it, and over 24 hours the tip traces a circle about 15 cm wide. The real growth, 300 m to 330 m, came from antennas.\nSources: toureiffel.paris (official operator), ASCE, Live Science, Designing Buildings Wiki.",
+  "hashtags": [
+    "#science",
+    "#physics",
+    "#eiffeltower",
+    "#paris",
+    "#shorts"
+  ],
+  "sources": [
+    {
+      "claim": "Thermal expansion makes the tower a few millimeters taller; sun hits one of 4 sides, top leans away; over 24 h the tip traces a circle of about 15 cm (6 in) diameter",
+      "url": "https://www.toureiffel.paris/en/news/history-and-culture/why-does-eiffel-tower-change-size",
+      "estado": "CORROBORADO (oficial, operador de la torre)"
+    },
+    {
+      "claim": "Height 300 m (1889), 324 m with TV antenna (2000), 330 m with DAB+ antenna (2022)",
+      "url": "https://www.toureiffel.paris/en/news/history-and-culture/300-330-meters-story-towers-height",
+      "estado": "CORROBORADO (oficial)"
+    },
+    {
+      "claim": "324 m in 2000 and 330 m in 2022 after antennas; metal frame 7,300 metric tons",
+      "url": "https://www.livescience.com/29391-eiffel-tower.html",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "7,300 tonnes of iron, 18,038 parts, about 2.5 million rivets",
+      "url": "https://www.asce.org/about-civil-engineering/history-and-heritage/historic-landmarks/eiffel-tower",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "18,038 different parts, ~2.5 million rivets",
+      "url": "https://www.designingbuildings.co.uk/wiki/Eiffel_Tower",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Afirmación viral: la torre crece hasta 15 cm en verano (se presenta en el guion como el mito a desarmar)",
+      "url": "https://interestingengineering.com/culture/the-eiffel-tower-grow-taller-each-summer",
+      "estado": "CLAIM POPULAR, contradicho por la fuente oficial; entra solo como mito"
+    },
+    {
+      "claim": "Ingenieros medirían una variación estacional de 12 a 15 cm de altura",
+      "url": "https://www.yahoo.com/news/articles/explained-physics-makes-eiffel-tower-150018411.html",
+      "estado": "SIN VERIFICAR (choca con la fuente oficial), NO entra al guion"
+    },
+    {
+      "claim": "Coeficiente de dilatación del hierro forjado ~12 millonésimas por grado",
+      "url": "https://interestingengineering.com/culture/the-eiffel-tower-grow-taller-each-summer",
+      "estado": "SIN VERIFICAR (una sola fuente), NO entra al guion"
+    }
+  ]
+}

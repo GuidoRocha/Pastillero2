@@ -1,0 +1,205 @@
+{
+ "slug": "biggest-gifting-donation-records",
+ "niche": "streamers",
+ "voice": "am_adam",
+ "accent": [
+  46,
+  204,
+  113
+ ],
+ "hook": "Three streams pulled in record money, and one passed ten million.",
+ "lines": [
+  {
+   "text": "Three streams pulled in record money, and one passed ten million.",
+   "tts": "Three streams pulled in record money, and one passed ten million.",
+   "scene": {
+    "type": "streamers_intro"
+   }
+  },
+  {
+   "text": "#3 Kai Cenat — 1,095,265 subs at once, Mafiathon 3 (Sept 2025)",
+   "tts": "Number three. Kai Cenat. September twenty twenty-five. His month-long Mafiathon three ended with one million ninety-five thousand active subscribers.",
+   "scene": {
+    "type": "streamer_item",
+    "rank": 3,
+    "name": "Kai Cenat",
+    "shirt": [
+     240,
+     240,
+     240
+    ],
+    "hair": [
+     20,
+     20,
+     20
+    ],
+    "event": "money",
+    "value_text": "1.1M subs",
+    "label": "Guinness record, Sept 30, 2025"
+   }
+  },
+  {
+   "text": "First Twitch channel ever past 1,000,000 subs — crossed on Sept 28, 2025",
+   "tts": "The first Twitch channel ever past one million subscribers, crossed on September twenty-eighth, with Guinness counting the total two days later.",
+   "scene": {
+    "type": "counter",
+    "label": "active subscribers",
+    "from": 0,
+    "to": 1095265,
+    "unit": "subs",
+    "format": "int"
+   }
+  },
+  {
+   "text": "#2 Neuro-sama — 118,989 subs + 1,000,073 bits in one Hype Train (Dec 2025)",
+   "tts": "Number two. Neuro-sama, the AI VTuber. In December twenty twenty-five her birthday subathon train hit level one hundred twenty: one hundred eighteen thousand subs and a million bits.",
+   "scene": {
+    "type": "streamer_item",
+    "rank": 2,
+    "name": "Neuro-sama",
+    "shirt": [
+     255,
+     140,
+     190
+    ],
+    "hair": [
+     235,
+     235,
+     245
+    ],
+    "event": "money",
+    "value_text": "119K subs",
+    "label": "Hype Train level 120"
+   }
+  },
+  {
+   "text": "Jan 5, 2026: the train hit level 126 — an AI became Twitch's most-subscribed channel",
+   "tts": "Then on January fifth, twenty twenty-six, the train climbed to level one hundred twenty-six, and an AI became the most subscribed channel on all of Twitch.",
+   "scene": {
+    "type": "text",
+    "big": "Level 126",
+    "small": "highest Hype Train ever recorded (Jan 5, 2026)"
+   }
+  },
+  {
+   "text": "#1 Z Event 2022 — €10.18 million for charity in one weekend, a record then",
+   "tts": "Number one. Z Event, France, September twenty twenty-two. A room of streamers raised ten point one eight million euros in about fifty-five hours, a record at the time.",
+   "scene": {
+    "type": "streamer_item",
+    "rank": 1,
+    "name": "Z Event",
+    "shirt": [
+     60,
+     200,
+     120
+    ],
+    "hair": [
+     40,
+     30,
+     30
+    ],
+    "event": "money",
+    "value_text": "€10.18M",
+    "label": "raised, Sept 9-11, 2022"
+   }
+  },
+  {
+   "text": "Topped 2021's €10.06M — fans voted which environmental groups got the money",
+   "tts": "It topped twenty twenty-one's ten point zero six million, and fans voted which environmental groups got the money.",
+   "scene": {
+    "type": "compare",
+    "left": {
+     "label": "Z Event 2021",
+     "value": "€10.06M"
+    },
+    "right": {
+     "label": "Z Event 2022",
+     "value": "€10.18M"
+    }
+   }
+  },
+  {
+   "text": "A million subs, an AI, and ten million euros: generosity is the record. Follow for more creator records.",
+   "tts": "A million subs, an AI, and ten million euros: generosity is the record. Follow for more creator records.",
+   "scene": {
+    "type": "streamers_intro"
+   }
+  }
+ ],
+ "title": "3 Biggest Money Moments in Streaming",
+ "description": "The Twitch subscriber record, the biggest Hype Train ever recorded and the charity weekend that raised more than 10 million euros in 2022 (later Z Event editions have raised more; the figure here is the 2022 total). Time windows are stated for each: one month-long subathon, one Hype Train, one weekend (about 55 hours).\n\nSources:\n- Guinness World Records, most subscribers on a Twitch channel (1,095,265, Sept 30, 2025): https://www.guinnessworldrecords.com/world-records/779754-most-subscribers-on-a-twitch-channel\n- Streams Charts on Kai Cenat's sub record: https://streamscharts.com/news/kai-cenat-breaks-twitch-subscribers-record\n- Net Influencer on crossing 1M subs on Sept 28, 2025: https://www.netinfluencer.com/kai-cenat-becomes-first-twitch-streamer-to-reach-1m-subscribers/\n- Tubefilter (Jan 5, 2026) on Neuro-sama's record trains and most-subscribed status: https://tubefilter.com/2026/01/05/neuro-sama-vedal987-most-subscribed-hype-train-record\n- FinalBoss on Neuro-sama's level 120 train (Dec 2025): https://finalboss.io/ai-vtuber-neuro-sama-just-obliterated-her-own\n- Les Gens d'Internet (Jan 6, 2026) on the level 126 train: https://gensdinternet.fr/2026/01/06/cette-streameuse-creee-via-lintelligence-artificielle-a-battu-un-record-sur-twitch/\n- Wikipedia, ZEvent (totals by year): https://en.wikipedia.org/wiki/ZEvent\n- Sportskeeda on Z Event 2022's 10M record: https://www.sportskeeda.com/esports/news-what-z-event-french-charity-project-breaks-record-raising-10-million\n- The Connexion on Z Event's record total: https://connexionfrance.com/article/French-news/French-gaming-event-raises-record-10million-for-Action-Against-Hunger\n- Mein-MMO on 10M euros in about 50-55 hours: https://mein-mmo.de/en/twitch-streamer-breaks-record-raises-10-million-e-in-50-hours-for-a-good-cause,742919",
+ "hashtags": [
+  "#twitch",
+  "#hypetrain",
+  "#neurosama",
+  "#zevent",
+  "#kaicenat"
+ ],
+ "sources": [
+  {
+   "claim": "Pirate Software Hype Train level 106 (Apr 1, 2024) — DESCARTADO: el récord tuvo acusaciones de haber sido coordinado con un moderador (polémica), se reemplazó por AGDQ 2022",
+   "url": "https://www.sportskeeda.com/us/streamers/news-pirate-software-responds-allegations-faked-viral-twitch-subscribers-hype-train-record",
+   "estado": "DESCARTADO por polemica"
+  },
+  {
+   "claim": "Kai Cenat 1,095,265 subscribers on Sept 30, 2025, first channel past 1M (official Guinness)",
+   "url": "https://www.guinnessworldrecords.com/world-records/779754-most-subscribers-on-a-twitch-channel",
+   "estado": "CORROBORADO (fuente oficial)"
+  },
+  {
+   "claim": "Kai Cenat crossed 1M subs on Sept 28, 2025, day 27 of Mafiathon 3 (began Sept 1)",
+   "url": "https://www.netinfluencer.com/kai-cenat-becomes-first-twitch-streamer-to-reach-1m-subscribers/",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Kai Cenat sub record during Mafiathon 3 (second source)",
+   "url": "https://streamscharts.com/news/kai-cenat-breaks-twitch-subscribers-record",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "AGDQ 2022 ($3.4M) considerado como #3 pero descartado: ya es item del guion biggest-charity-streams",
+   "url": "https://www.engadget.com/awesome-games-done-quick-2022-charity-record-212418233.html",
+   "estado": "CORROBORADO pero duplicado: no entra"
+  },
+  {
+   "claim": "Neuro-sama Hype Train level 120 during third-birthday subathon (Dec 2025): 118,989 subs, 1,000,073 Bits",
+   "url": "https://tubefilter.com/2026/01/05/neuro-sama-vedal987-most-subscribed-hype-train-record",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Neuro-sama level 120 record, Dec 2025 (second source)",
+   "url": "https://finalboss.io/ai-vtuber-neuro-sama-just-obliterated-her-own",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Vedal987 (Neuro-sama) hit 162,000 active subs and became most-subscribed channel",
+   "url": "https://spilled.gg/vedal987-twitch-subscriptions-subathon-channel",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Z Event 2022 (Sept 9-11) raised 10,182,126 euros; 2021 edition 10,064,480 euros; 2022 funds to environmental groups chosen by vote",
+   "url": "https://en.wikipedia.org/wiki/ZEvent",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Z Event 2022 broke the event's record passing 10 million euros (record at the time; later editions raised more)",
+   "url": "https://www.sportskeeda.com/esports/news-what-z-event-french-charity-project-breaks-record-raising-10-million",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "10 million euros reached in roughly 50-55 hours",
+   "url": "https://mein-mmo.de/en/twitch-streamer-breaks-record-raises-10-million-e-in-50-hours-for-a-good-cause,742919",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Z Event record total (third source)",
+   "url": "https://connexionfrance.com/article/French-news/French-gaming-event-raises-record-10million-for-Action-Against-Hunger",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Jan 5, 2026: Hype Train level 126, new all-time high; Vedal987/Neuro-sama most-subscribed channel on Twitch",
+   "url": "https://gensdinternet.fr/2026/01/06/cette-streameuse-creee-via-lintelligence-artificielle-a-battu-un-record-sur-twitch/",
+   "estado": "CORROBORADO (Tubefilter 05/01/2026 + Gens d'Internet 06/01/2026)"
+  }
+ ]
+}

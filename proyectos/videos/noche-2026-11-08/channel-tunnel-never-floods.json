@@ -1,0 +1,180 @@
+{
+  "slug": "channel-tunnel-never-floods",
+  "niche": "engineering",
+  "voice": "af_bella",
+  "accent": [
+    0,
+    168,
+    232
+  ],
+  "hook": "A train tunnel sits under the sea and never floods. Here's why.",
+  "lines": [
+    {
+      "text": "A train tunnel sits under the sea and never floods. Here's why.",
+      "tts": "A train tunnel sits under the sea and never floods. Here's why.",
+      "scene": {
+        "type": "text",
+        "big": "40 m",
+        "small": "of rock between the trains and the English Channel"
+      }
+    },
+    {
+      "text": "50 km of tunnel. 38 km of it under open water.",
+      "tts": "Fifty kilometers of tunnel. Thirty-eight of them run under open water.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Total length",
+          "value": "50 km"
+        },
+        "right": {
+          "label": "Under the sea",
+          "value": "38 km"
+        }
+      }
+    },
+    {
+      "text": "The secret isn't steel. It's a rock layer called chalk marl.",
+      "tts": "The secret is not steel. It's a layer of rock called chalk marl.",
+      "scene": {
+        "type": "text",
+        "big": "Chalk marl",
+        "small": "soft to dig, nearly waterproof"
+      }
+    },
+    {
+      "text": "The boring machines stayed inside that layer, about 40 m below the seabed.",
+      "tts": "Engineers steered the boring machines to stay inside that layer, about forty meters below the seabed.",
+      "scene": {
+        "type": "counter",
+        "label": "Depth below the seabed",
+        "from": 0,
+        "to": 40,
+        "unit": "m",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Chalk marl cuts easily but lets almost no water through.",
+      "tts": "Chalk marl cuts easily, but it lets almost no water through. The sea stays above you.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Seawater",
+          "Seabed",
+          "40 m of chalk marl",
+          "Tunnel"
+        ]
+      }
+    },
+    {
+      "text": "Three tunnels: two for trains, one service tunnel in the middle.",
+      "tts": "There are three tunnels: two for trains, and a smaller service tunnel in the middle for air and access.",
+      "scene": {
+        "type": "bars",
+        "unit": "m wide",
+        "items": [
+          {
+            "label": "Rail tunnel",
+            "value": 7.6
+          },
+          {
+            "label": "Service tunnel",
+            "value": 4.8
+          },
+          {
+            "label": "Rail tunnel",
+            "value": 7.6
+          }
+        ]
+      }
+    },
+    {
+      "text": "Some water still seeps in: groundwater mixed with seawater.",
+      "tts": "Some water still seeps in through cracks: groundwater mixed with seawater.",
+      "scene": {
+        "type": "text",
+        "big": "Seepage",
+        "small": "groundwater + seawater through tiny cracks"
+      }
+    },
+    {
+      "text": "It runs to 6 drainage stations. Pumps push it back to the coast, 24/7.",
+      "tts": "It runs to six drainage stations, where pumps push it back to the coast, around the clock.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Seepage",
+          "Drains",
+          "6 pump stations",
+          "Pipe to the coast",
+          "Back to the sea"
+        ]
+      }
+    },
+    {
+      "text": "The water is checked constantly, because salt would eat the pumps.",
+      "tts": "The water is checked constantly, because salt would eat the pumps.",
+      "scene": {
+        "type": "text",
+        "big": "24/7",
+        "small": "water monitored to protect the pumps from corrosion"
+      }
+    },
+    {
+      "text": "No steel shell holds back the sea. The rock does. Pumps handle the rest.",
+      "tts": "No steel shell holds back the sea. The rock does, and the pumps handle the rest. Follow for more engineering secrets.",
+      "scene": {
+        "type": "text",
+        "big": "Rock + pumps",
+        "small": "Follow for more engineering secrets"
+      }
+    }
+  ],
+  "title": "Why the Channel Tunnel Never Floods (40 m Under the Sea)",
+  "description": "The Channel Tunnel runs 38 km under open water, about 40 m below the seabed, inside a layer of chalk marl that lets almost no water through. What does seep in is collected at drainage stations and pumped back to the coast around the clock.\nSources: Getlink (Channel Tunnel facts), Institution of Civil Engineers, Eurotunnel/LeShuttle tunnel facts, Bouygues Construction, Process Engineering (Eurotunnel water monitoring).",
+  "hashtags": [
+    "#ChannelTunnel",
+    "#Engineering",
+    "#Tunnel",
+    "#HowItWorks",
+    "#Shorts"
+  ],
+  "sources": [
+    {
+      "claim": "Total length about 50.45 km; undersea section 37.9 km, the longest undersea stretch of any tunnel",
+      "url": "https://www.getlinkgroup.com/uk/the-channel-tunnel/ ; https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/the-channel-tunnel ; https://www.discoveryuk.com/?p=23587015",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Tunnels run on average about 40 m below the seabed",
+      "url": "https://www.leshuttle.com/uk/build/the-channel-tunnel-interesting-facts/ ; https://processengineering.co.uk/article/1298669/eurotunnel-monitors-water-40m-under-the-seabed",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Route follows the chalk marl layer, chosen for strength, low permeability and ease of excavation",
+      "url": "https://www.dlubal.com/en/news-and-events/news/blog/000202 ; https://ice.org.uk/what-is-civil-engineering/infrastructure-projects/the-channel-tunnel ; https://www.leshuttle.com/uk/build/the-channel-tunnel-interesting-facts/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Three tunnels: two rail tunnels 7.6 m in diameter and a central service tunnel 4.8 m in diameter",
+      "url": "https://www.bouygues-construction.com/en/achievements/channel-tunnel ; https://www.getlinkgroup.com/uk/the-channel-tunnel/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Water (groundwater mixed with seawater) is collected at six drainage/pumping stations and pumped to the coast; it is continuously monitored to protect pumps and pipes from corrosion",
+      "url": "https://processengineering.co.uk/article/1298669/eurotunnel-monitors-water-40m-under-the-seabed ; https://fr.slideshare.net/junaidawally/3-tunnels-tunnel-sous-la-manche-c",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Lowest point of the tunnel (75 m below sea level vs 75 m below seabed / 115 m below sea level): sources conflict",
+      "url": "https://www.leshuttle.com/uk/build/the-channel-tunnel-interesting-facts/ ; https://www.citizendailypost.com/faq/how-deep-is-the-eurotunnel-under-the-sea/",
+      "estado": "SIN VERIFICAR (no entra al guion)"
+    },
+    {
+      "claim": "UK-side pumping stations with four 3.3 kV pumps of 1,000 m3/h each",
+      "url": "https://www.leshuttle.com/uk/travelling-with-us/safety-and-security/",
+      "estado": "SIN VERIFICAR (una sola fuente, no entra al guion)"
+    }
+  ]
+}

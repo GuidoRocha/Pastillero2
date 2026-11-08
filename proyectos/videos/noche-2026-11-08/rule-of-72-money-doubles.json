@@ -1,0 +1,174 @@
+{
+  "slug": "rule-of-72-money-doubles",
+  "niche": "business",
+  "voice": "am_adam",
+  "accent": [
+    46,
+    204,
+    113
+  ],
+  "hook": "One number tells you when your money doubles. It's seventy-two.",
+  "lines": [
+    {
+      "text": "One number tells you when your money doubles. It's 72.",
+      "tts": "One number tells you when your money doubles. It's seventy-two.",
+      "scene": {
+        "type": "text",
+        "big": "72",
+        "small": "the number that tells you when money doubles"
+      }
+    },
+    {
+      "text": "72 ÷ your yearly return = roughly the years it takes to double.",
+      "tts": "Take seventy-two. Divide it by your yearly return. That's roughly how many years it takes to double.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "72",
+          "÷ yearly return %",
+          "= years to double"
+        ]
+      }
+    },
+    {
+      "text": "Example: 8% a year. 72 ÷ 8 = 9. Your money doubles in about 9 years.",
+      "tts": "Example: eight percent a year. Seventy-two divided by eight is nine. Your money doubles in about nine years.",
+      "scene": {
+        "type": "counter",
+        "label": "Years to double at 8%",
+        "from": 0,
+        "to": 9,
+        "unit": "years",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Start with $1,000. Year 9: $2,000. Year 18: $4,000. Year 27: $8,000.",
+      "tts": "Start with one thousand dollars. Year nine: two thousand. Year eighteen: four thousand. Year twenty-seven: eight thousand.",
+      "scene": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "Year 0",
+            "label": "$1,000"
+          },
+          {
+            "year": "Year 9",
+            "label": "$2,000"
+          },
+          {
+            "year": "Year 18",
+            "label": "$4,000"
+          },
+          {
+            "year": "Year 27",
+            "label": "$8,000"
+          }
+        ]
+      }
+    },
+    {
+      "text": "At 6%, doubling takes 12 years. At 3%, 24 years.",
+      "tts": "At six percent, doubling takes twelve years. At three percent, twenty-four.",
+      "scene": {
+        "type": "bars",
+        "unit": "years to double",
+        "items": [
+          {
+            "label": "8% a year",
+            "value": 9
+          },
+          {
+            "label": "6% a year",
+            "value": 12
+          },
+          {
+            "label": "3% a year",
+            "value": 24
+          }
+        ]
+      }
+    },
+    {
+      "text": "Exact formula at 8%: 9.006 years. The rule says 9. Off by about two days.",
+      "tts": "How close is it? The exact formula gives nine point zero zero six years at eight percent. The rule says nine. Off by about two days.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Rule of 72",
+          "value": "9 years"
+        },
+        "right": {
+          "label": "Exact formula",
+          "value": "9.006 years"
+        }
+      }
+    },
+    {
+      "text": "It works best between 5% and 10%. Far outside that range, it drifts.",
+      "tts": "It works best between five and ten percent. Far outside that range, it drifts.",
+      "scene": {
+        "type": "text",
+        "big": "5–10%",
+        "small": "where the rule is most accurate"
+      }
+    },
+    {
+      "text": "Flip it: a cost rising 4% a year doubles in 18 years.",
+      "tts": "Flip it around: a cost that rises four percent a year doubles in eighteen years.",
+      "scene": {
+        "type": "counter",
+        "label": "Years for a cost to double at 4%",
+        "from": 0,
+        "to": 18,
+        "unit": "years",
+        "format": "int"
+      }
+    },
+    {
+      "text": "72: the fastest math for money that grows. Education, not advice.",
+      "tts": "Seventy-two: the fastest math for money that grows. Education, not advice. Follow for more money math.",
+      "scene": {
+        "type": "text",
+        "big": "72 ÷ rate",
+        "small": "Education, not advice. Follow for more money math."
+      }
+    }
+  ],
+  "title": "The Rule of 72: When Your Money Doubles, in One Division",
+  "description": "Divide 72 by a yearly return and you get roughly how many years it takes money to double: 9 years at 8%, 12 at 6%, 24 at 3%. The exact formula gives 9.006 years at 8%, so the shortcut is off by about two days. Education, not advice.\nSources: Investor.gov (SEC) glossary, Bankrate, Corporate Finance Institute, Kiplinger, Investing.com Academy.",
+  "hashtags": [
+    "#RuleOf72",
+    "#CompoundInterest",
+    "#MoneyMath",
+    "#FinancialLiteracy",
+    "#Shorts"
+  ],
+  "sources": [
+    {
+      "claim": "Rule of 72: years to double = 72 / annual rate of return; a rule of thumb for compound growth",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/rule-72 ; https://www.bankrate.com/investing/what-is-the-rule-of-72/ ; https://corporatefinanceinstitute.com/resources/wealth-management/rule-of-72-double-investment/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "At 8% the rule gives 9 years; exact doubling time is 9.006 years (ln 2 / ln 1.08)",
+      "url": "https://daytrading.com/rule-of-72 ; https://www.bankrate.com/investing/what-is-the-rule-of-72/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "At 6% the rule gives 12 years; exact is about 11.9 years",
+      "url": "https://www.investing.com/academy/analysis/rule-of-72 ; https://daytrading.com/rule-of-72",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "The rule is most accurate in roughly the 5% to 10% range; error grows at very low or very high rates",
+      "url": "https://www.bankrate.com/investing/what-is-the-rule-of-72/ ; https://kiplinger.com/investing/what-is-the-rule-of-72",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "At 3% it gives 24 years; at 4% it gives 18 years (direct arithmetic from the rule)",
+      "url": "https://www.investor.gov/introduction-investing/investing-basics/glossary/rule-72",
+      "estado": "CORROBORADO (aritmetica de la regla)"
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "slug": "how-the-netherlands-stays-dry",
+  "niche": "engineering",
+  "voice": "af_heart",
+  "accent": [
+    255,
+    122,
+    0
+  ],
+  "hook": "Twenty-six percent of the Netherlands sits below the sea, and stays dry.",
+  "lines": [
+    {
+      "text": "Twenty-six percent of the Netherlands sits below the sea, and stays dry.",
+      "tts": "Twenty-six percent of the Netherlands sits below the sea. And stays dry.",
+      "scene": {
+        "type": "text",
+        "big": "26%",
+        "small": "of the Netherlands lies below sea level"
+      }
+    },
+    {
+      "text": "59% of the country can flood. 26% is lower than the North Sea itself.",
+      "tts": "Fifty-nine percent of the country can flood. Twenty-six percent is lower than the North Sea itself.",
+      "scene": {
+        "type": "bars",
+        "unit": "% of land",
+        "items": [
+          {
+            "label": "Can flood",
+            "value": 59
+          },
+          {
+            "label": "Below sea level",
+            "value": 26
+          }
+        ]
+      }
+    },
+    {
+      "text": "January 31, 1953. A storm surge broke the dikes in the southwest. 1,836 people died.",
+      "tts": "January thirty-first, nineteen fifty-three. A storm surge broke the dikes in the southwest. One thousand eight hundred thirty-six people died.",
+      "scene": {
+        "type": "text",
+        "big": "1953",
+        "small": "1,836 lives lost in one night"
+      }
+    },
+    {
+      "text": "The answer was the Delta Works: 13 dams, sluices and storm barriers. The last one was finished in 1997.",
+      "tts": "The answer was the Delta Works: thirteen dams, sluices and storm barriers. The last one was finished in nineteen ninety-seven.",
+      "scene": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "1953",
+            "label": "Flood: 1,836 dead"
+          },
+          {
+            "year": "1997",
+            "label": "Maeslant barrier, the last of 13"
+          },
+          {
+            "year": "Now",
+            "label": "Test-closed every autumn"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Rivers still need the sea, and ships need Rotterdam, Europe's biggest port. So the big barriers stay open and shut only for a storm.",
+      "tts": "Rivers still need the sea, and ships need Rotterdam, Europe's biggest port. So the big barriers stay open, and shut only for a storm.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Storm forecast",
+          "Water rises",
+          "Gates close",
+          "Storm passes",
+          "Gates reopen"
+        ]
+      }
+    },
+    {
+      "text": "The Maeslant barrier guards Rotterdam with two steel gates, 210 meters each. Stand one on end: as tall as the Eiffel Tower.",
+      "tts": "The Maeslant barrier guards Rotterdam with two steel gates, two hundred ten meters each. Stand one on end: as tall as the Eiffel Tower.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "One Maeslant gate",
+          "value": "210 m long"
+        },
+        "right": {
+          "label": "Stood on end",
+          "value": "Eiffel Tower tall"
+        }
+      }
+    },
+    {
+      "text": "Each arm weighs about 6,800 tons. Nobody pushes a button: a computer reads water levels and forecasts and closes it alone.",
+      "tts": "Each arm weighs about six thousand eight hundred tons. Nobody pushes a button: a computer reads water levels and forecasts, and closes it alone.",
+      "scene": {
+        "type": "counter",
+        "label": "Weight of one gate arm",
+        "from": 0,
+        "to": 6800,
+        "unit": "tons",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Once every autumn they close it anyway, just to prove it still works.",
+      "tts": "Once every autumn, they close it anyway. Just to prove it still works.",
+      "scene": {
+        "type": "stack",
+        "count": 13,
+        "label": "13 Delta Works, still standing guard"
+      }
+    },
+    {
+      "text": "A quarter of the country sits below the sea. Engineering keeps it dry. Follow for more engineering stories.",
+      "tts": "A quarter of the country sits below the sea. Engineering keeps it dry. Follow for more engineering stories.",
+      "scene": {
+        "type": "text",
+        "big": "DRY",
+        "small": "Follow for more engineering stories"
+      }
+    }
+  ],
+  "title": "26% of the Netherlands is below the sea. Here's why it's dry",
+  "description": "A quarter of the Netherlands lies below sea level and 59% of it can flood. After the 1953 storm surge killed 1,836 people, the Dutch built the Delta Works: 13 dams, sluices and storm barriers, finished in 1997 with the computer-controlled Maeslant barrier that protects Rotterdam.\nSources: PBL Netherlands Environmental Assessment Agency, Canon van Nederland, Institution of Civil Engineers, Watersnoodmuseum, DutchNews, Wikipedia (Maeslantkering).",
+  "hashtags": [
+    "#engineering",
+    "#netherlands",
+    "#climate",
+    "#infrastructure",
+    "#shorts"
+  ],
+  "sources": [
+    {
+      "claim": "59% of Dutch land is flood-prone, including 26% below sea level",
+      "url": "https://themasites.pbl.nl/o/flood-risks/",
+      "estado": "CORROBORADO (oficial, agencia PBL)"
+    },
+    {
+      "claim": "1953 flood: 1,836 deaths after dikes in the southwest gave way",
+      "url": "https://www.canonvannederland.nl/en/watersnood",
+      "estado": "CORROBORADO (oficial, Canon van Nederland)"
+    },
+    {
+      "claim": "Delta Works: 13 projects, officially completed 1997; 1953 flood ~1,835 deaths",
+      "url": "https://www.ice.org.uk/what-is-civil-engineering/what-do-civil-engineers-do/delta-works",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Delta Works completed 1997 after the 1953 flood",
+      "url": "https://www.britannica.com/video/22025/Flood-control-Netherlands",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Maeslantkering: two 210 m gates, built 1991-1997, closes automatically by computer on water level and forecast, about 6,800 tonnes per arm, annual test closure",
+      "url": "https://en.wikipedia.org/wiki/Maeslantkering",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Maeslant barrier: computer decides closure without human interaction; completed 1997",
+      "url": "https://watersnoodmuseum.nl/en/water-knowledge/learn-about-water-safety/articles/maeslant-barrier",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Arms as high as the Eiffel Tower when upright, ~6,800 tonnes each",
+      "url": "https://johnenglander.net/?p=224",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Maeslant barrier passes its annual test closure (2023)",
+      "url": "https://www.dutchnews.nl/2023/09/rotterdams-massive-storm-surge-barrier-passes-its-annual-test",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Rotterdam, Europe's largest port, protected by the gates",
+      "url": "https://gizmodo.com/these-gargantuan-gates-keep-europes-largest-port-from-d-1450873029",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Oosterscheldekering mide 9 km con 62 compuertas (ICE dice casi 8 km)",
+      "url": "https://amusingplanet.com/2014/04/the-netherlands-impressive-storm-surge.html",
+      "estado": "SIN VERIFICAR (fuentes chocan), NO entra al guion"
+    },
+    {
+      "claim": "La barrera tarda 30 minutos en cerrar; el comité Delta se nombró 20 días después de la inundación",
+      "url": "https://www.iamexpat.nl/read-and-discuss/expat-page/articles/today-dutch-history-1953-north-sea-flooding-disaster",
+      "estado": "SIN VERIFICAR (una sola fuente), NO entra al guion"
+    }
+  ]
+}

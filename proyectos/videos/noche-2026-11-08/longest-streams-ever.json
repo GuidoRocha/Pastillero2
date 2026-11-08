@@ -1,0 +1,64 @@
+{
+  "slug": "longest-streams-ever",
+  "niche": "streamers",
+  "voice": "am_michael",
+  "accent": [255, 99, 71],
+  "hook": "Three streamers stayed live so long the record became years.",
+  "lines": [
+    {
+      "text": "Three streamers stayed live so long the record became years.",
+      "tts": "Three streamers stayed live so long the record became years.",
+      "scene": {"type": "streamers_intro"}
+    },
+    {
+      "text": "#3 LosPollosTV — 195 hours straight, April 2020",
+      "tts": "Number three. LosPollosTV. April twenty twenty. He streamed one hundred ninety-five hours straight, more than eight days.",
+      "scene": {"type": "streamer_item", "rank": 3, "name": "LosPollosTV", "shirt": [230, 60, 60], "hair": [40, 30, 30], "event": "clock", "value_text": "195 hrs", "label": "non-stop stream"}
+    },
+    {
+      "text": "Family on nap duty. A world record then — topped weeks later.",
+      "tts": "His family stood by so he could nap. A world record at the time, topped just weeks later.",
+      "scene": {"type": "counter", "label": "hours live", "from": 0, "to": 195, "unit": "hours", "format": "int"}
+    },
+    {
+      "text": "#2 Ludwig — 31 days live, March to April 2021",
+      "tts": "Number two. Ludwig. March twenty twenty-one. Every new sub added time to the clock, and the stream ran thirty-one days.",
+      "scene": {"type": "streamer_item", "rank": 2, "name": "Ludwig", "shirt": [60, 120, 230], "hair": [220, 180, 90], "event": "clock", "value_text": "31 days", "label": "subathon"}
+    },
+    {
+      "text": "283,066 subs — the most on Twitch at the time",
+      "tts": "He slept on camera and ended with two hundred eighty-three thousand subs, the most on Twitch at the time.",
+      "scene": {"type": "counter", "label": "subscribers", "from": 0, "to": 283066, "unit": "subs", "format": "int"}
+    },
+    {
+      "text": "#1 Emilycc — live since November 2021",
+      "tts": "Number one. Emilycc. Her subathon started in November twenty twenty-one, and it never stopped.",
+      "scene": {"type": "streamer_item", "rank": 1, "name": "Emilycc", "shirt": [150, 60, 200], "hair": [120, 60, 30], "event": "clock", "value_text": "4 years", "label": "uncapped subathon"}
+    },
+    {
+      "text": "1,450+ days by Nov 2025 — sleep, showers, all on stream",
+      "tts": "By November twenty twenty-five she had passed one thousand four hundred fifty days, sleeping and showering on stream, and said she is not stopping.",
+      "scene": {"type": "counter", "label": "days live", "from": 0, "to": 1453, "unit": "days", "format": "int"}
+    },
+    {
+      "text": "A long night became four years live. Follow for more streaming records.",
+      "tts": "That is how a long night became four years live. Follow for more streaming records.",
+      "scene": {"type": "streamers_intro"}
+    }
+  ],
+  "title": "3 Longest Streams Ever Recorded",
+  "description": "From a 195-hour marathon to a subathon that has run for more than four years: the three longest live streams on record. Day counts are as reported in late 2025.\n\nSources:\n- UPI (Apr 7, 2020): https://www.upi.com/amp/Odd_News/2020/04/07/Twitch-streamer-breaks-Guinness-record-with-195-hour-marathon/3741586278460/\n- Dexerto FR on LosPollosTV: https://www.dexerto.fr/divertissement/un-streamer-twitch-a-battu-lepuisant-record-du-monde-du-plus-long-live-1258170/\n- Tubefilter (Apr 30, 2020) on the record being topped: https://www.tubefilter.com/2020/04/30/longest-twitch-stream-world-record-callmecypher/amp/\n- Inven Global on Ludwig's subathon: https://www.invenglobal.com/articles/13799/breaking-down-ludwigs-historic-subathon-livestream-by-the-numbers\n- Gfinity on Ludwig's 31 days / 283k subs: https://www.gfinityesports.com/gaming-news/ludwigs-record-breaking-twitch-stream-31-days-282000-subs/\n- Dexerto (Nov 2025) on Emilycc's 1,453 days: https://dexerto.com/twitch/twitch-streamer-with-longest-subathon-ever-hits-20000-subs-after-kai-cenat-shoutout-3000267\n- Sportskeeda on Emilycc's November 2021 start: https://www.sportskeeda.com/esports/who-emilycc-twitch-streamer-becomes-first-content-creator-host-year-long-subathon\n- Tubefilter (Nov 2024) on Emilycc: https://www.tubefilter.com/2024/11/27/kai-cenat-emilycc-twitch-longest-stream-subathon/",
+  "hashtags": ["#twitch", "#subathon", "#streamer", "#worldrecord", "#ludwig"],
+  "sources": [
+    {"claim": "LosPollosTV streamed 195h 36m 17s, ending April 7, 2020; family helped with naps; record at the time", "url": "https://www.upi.com/amp/Odd_News/2020/04/07/Twitch-streamer-breaks-Guinness-record-with-195-hour-marathon/3741586278460/", "estado": "CORROBORADO"},
+    {"claim": "LosPollosTV 195-hour record (second source)", "url": "https://www.dexerto.fr/divertissement/un-streamer-twitch-a-battu-lepuisant-record-du-monde-du-plus-long-live-1258170/", "estado": "CORROBORADO"},
+    {"claim": "Record topped weeks later (CallMeCypher 200h18m, Apr 2020; Reecesy 200h30m, May 2020)", "url": "https://www.tubefilter.com/2020/04/30/longest-twitch-stream-world-record-callmecypher/amp/", "estado": "CORROBORADO"},
+    {"claim": "Reecesy 200h30m28s, May 11, 2020", "url": "https://upcomer.com/twitch-streamer-reecesy-scores-world-record-for-longest-broadcast", "estado": "CORROBORADO"},
+    {"claim": "Ludwig subathon March 14 - April 13, 2021, 31 days, 283,066 subs, passed Ninja's 269,154", "url": "https://www.invenglobal.com/articles/13799/breaking-down-ludwigs-historic-subathon-livestream-by-the-numbers", "estado": "CORROBORADO"},
+    {"claim": "Ludwig 31 days / 282k+ subs (second source)", "url": "https://www.gfinityesports.com/gaming-news/ludwigs-record-breaking-twitch-stream-31-days-282000-subs/", "estado": "CORROBORADO"},
+    {"claim": "Emilycc subathon started November 2021", "url": "https://www.sportskeeda.com/esports/who-emilycc-twitch-streamer-becomes-first-content-creator-host-year-long-subathon", "estado": "CORROBORADO"},
+    {"claim": "Emilycc at 1,453 days as of Nov 7, 2025; longest subathon ever; says she will keep going past four years", "url": "https://dexerto.com/twitch/twitch-streamer-with-longest-subathon-ever-hits-20000-subs-after-kai-cenat-shoutout-3000267", "estado": "CORROBORADO"},
+    {"claim": "Emilycc 1,100+ days live, sleeping and showering on stream (Nov 2024)", "url": "https://www.uniladtech.com/streaming/streamer-live-twitch-1104-days-sleeping-showering-366790-20241120", "estado": "CORROBORADO"},
+    {"claim": "Emilycc longest subathon (third source, Nov 2024)", "url": "https://www.tubefilter.com/2024/11/27/kai-cenat-emilycc-twitch-longest-stream-subathon/", "estado": "CORROBORADO"}
+  ]
+}

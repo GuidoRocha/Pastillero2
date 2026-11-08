@@ -1,0 +1,201 @@
+{
+  "slug": "record-irl-streams",
+  "niche": "streamers",
+  "voice": "af_bella",
+  "accent": [
+    145,
+    70,
+    255
+  ],
+  "hook": "One streamer filled a stadium and beat every record on Twitch.",
+  "lines": [
+    {
+      "text": "One streamer filled a stadium and beat every record on Twitch.",
+      "tts": "One streamer filled a stadium and beat every record on Twitch.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    },
+    {
+      "text": "#3 Kai Cenat, Mafiathon 3 (Sept 2025): first Twitch channel past 1M subs.",
+      "tts": "Number three. Kai Cenat's Mafiathon three. Thirty days live, September twenty twenty-five. On day twenty-seven he became the first Twitch channel ever to pass one million subscribers.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 3,
+        "name": "Kai Cenat",
+        "shirt": [
+          230,
+          40,
+          40
+        ],
+        "hair": [
+          20,
+          20,
+          20
+        ],
+        "event": "trophy",
+        "value_text": "1M",
+        "label": "Twitch subscribers, first ever"
+      }
+    },
+    {
+      "text": "Final count: 1,095,265 subs (Guinness). His old record: 728K.",
+      "tts": "Final count: one million ninety-five thousand, a Guinness World Record. His own previous record was seven hundred twenty-eight thousand.",
+      "scene": {
+        "type": "counter",
+        "label": "Kai Cenat Twitch subscribers",
+        "from": 0.7,
+        "to": 1.1,
+        "unit": "M",
+        "format": "float1"
+      }
+    },
+    {
+      "text": "#2 IShowSpeed, Southeast Asia tour (2024): 1M+ live viewers in Indonesia.",
+      "tts": "Number two. IShowSpeed's Southeast Asia tour, twenty twenty-four. In Indonesia, over one million people watched him live at the same time, his personal record.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 2,
+        "name": "IShowSpeed",
+        "shirt": [
+          255,
+          255,
+          255
+        ],
+        "hair": [
+          35,
+          22,
+          15
+        ],
+        "event": "crowd",
+        "value_text": "1M+",
+        "label": "peak live viewers, Indonesia"
+      }
+    },
+    {
+      "text": "His 2025 China tour pushed him past 37M YouTube subscribers.",
+      "tts": "Then his twenty twenty-five China tour pushed him past thirty-seven million YouTube subscribers.",
+      "scene": {
+        "type": "counter",
+        "label": "IShowSpeed YouTube subscribers, China tour 2025",
+        "from": 36,
+        "to": 37,
+        "unit": "M",
+        "format": "int"
+      }
+    },
+    {
+      "text": "#1 Ibai Llanos, La Velada del Año V (July 2025, Seville): 9.3M peak viewers (Streams Charts).",
+      "tts": "Number one. Ibai Llanos and La Velada del Año five. July twenty twenty-five, La Cartuja stadium in Seville. Streams Charts counted nine point three million people watching one channel at once.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 1,
+        "name": "Ibai Llanos",
+        "shirt": [
+          25,
+          25,
+          25
+        ],
+        "hair": [
+          120,
+          80,
+          50
+        ],
+        "event": "viewers",
+        "value_text": "9.3M",
+        "label": "peak viewers on one channel (Streams Charts)"
+      }
+    },
+    {
+      "text": "Twitch as a whole peaked above 14M that night. The record he beat was his own: 3.8M.",
+      "tts": "Twitch as a whole peaked above fourteen million that night. The record he beat was his own: three point eight million, from the year before.",
+      "scene": {
+        "type": "bars",
+        "unit": "M viewers",
+        "items": [
+          {
+            "label": "Velada IV (2024)",
+            "value": 3.8
+          },
+          {
+            "label": "Velada V (2025)",
+            "value": 9.3
+          },
+          {
+            "label": "All of Twitch that night",
+            "value": 14.1
+          }
+        ]
+      }
+    },
+    {
+      "text": "A boxing night in Seville became the biggest Twitch stream ever. Follow for the next ranking.",
+      "tts": "A boxing night in Seville became the biggest Twitch stream ever. Follow for the next ranking.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    }
+  ],
+  "title": "3 Live Streams That Pulled Record Crowds",
+  "description": "Kai Cenat's Mafiathon 3, IShowSpeed's Asia tour and Ibai's La Velada del Año V: three live events with record audiences, ranked. Sources: Tubefilter, Complex and Guinness World Records on Mafiathon 3 (tubefilter.com, complex.com, guinnessworldrecords.com/world-records/779754); Streams Charts and Dexerto on IShowSpeed's Indonesia record, esports.gg and TalkEsport on the 37M milestone; Streams Charts, Inven Global and esports.gg on La Velada del Año V (streamscharts.com/news/la-velada-del-ano-v-sets-new-twitch-viewership-record).",
+  "hashtags": [
+    "#kaicenat",
+    "#ishowspeed",
+    "#ibai",
+    "#twitch",
+    "#streaming"
+  ],
+  "sources": [
+    {
+      "claim": "Kai Cenat became the first Twitch channel to pass 1M subscribers on day 27 of Mafiathon 3 (Sept 28, 2025); final 1.1M",
+      "url": "https://www.tubefilter.com/2025/10/01/twitch-kai-cenat-mafiathon-3-highlights-lebron-james/amp/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Guinness World Records: most subscribers on a Twitch channel, 1,095,265 (Kai Cenat, last day of Mafiathon 3)",
+      "url": "https://www.guinnessworldrecords.com/world-records/779754-most-subscribers-on-a-twitch-channel",
+      "estado": "CORROBORADO (registro oficial)"
+    },
+    {
+      "claim": "Kai Cenat says goal is officially complete: 1 million Twitch subs; previous record 728,535",
+      "url": "https://www.complex.com/pop-culture/a/maggie-ekberg/kai-cenat-says-goal-is-officially-complete-1-million-twitch-subs",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "IShowSpeed set his personal peak-viewers record in Indonesia (2024 Southeast Asia tour): over 1.043M concurrent viewers",
+      "url": "https://streamscharts.com/news/ishowspeed-global-tours",
+      "estado": "CORROBORADO (dato Streams Charts; el guion redondea a 'over 1 million')"
+    },
+    {
+      "claim": "IShowSpeed broke his viewership record on the Asia trip",
+      "url": "https://jamtest.dexerto.com/youtube/ishowspeed-shocked-after-breaking-his-viewership-record-on-asia-trip-2894125",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "IShowSpeed's 2025 China tour pushed him past 37M YouTube subscribers",
+      "url": "https://esports.gg/news/streamers/ishowspeeds-tour-of-china-pushes-him-to-37-million-subscribers",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "IShowSpeed hits 37M YouTube subscribers during China stream",
+      "url": "https://www.talkesport.com/news/ishowspeed-hits-37-million-youtube-subscribers-during-wild-china-stream/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "La Velada del Año V (July 26, 2025, La Cartuja, Seville) peaked at 9.33M viewers on Ibai's channel; Twitch overall peaked at 14.08M; Velada IV had peaked at 3.85M",
+      "url": "https://streamscharts.com/news/la-velada-del-ano-v-sets-new-twitch-viewership-record",
+      "estado": "CORROBORADO AL MOMENTO (Streams Charts, Inven Global, esports.gg, Tubefilter). RESERVA: la recap de La Velada VI de Streams Charts (julio 2026) dice que las cifras finales de la Velada V se actualizaron tras una aclaracion de Ibai; la cifra revisada no se pudo recuperar. Por eso el guion atribuye el 9.3M explicitamente a Streams Charts."
+    },
+    {
+      "claim": "Ibai's La Velada del Año V shatters Twitch records with 9.3M peak viewers",
+      "url": "https://www.invenglobal.com/articles/19514/ibais-la%E2%80%AFvelada%E2%80%AFdel%E2%80%AFa%C3%B1o%E2%80%AFv-shatters-twitch-records-with-93%E2%80%AFmillion-peak-viewers",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Ibai sets new Twitch peak viewership record",
+      "url": "https://esports.gg/news/streamers/ibai-sets-new-twitch-peak-viewership-record/",
+      "estado": "CORROBORADO"
+    }
+  ],
+  "descartado": "La gira de IShowSpeed por China (pico de 253K en Shenzhen, Streams Charts) no se uso como item aparte: se integro como contexto del item de Speed. Mafiathon 3 es una maraton en vivo mas que un IRL puro; se incluyo porque es el record de audiencia (subs) mas grande de 2025 en Twitch. Verificacion 08/11/2026: el contador de Speed arranca en 36M (tenia ~36M antes de la gira de China, no 30M). El 9.3M de la Velada V se atribuye explicitamente a Streams Charts porque ese tracker anoto en 2026 que revisó la cifra final."
+}

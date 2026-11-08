@@ -1,0 +1,193 @@
+{
+  "slug": "streams-that-crashed-twitch",
+  "niche": "streamers",
+  "voice": "af_heart",
+  "accent": [
+    255,
+    64,
+    64
+  ],
+  "hook": "Three streams got so big the platform itself started breaking.",
+  "lines": [
+    {
+      "text": "Three streams got so big the platform itself started breaking.",
+      "tts": "Three streams got so big the platform itself started breaking.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    },
+    {
+      "text": "#3 Tyler1 — 300K viewers in under 20 minutes, Jan 8, 2018",
+      "tts": "Number three. Tyler1. January eighth, twenty eighteen. His League of Legends comeback hit three hundred thousand viewers in under twenty minutes.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 3,
+        "name": "Tyler1",
+        "shirt": [
+          200,
+          40,
+          40
+        ],
+        "hair": [
+          80,
+          50,
+          30
+        ],
+        "event": "viewers",
+        "value_text": "382K",
+        "label": "reported peak viewers"
+      }
+    },
+    {
+      "text": "Reported peak 382,000, past Faker's record — Twitch stuttered, cause never confirmed",
+      "tts": "Reported peak: three hundred eighty-two thousand, past Faker's record. Twitch stuttered under the load, though the cause was never confirmed.",
+      "scene": {
+        "type": "counter",
+        "label": "viewers",
+        "from": 0,
+        "to": 382000,
+        "unit": "viewers",
+        "format": "int"
+      }
+    },
+    {
+      "text": "#2 Fortnite's Galactus event — 15.3M players at once, Dec 1, 2020",
+      "tts": "Number two. Fortnite's Galactus event, December first, twenty twenty. Fifteen point three million players were in the game at once.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 2,
+        "name": "Fortnite Galactus Event",
+        "shirt": [
+          120,
+          60,
+          220
+        ],
+        "hair": [
+          230,
+          200,
+          80
+        ],
+        "event": "game",
+        "value_text": "15.3M",
+        "label": "concurrent players"
+      }
+    },
+    {
+      "text": "3.4M more watched on Twitch + YouTube — streams reportedly dropped offline",
+      "tts": "Another three point four million watched on Twitch and YouTube, and streamers reported their broadcasts dropping offline mid-event.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "In the game",
+          "value": "15.3M players"
+        },
+        "right": {
+          "label": "Twitch + YouTube",
+          "value": "3.4M viewers"
+        }
+      }
+    },
+    {
+      "text": "#1 Ibai, La Velada del Año III — 3.44M viewers on one channel, July 1, 2023",
+      "tts": "Number one. Ibai's La Velada del Año three, July twenty twenty-three. Creator boxing, one channel, three point four four million viewers at the peak.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 1,
+        "name": "Ibai",
+        "shirt": [
+          230,
+          160,
+          40
+        ],
+        "hair": [
+          40,
+          30,
+          30
+        ],
+        "event": "viewers",
+        "value_text": "3.44M",
+        "label": "peak viewers"
+      }
+    },
+    {
+      "text": "All-time Twitch record for a single stream — fans hit outages at the peak",
+      "tts": "An all-time Twitch record for one stream, and at the peak fans hit outages trying to load it.",
+      "scene": {
+        "type": "counter",
+        "label": "viewers",
+        "from": 0,
+        "to": 3440000,
+        "unit": "viewers",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Even Twitch has a limit, and these three found it. Follow for more streaming records.",
+      "tts": "Even Twitch has a limit, and these three found it. Follow for more streaming records.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    }
+  ],
+  "title": "3 Streams That Broke Twitch",
+  "description": "Three broadcasts so large the platform buckled: Tyler1's 2018 comeback, Fortnite's Galactus event and Ibai's La Velada del Año III. Where Twitch never confirmed the cause of an outage, the script says 'reportedly'.\n\nSources:\n- Dot Esports on Tyler1's 300K in 20 minutes: https://dotesports.com/league-of-legends/news/tyler1-stream-hits-300k-viewers-20-minutes\n- PC Gamer on the 382,000 peak: https://www.pcgamer.com/382000-people-tune-in-to-watch-the-return-of-notoriously-toxic-lol-player\n- Destructoid on the record and Twitch issues: https://vip-develop.destructoid.com/?p=225609\n- SVG on Twitch struggling during the Galactus event: https://svg.com/287516/twitch-couldnt-handle-fortnites-galactus-event\n- Mein-MMO on the Galactus event and Twitch problems: https://mein-mmo.de/en/live-event-in-fortnite-attracts-millions-of-viewers-twitch-crashes,625101\n- Tubefilter on La Velada III's 3.44M record: https://tubefilter.com/2023/07/03/spanish-streamer-ibai-llanos-sets-record-twitch-influencer-boxing-velada-del-ano-3/\n- Gizmodo on the outages during La Velada III: https://gizmodo.com/ibai-twitch-outages-la-velada-del-ano-3-boxing-1850599861",
+  "hashtags": [
+    "#twitch",
+    "#tyler1",
+    "#fortnite",
+    "#ibai",
+    "#laveladadelaño"
+  ],
+  "sources": [
+    {
+      "claim": "Tyler1 Jan 8, 2018: 300K viewers in under 20 minutes, past Faker's ~245K record; Twitch had issues (not confirmed as caused by the stream)",
+      "url": "https://dotesports.com/league-of-legends/news/tyler1-stream-hits-300k-viewers-20-minutes",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Tyler1 return peaked at 382,000 viewers",
+      "url": "https://www.pcgamer.com/382000-people-tune-in-to-watch-the-return-of-notoriously-toxic-lol-player",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Tyler1 demolished Twitch's concurrent record; platform issues reported",
+      "url": "https://vip-develop.destructoid.com/?p=225609",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Tyler1 382,000 peak (third source)",
+      "url": "https://en.wikipedia.org/wiki/Tyler1",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Galactus event Dec 1, 2020: 15.3M concurrent players, 3.4M viewers on Twitch and YouTube (Epic figures); Twitch struggled, streams went down",
+      "url": "https://svg.com/287516/twitch-couldnt-handle-fortnites-galactus-event",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Galactus event: streamers reported streams going down; Twitch did not confirm the cause",
+      "url": "https://mein-mmo.de/en/live-event-in-fortnite-attracts-millions-of-viewers-twitch-crashes,625101",
+      "estado": "CORROBORADO (por eso 'reportedly')"
+    },
+    {
+      "claim": "La Velada del Año III, July 1, 2023: 3.44M peak concurrent viewers (Streams Charts), Twitch record",
+      "url": "https://tubefilter.com/2023/07/03/spanish-streamer-ibai-llanos-sets-record-twitch-influencer-boxing-velada-del-ano-3/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Viewers hit Twitch outages during La Velada III",
+      "url": "https://gizmodo.com/ibai-twitch-outages-la-velada-del-ano-3-boxing-1850599861",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Dr Disrespect's 2018 return (388K, Twitch down)",
+      "url": "https://gamesbeat.com/twitch-is-down-as-popular-livestreamer-dr-disrespect-returns/",
+      "estado": "DESCARTADO: figura con polemicas y contexto de vida privada; no entra"
+    },
+    {
+      "claim": "TheGrefg 2.4M (Jan 2021) causing Twitch chat/payment issues",
+      "url": "https://digitaltveurope.com/2021/01/12/twitch-streamer-thegrefg-sets-new-record-of-2-4-million-concurrent-viewers",
+      "estado": "SIN VERIFICAR la parte de la caida (una sola fuente): no entra"
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "slug": "the-box-that-shrank-the-world",
+  "niche": "business",
+  "voice": "af_bella",
+  "accent": [
+    250,
+    204,
+    21
+  ],
+  "hook": "In 1956 a truck driver cut cargo loading costs 97 percent.",
+  "lines": [
+    {
+      "text": "In 1956 a truck driver cut cargo loading costs 97 percent.",
+      "tts": "In nineteen fifty-six, a truck driver cut cargo loading costs ninety-seven percent.",
+      "scene": {
+        "type": "text",
+        "big": "97%",
+        "small": "cheaper to load a ship, thanks to one trucker"
+      }
+    },
+    {
+      "text": "Before that, cargo moved loose: sacks, barrels, crates. Longshoremen carried every piece on and off the ship by hand.",
+      "tts": "Before that, cargo moved loose: sacks, barrels, crates. Longshoremen carried every piece on and off the ship by hand.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Truck unloaded piece by piece",
+          "Into the warehouse",
+          "Carried aboard",
+          "Stacked in the hold by hand"
+        ]
+      }
+    },
+    {
+      "text": "Loading a ship that way cost $5.83 per ton.",
+      "tts": "Loading a ship that way cost five dollars and eighty-three cents per ton.",
+      "scene": {
+        "type": "stack",
+        "count": 12,
+        "label": "Tons loaded by hand, $5.83 each"
+      }
+    },
+    {
+      "text": "Malcom McLean, a trucker from North Carolina, had a simpler idea: don't unload the truck. Lift the whole box onto the ship.",
+      "tts": "Malcom McLean, a trucker from North Carolina, had a simpler idea: don't unload the truck. Lift the whole box onto the ship.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "The old way",
+          "value": "unload the truck, piece by piece"
+        },
+        "right": {
+          "label": "McLean's way",
+          "value": "lift the whole box"
+        }
+      }
+    },
+    {
+      "text": "April 26, 1956: a converted tanker, the Ideal-X, left Newark, New Jersey for Houston with 58 boxes on deck.",
+      "tts": "April twenty-sixth, nineteen fifty-six: a converted tanker, the Ideal-X, left Newark, New Jersey for Houston with fifty-eight boxes on deck.",
+      "scene": {
+        "type": "counter",
+        "label": "Containers aboard the Ideal-X",
+        "from": 0,
+        "to": 58,
+        "unit": "boxes",
+        "format": "int"
+      }
+    },
+    {
+      "text": "McLean did the math on that first voyage: loading fell from $5.83 to about 16 cents per ton.",
+      "tts": "McLean did the math on that first voyage: loading fell from five dollars eighty-three, to about sixteen cents per ton.",
+      "scene": {
+        "type": "bars",
+        "unit": "$ per ton",
+        "items": [
+          {
+            "label": "Loose cargo",
+            "value": 5.83
+          },
+          {
+            "label": "Container",
+            "value": 0.16
+          }
+        ]
+      }
+    },
+    {
+      "text": "That's 97 percent cheaper, and the box never gets opened between the factory and the buyer.",
+      "tts": "That's ninety-seven percent cheaper. And the box never gets opened between the factory and the buyer.",
+      "scene": {
+        "type": "text",
+        "big": "−97%",
+        "small": "and the box stays sealed door to door"
+      }
+    },
+    {
+      "text": "Today the same box rides trucks, trains and ships everywhere. The cheaper the move, the farther away a factory can be.",
+      "tts": "Today the same box rides trucks, trains and ships everywhere. The cheaper the move, the farther away a factory can be.",
+      "scene": {
+        "type": "iso",
+        "blocks": 12,
+        "label": "Boxes stacked on today's ships"
+      }
+    },
+    {
+      "text": "Cheap stuff from far away exists because a trucker hated unloading. Follow for more business stories.",
+      "tts": "Cheap stuff from far away exists because a trucker hated unloading. Follow for more business stories.",
+      "scene": {
+        "type": "text",
+        "big": "THE BOX",
+        "small": "Follow for more business stories"
+      }
+    }
+  ],
+  "title": "A truck driver cut shipping costs 97% with one box",
+  "description": "On April 26, 1956, Malcom McLean's converted tanker Ideal-X sailed from Newark to Houston with 58 containers. Loading loose cargo cost $5.83 per ton; loading his boxes cost about 16 cents. That 97% drop is why the world's factories can be anywhere.\nSources: Transport Geography (Hofstra University), Port Houston, Australian National Maritime Museum, Marc Levinson, The Box (Princeton University Press).",
+  "hashtags": [
+    "#business",
+    "#history",
+    "#logistics",
+    "#economics",
+    "#shorts"
+  ],
+  "sources": [
+    {
+      "claim": "Ideal-X sailed Newark-Houston on April 26, 1956 with 58 containers; McLean calculated conventional loading at $5.83 per ton vs under 16 cents with containers",
+      "url": "https://transportgeography.org/contents/chapter1/the-setting-of-global-transportation-systems/idealx-first-containeriship-1956/",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Ideal-X left Newark April 26, 1956 and reached Houston; first container voyage",
+      "url": "https://porthouston.com/ideal-x/",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "58 containers aboard Ideal-X, April 1956, converted tanker",
+      "url": "https://www.anmm.gov.au/2017/11/01/container",
+      "estado": "CORROBORADO (2 fuentes, museo nacional)"
+    },
+    {
+      "claim": "Loading cost 15.8 cents per ton with containers vs $5.83 per ton conventional (citing Levinson, The Box)",
+      "url": "https://maketecheasier.com/shipping-container-transformed-world-trade/",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "McLean was a trucker from North Carolina",
+      "url": "https://brewminate.com/the-north-carolina-trucker-who-brought-the-world-to-america-in-a-box/",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "Malcom McLean biography: trucking entrepreneur, father of containerization",
+      "url": "https://ship4wd.com/logistics-shipping/malcolm-purcell-mclean",
+      "estado": "CORROBORADO (2 fuentes)"
+    },
+    {
+      "claim": "La carga y descarga era más de un tercio del costo total del viaje",
+      "url": "https://www.warpnews.org/column/how-a-box-and-a-man-made-the-world-smaller-and-the-global-economy-bigger/",
+      "estado": "SIN VERIFICAR (una sola fuente), NO entra al guion"
+    },
+    {
+      "claim": "El Ideal-X llegó a Houston cinco días después; zarpó el 25 de abril según FreightWaves",
+      "url": "https://www.freightwaves.com/?p=481238",
+      "estado": "SIN VERIFICAR (fuentes chocan), NO entra al guion"
+    }
+  ]
+}

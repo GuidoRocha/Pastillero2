@@ -1,0 +1,173 @@
+{
+  "slug": "why-ai-makes-things-up",
+  "niche": "technology",
+  "voice": "am_adam",
+  "accent": [
+    243,
+    156,
+    18
+  ],
+  "hook": "AI makes things up because its tests reward guessing over honesty.",
+  "lines": [
+    {
+      "text": "AI makes things up because its tests reward guessing over honesty.",
+      "tts": "AI makes things up because its tests reward guessing over honesty.",
+      "scene": {
+        "type": "text",
+        "big": "75% wrong",
+        "small": "one AI model's error rate when it almost never said \"I don't know\""
+      }
+    },
+    {
+      "text": "A language model doesn't look facts up. It predicts the likely next word, again and again.",
+      "tts": "A language model doesn't look facts up. It predicts the likely next word, again and again.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Your question",
+          "Predict the likely next word",
+          "Repeat",
+          "Fluent answer, true or not"
+        ]
+      }
+    },
+    {
+      "text": "That works for grammar, because patterns repeat. It fails on rare facts, like a stranger's birthday.",
+      "tts": "That works for grammar, because patterns repeat. It fails on rare facts, like a stranger's birthday.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Spelling, grammar",
+          "value": "patterns → learned"
+        },
+        "right": {
+          "label": "A stranger's birthday",
+          "value": "no pattern → guess"
+        }
+      }
+    },
+    {
+      "text": "In training, nothing marks what's true. A fluent wrong answer looks just like a fluent right one.",
+      "tts": "In training, nothing marks what's true. A fluent wrong answer looks just like a fluent right one.",
+      "scene": {
+        "type": "text",
+        "big": "Fluent ≠ true",
+        "small": "training rewards plausible text, not checked facts"
+      }
+    },
+    {
+      "text": "Then the tests make it worse. Guess a date: a 1-in-365 shot at points. Say \"I don't know\": zero points.",
+      "tts": "Then the tests make it worse. Guess a date: a one in three hundred sixty-five shot at points. Say \"I don't know\": zero points.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Guess a date",
+          "value": "1 in 365 chance"
+        },
+        "right": {
+          "label": "Say \"I don't know\"",
+          "value": "0 points, always"
+        }
+      }
+    },
+    {
+      "text": "OpenAI's own numbers: one model abstained 1% of the time, and was wrong 75%.",
+      "tts": "OpenAI's own numbers: one model abstained one percent of the time, and was wrong seventy-five percent.",
+      "scene": {
+        "type": "bars",
+        "unit": "%",
+        "items": [
+          {
+            "label": "o4-mini: abstains",
+            "value": 1
+          },
+          {
+            "label": "o4-mini: wrong answers",
+            "value": 75
+          }
+        ]
+      }
+    },
+    {
+      "text": "A newer model abstained 52%. Errors dropped to 26%, with about as many right answers.",
+      "tts": "A newer model abstained fifty-two percent. Errors dropped to twenty-six percent, with about as many right answers.",
+      "scene": {
+        "type": "bars",
+        "unit": "%",
+        "items": [
+          {
+            "label": "gpt-5-thinking-mini: abstains",
+            "value": 52
+          },
+          {
+            "label": "gpt-5-thinking-mini: wrong answers",
+            "value": 26
+          }
+        ]
+      }
+    },
+    {
+      "text": "What reduces it: punish confident errors more than honesty, and give the model real documents to cite. Neither fix is total.",
+      "tts": "What reduces it: punish confident errors more than honesty, and give the model real documents to cite. Neither fix is total.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Penalize confident errors",
+          "Reward honest uncertainty",
+          "Retrieve real documents",
+          "Cite them"
+        ]
+      }
+    },
+    {
+      "text": "The model isn't lying. It's doing exactly what it was graded to do.",
+      "tts": "The model isn't lying. It's doing exactly what it was graded to do. Follow for more tech facts.",
+      "scene": {
+        "type": "text",
+        "big": "Graded to guess",
+        "small": "Follow for more tech facts"
+      }
+    }
+  ],
+  "title": "AI Makes Things Up Because Its Tests Reward Guessing",
+  "description": "Language models predict likely next words rather than retrieving facts, so rare one-off facts (like a birthday) invite guesses, and pretraining has no true/false labels. A September 2025 paper by Kalai, Nachum, Vempala and Zhang (OpenAI / Georgia Tech) argues that accuracy-only benchmarks reward guessing: on SimpleQA, o4-mini abstained 1% of the time with a 75% error rate, while gpt-5-thinking-mini abstained 52% with a 26% error rate and similar accuracy (22% vs 24%). Fixes: penalize confident errors more than uncertainty, and ground answers in retrieved documents, which lowers but does not eliminate hallucination.\nSources: OpenAI, \"Why language models hallucinate\" (Sept 2025); arXiv 2509.04664; arXiv 2507.22915 (hallucination survey); TechTarget on RAG limits; LLMBase.",
+  "hashtags": [
+    "#AI",
+    "#ChatGPT",
+    "#MachineLearning",
+    "#Technology",
+    "#Shorts"
+  ],
+  "sources": [
+    {
+      "claim": "Language models hallucinate because training and evaluation procedures reward guessing over acknowledging uncertainty; arbitrary low-frequency facts like a birthday cannot be predicted from patterns, while spelling and grammar errors fade with scale",
+      "url": "https://openai.com/index/why-language-models-hallucinate/ ; https://arxiv.org/pdf/2509.04664",
+      "estado": "CORROBORADO (paper y post oficiales de OpenAI)"
+    },
+    {
+      "claim": "SimpleQA (GPT-5 system card): gpt-5-thinking-mini abstains 52%, accuracy 22%, error 26%; o4-mini abstains 1%, accuracy 24%, error 75%",
+      "url": "https://openai.com/index/why-language-models-hallucinate/ ; https://llmbase.ai/news/openai-language-models-hallucinate-due-to-evaluation-incentives-research-shows ; https://menastartupdigest.com/?p=11718",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Under accuracy-only grading a guessed birthday has a 1-in-365 chance of being right while 'I don't know' scores zero; the paper proposes penalizing confident errors more than uncertainty and giving partial credit for appropriate abstention",
+      "url": "https://openai.com/index/why-language-models-hallucinate/ ; https://arxiv.org/pdf/2509.04664",
+      "estado": "CORROBORADO (oficial)"
+    },
+    {
+      "claim": "Models are trained to predict the next token / produce plausible text, with no separate signal for truth, so fluent false sentences score like true ones",
+      "url": "https://notes.kodekloud.com/docs/AI-Foundations-for-Technical-Professionals/Inside-the-Model/Hallucinations-Why-Models-Make-Things-Up/page.md ; https://theneuralbase.com/hallucination-mitigation/learn/beginner/training-objective-likely-text/ ; https://openai.com/index/why-language-models-hallucinate/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Retrieval-augmented generation (grounding in retrieved documents) significantly reduces hallucination rates in QA when a correct reference exists, but does not eliminate them",
+      "url": "https://arxiv.org/pdf/2507.22915 ; https://www.techtarget.com/ai/tip/Understanding-the-limitations-and-challenges-of-RAG-systems ; https://essay.utwente.nl/fileshare/file/107394/de%20Jong_BA_EEMCS.pdf",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Hallucinations come from the training loss rather than the prediction mechanism (Lamini 2024 paper)",
+      "url": "https://arxiv.org/pdf/2406.17642",
+      "estado": "SIN VERIFICAR / en disputa (no entra al guion)"
+    }
+  ]
+}

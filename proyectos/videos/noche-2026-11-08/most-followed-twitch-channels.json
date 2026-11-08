@@ -1,0 +1,65 @@
+{
+  "slug": "most-followed-twitch-channels",
+  "niche": "streamers",
+  "voice": "af_bella",
+  "accent": [145, 70, 255],
+  "hook": "Three Twitch channels passed nineteen million followers, and one hit twenty.",
+  "descartado": "Tema original: '3 fastest channels to reach a million followers on Twitch or Kick'. Solo se pudo corroborar un hecho (IShowSpeed: 1M de seguidores en Twitch 8 días después de volver, julio 2025, Dexerto + Tribune + Mein-MMO), sin ranking ni dato oficial de 'más rápido'. En Kick no apareció ningún dato de velocidad; el único hito ('primero en llegar a 1M', Adin Ross, feb 2024) es de una figura polémica y no habla de velocidad. Se reemplazó por '3 most-followed Twitch channels (2026)', mismo nicho, con Guinness como fuente oficial para el número 1.",
+  "lines": [
+    {
+      "text": "Three Twitch channels passed nineteen million followers, and one hit twenty.",
+      "tts": "Three Twitch channels passed nineteen million followers, and one hit twenty.",
+      "scene": {"type": "streamers_intro"}
+    },
+    {
+      "text": "#3 Ninja — about 19 million followers (2026)",
+      "tts": "Number three. Ninja. The face of the Fortnite boom still sits near nineteen million followers in twenty twenty-six.",
+      "scene": {"type": "streamer_item", "rank": 3, "name": "Ninja", "shirt": [40, 40, 60], "hair": [60, 160, 255], "event": "trophy", "value_text": "19M", "label": "followers"}
+    },
+    {
+      "text": "Before Ludwig, he held the sub record too: 269,154 active subs",
+      "tts": "Before Ludwig's subathon, he also held the sub record: two hundred sixty-nine thousand active subscribers.",
+      "scene": {"type": "counter", "label": "active subs (record, pre-2021)", "from": 0, "to": 269154, "unit": "subs", "format": "int"}
+    },
+    {
+      "text": "#2 Ibai — about 19.8 million followers",
+      "tts": "Number two. Ibai. The Spanish streamer behind La Velada del Año, at roughly nineteen point eight million followers.",
+      "scene": {"type": "streamer_item", "rank": 2, "name": "Ibai", "shirt": [230, 160, 40], "hair": [40, 30, 30], "event": "trophy", "value_text": "19.8M", "label": "followers"}
+    },
+    {
+      "text": "His 2023 boxing night peaked at 3.44M viewers — a Twitch record for one stream",
+      "tts": "His twenty twenty-three boxing night peaked at three point four four million viewers, a Twitch record for one stream.",
+      "scene": {"type": "text", "big": "3.44M", "small": "peak viewers, La Velada del Año III (2023)"}
+    },
+    {
+      "text": "#1 Kai Cenat — 20.2 million followers (Guinness, Feb 2026)",
+      "tts": "Number one. Kai Cenat. Guinness World Records listed him at twenty point two million followers in February twenty twenty-six.",
+      "scene": {"type": "streamer_item", "rank": 1, "name": "Kai Cenat", "shirt": [240, 240, 240], "hair": [20, 20, 20], "event": "trophy", "value_text": "20.2M", "label": "followers"}
+    },
+    {
+      "text": "Also first past 1,000,000 subs — 1,095,265 on Sept 30, 2025",
+      "tts": "He is also the first channel past one million subscribers: one million ninety-five thousand on September thirtieth, twenty twenty-five.",
+      "scene": {"type": "counter", "label": "subscribers (Sept 30, 2025)", "from": 0, "to": 1095265, "unit": "subs", "format": "int"}
+    },
+    {
+      "text": "Most followers and the sub record, one channel. Hit follow for part two.",
+      "tts": "Most followers and the sub record, one channel. Hit follow for part two.",
+      "scene": {"type": "streamers_intro"}
+    }
+  ],
+  "title": "3 Most-Followed Twitch Channels Ever",
+  "description": "Ninja, Ibai and Kai Cenat: the only Twitch channels near or above 20 million followers. Counts are as published in early 2026 and keep moving.\n\nSources:\n- Guinness World Records, most followed Twitch channel (20.2M, Feb 24, 2026): https://www.guinnessworldrecords.com/world-records/376813-most-followers-on-twitch-for-a-video-games-broadcaster\n- Epidemic Sound, most-followed on Twitch 2026: https://epidemicsound.com/blog/most-followed-on-twitch\n- Marketing4eCommerce, top 10 most followed Twitch streamers: https://marketing4ecommerce.net/en/top-most-followed-twitch-streamers-worldwide/\n- Guinness World Records, most subscribers on a Twitch channel (1,095,265, Sept 30, 2025): https://www.guinnessworldrecords.com/world-records/779754-most-subscribers-on-a-twitch-channel\n- Streams Charts on Kai Cenat's sub record: https://streamscharts.com/news/kai-cenat-breaks-twitch-subscribers-record\n- Inven Global on Ninja's previous 269,154 sub record: https://www.invenglobal.com/articles/13799/breaking-down-ludwigs-historic-subathon-livestream-by-the-numbers\n- Tubefilter on La Velada III's 3.44M peak: https://tubefilter.com/2023/07/03/spanish-streamer-ibai-llanos-sets-record-twitch-influencer-boxing-velada-del-ano-3/",
+  "hashtags": ["#twitch", "#kaicenat", "#ninja", "#ibai", "#streamer"],
+  "sources": [
+    {"claim": "Kai Cenat most followed Twitch channel, 20.2M followers as of Feb 24, 2026 (official Guinness)", "url": "https://www.guinnessworldrecords.com/world-records/376813-most-followers-on-twitch-for-a-video-games-broadcaster", "estado": "CORROBORADO (fuente oficial)"},
+    {"claim": "Ranking 2026: Kai Cenat first, Ibai about 19.8M, Ninja about 19M", "url": "https://epidemicsound.com/blog/most-followed-on-twitch", "estado": "CORROBORADO (cifras redondeadas, cambian por fecha)"},
+    {"claim": "Top most-followed Twitch streamers (second source for Ibai and Ninja figures)", "url": "https://marketing4ecommerce.net/en/top-most-followed-twitch-streamers-worldwide/", "estado": "CORROBORADO (cifras redondeadas, cambian por fecha)"},
+    {"claim": "Kai Cenat first channel with 1,000,000+ subs: 1,095,265 on Sept 30, 2025", "url": "https://www.guinnessworldrecords.com/world-records/779754-most-subscribers-on-a-twitch-channel", "estado": "CORROBORADO (fuente oficial)"},
+    {"claim": "Kai Cenat 1M+ subs during Mafiathon 3 (second source)", "url": "https://streamscharts.com/news/kai-cenat-breaks-twitch-subscribers-record", "estado": "CORROBORADO"},
+    {"claim": "Ninja's previous sub record was 269,154, passed by Ludwig in April 2021", "url": "https://www.invenglobal.com/articles/13799/breaking-down-ludwigs-historic-subathon-livestream-by-the-numbers", "estado": "CORROBORADO"},
+    {"claim": "Ninja's 269,154 record (second source)", "url": "https://www.gfinityesports.com/gaming-news/ludwigs-record-breaking-twitch-stream-31-days-282000-subs/", "estado": "CORROBORADO"},
+    {"claim": "La Velada del Año III peaked at 3.44M concurrent viewers (Streams Charts), Twitch record", "url": "https://tubefilter.com/2023/07/03/spanish-streamer-ibai-llanos-sets-record-twitch-influencer-boxing-velada-del-ano-3/", "estado": "CORROBORADO"},
+    {"claim": "La Velada III 3.44M record (second source)", "url": "https://gizmodo.com/ibai-twitch-outages-la-velada-del-ano-3-boxing-1850599861", "estado": "CORROBORADO"},
+    {"claim": "IShowSpeed: 1M Twitch followers 8 days after his July 2025 comeback (hecho del tema original, no usado por falta de ranking)", "url": "https://jamtest.dexerto.com/twitch/ishowspeed-hits-1m-followers-just-8-days-after-twitch-comeback-3226716", "estado": "CORROBORADO pero sin ranking: no entra"}
+  ]
+}

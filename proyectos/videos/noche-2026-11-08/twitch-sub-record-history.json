@@ -1,0 +1,195 @@
+{
+  "slug": "twitch-sub-record-history",
+  "niche": "streamers",
+  "voice": "am_michael",
+  "accent": [
+    100,
+    65,
+    165
+  ],
+  "hook": "The Twitch sub record jumped from 269K to over a million.",
+  "lines": [
+    {
+      "text": "The Twitch sub record jumped from 269K to over a million.",
+      "tts": "The Twitch sub record jumped from two hundred sixty-nine thousand to over a million.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    },
+    {
+      "text": "#3 Ninja — 269,154 subscribers, 2018. The record stood for 3 years.",
+      "tts": "Number three. Ninja. Peak of the Fortnite boom, twenty eighteen: two hundred sixty-nine thousand subscribers. That record stood for three years.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 3,
+        "name": "Ninja",
+        "shirt": [
+          0,
+          180,
+          255
+        ],
+        "hair": [
+          40,
+          120,
+          255
+        ],
+        "event": "trophy",
+        "value_text": "269K",
+        "label": "subs record, 2018"
+      }
+    },
+    {
+      "text": "2018 Ninja 269K → 2021 Ludwig 282K → 2024 Ironmouse 326K → 2024 Kai 728K → 2025 Kai 1.09M",
+      "tts": "Ludwig passed it in twenty twenty-one after thirty-one days live. Then the record started falling faster.",
+      "scene": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "2018",
+            "label": "Ninja, 269K"
+          },
+          {
+            "year": "2021",
+            "label": "Ludwig, 282K"
+          },
+          {
+            "year": "2024",
+            "label": "Ironmouse, 326K"
+          },
+          {
+            "year": "2024",
+            "label": "Kai Cenat, 728K"
+          },
+          {
+            "year": "2025",
+            "label": "Kai Cenat, 1.09M"
+          }
+        ]
+      }
+    },
+    {
+      "text": "#2 Ironmouse — reportedly 326,000 subs, fall 2024. A VTuber took the record.",
+      "tts": "Number two. Ironmouse. Fall twenty twenty-four. The VTuber's subathon reportedly reached three hundred twenty-six thousand subscribers, taking the record from Kai Cenat.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 2,
+        "name": "Ironmouse",
+        "shirt": [
+          220,
+          40,
+          80
+        ],
+        "hair": [
+          255,
+          120,
+          180
+        ],
+        "event": "trophy",
+        "value_text": "326K",
+        "label": "subs record, 2024"
+      }
+    },
+    {
+      "text": "She held it about six weeks. Kai Cenat took it back on day 11 of Mafiathon 2, Nov 2024.",
+      "tts": "She held it about six weeks. Kai Cenat took it back on day eleven of Mafiathon two, November twenty twenty-four.",
+      "scene": {
+        "type": "text",
+        "big": "Day 11",
+        "small": "Kai Cenat retakes the record, November 2024"
+      }
+    },
+    {
+      "text": "#1 Kai Cenat — 1,095,265 subs, Mafiathon 3, Sept 2025. Guinness World Record.",
+      "tts": "Number one. Kai Cenat. Mafiathon three, September twenty twenty-five. Near the end of the month he became the first Twitch channel ever with one million active subscribers. Final count, one million ninety-five thousand, certified by Guinness.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 1,
+        "name": "Kai Cenat",
+        "shirt": [
+          245,
+          245,
+          245
+        ],
+        "hair": [
+          20,
+          15,
+          10
+        ],
+        "event": "trophy",
+        "value_text": "1.09M",
+        "label": "subs, Guinness record"
+      }
+    },
+    {
+      "text": "Four times Ninja's record, in a single 30-day stream.",
+      "tts": "Four times Ninja's number, in a single thirty-day stream.",
+      "scene": {
+        "type": "counter",
+        "label": "Mafiathon 3 subscribers",
+        "from": 0,
+        "to": 1095265,
+        "unit": "subs",
+        "format": "int"
+      }
+    },
+    {
+      "text": "269K to 1.09M in seven years. Follow for more streaming records.",
+      "tts": "Two hundred sixty-nine thousand to over a million in seven years. Follow for more streaming records.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    }
+  ],
+  "title": "How the Twitch Sub Record Went From 269K to 1 Million (Ninja to Kai Cenat)",
+  "description": "The chain of Twitch's all-time subscriber record: Ninja (269,154 in 2018), Ironmouse (reportedly ~326,000 in fall 2024) and Kai Cenat's Mafiathon 3 (1,095,265, Guinness World Record, September 2025), with Ludwig's 2021 subathon and Mafiathon 2 along the way.\n\nSources:\n- Ninja 269,154 (2018): https://www.shacknews.com/article/123844/ludwig-sets-new-twitch-subscriber-record-as-he-wraps-up-31-day-subathon | https://www.engadget.com/twitch-record-broken-234452712.html\n- Ironmouse record / Kai retakes it on day 11: https://www.creatorhandbook.net/kai-cenat-reclaims-twitch-sub-record-from-ironmouse/ | https://www.complex.com/pop-culture/a/treyalston/kai-cenat-breaks-twitch-subscriber-record | https://deltiasgaming.com/?p=79487\n- Kai Cenat Mafiathon 3: https://www.guinnessworldrecords.com/world-records/779754-most-subscribers-on-a-twitch-channel | https://www.tubefilter.com/2025/10/01/twitch-kai-cenat-mafiathon-3-highlights-lebron-james/ | https://www.creatorhandbook.net/kai-cenat-becomes-first-twitch-streamer-to-hit-1-million-active-subscribers-during-mafiathon-3/",
+  "hashtags": [
+    "#kaicenat",
+    "#ninja",
+    "#ironmouse",
+    "#twitch",
+    "#mafiathon"
+  ],
+  "sources": [
+    {
+      "claim": "Ninja tenía el récord de suscriptores de Twitch con 269.154 (2018) hasta que Ludwig lo superó en abril de 2021",
+      "url": "https://www.shacknews.com/article/123844/ludwig-sets-new-twitch-subscriber-record-as-he-wraps-up-31-day-subathon",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Ninja 269.154 en 2018; Ludwig lo pasó tras 31 días en vivo (segunda fuente)",
+      "url": "https://www.engadget.com/twitch-record-broken-234452712.html",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Ironmouse tenía el récord histórico (326.252) y Kai Cenat lo superó el 12/11/2024 durante Mafiathon 2",
+      "url": "https://www.creatorhandbook.net/kai-cenat-reclaims-twitch-sub-record-from-ironmouse/",
+      "estado": "CORROBORADO (el récord de Ironmouse tiene dos fuentes; la cifra exacta 326.252 una sola, por eso el guion dice 'reportedly')"
+    },
+    {
+      "claim": "Kai Cenat cerró Mafiathon 2 con 728.535, superando el récord anterior de Ironmouse",
+      "url": "https://www.complex.com/pop-culture/a/treyalston/kai-cenat-breaks-twitch-subscriber-record",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Kai Cenat se convirtió en el más suscripto de la historia 11 días después de empezar el subathon",
+      "url": "https://deltiasgaming.com/?p=79487",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Guinness: récord de más suscriptores en un canal de Twitch, 1.095.265, Kai Cenat, 30/09/2025 (fuente oficial)",
+      "url": "https://www.guinnessworldrecords.com/world-records/779754-most-subscribers-on-a-twitch-channel",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Mafiathon 3 (1 al 30/09/2025) cerró en 1,1M de subs",
+      "url": "https://www.tubefilter.com/2025/10/01/twitch-kai-cenat-mafiathon-3-highlights-lebron-james/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Kai Cenat fue el primer canal de Twitch en llegar a 1M de suscriptores activos, el 28/09/2025 (día 27)",
+      "url": "https://www.creatorhandbook.net/kai-cenat-becomes-first-twitch-streamer-to-hit-1-million-active-subscribers-during-mafiathon-3/",
+      "estado": "CORROBORADO"
+    }
+  ],
+  "descartado": "Tema original descartado: '3 streams que superaron a la TV'. Las cifras de los streams están corroboradas, pero cada comparación con la televisión aparecía en una sola fuente (ESdiario para la Velada V vs. la Eurocopa en Mediaset; Espinof para la Velada II; Genbeta para TheGrefg) y con números que no coincidían entre sí, así que no llegaba a CORROBORADO. Se reemplazó por la cadena del récord de suscriptores de Twitch (Ninja → Ironmouse → Kai Cenat), con fuente oficial de Guinness para el puesto 1. VERIFICADOR 08/11/2026: se quitó la frase sobre la escuela en Nigeria (la promesa está corroborada, pero el proyecto acumula demoras y críticas en prensa de 2026 y roza polémica). 'Day 27' se cambió por 'near the end of the month' porque las fuentes dan día 27 o 28 de septiembre. 'A few weeks' de Ironmouse pasó a 'about six weeks' (récord fijado 28/09-01/10/2024, recuperado por Kai el 11-12/11/2024)."
+}

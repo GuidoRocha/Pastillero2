@@ -1,0 +1,176 @@
+{
+  "slug": "biggest-streaming-deals",
+  "niche": "streamers",
+  "voice": "am_michael",
+  "accent": [
+    255,
+    184,
+    28
+  ],
+  "hook": "These three streaming deals moved more money than most movies.",
+  "lines": [
+    {
+      "text": "These three streaming deals moved more money than most movies.",
+      "tts": "These three streaming deals moved more money than most movies.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    },
+    {
+      "text": "#3 Ninja leaves Twitch for Mixer (2019). CNN Business reported a $20-30M deal.",
+      "tts": "Number three. In twenty nineteen, Ninja left Twitch for Microsoft's Mixer. CNN Business reported the deal at twenty to thirty million dollars.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 3,
+        "name": "Ninja",
+        "shirt": [
+          0,
+          153,
+          255
+        ],
+        "hair": [
+          40,
+          120,
+          255
+        ],
+        "event": "money",
+        "value_text": "$20-30M",
+        "label": "reported deal (CNN Business)"
+      }
+    },
+    {
+      "text": "Mixer-exclusive from August 2019. The number was never confirmed.",
+      "tts": "He went Mixer-exclusive in August twenty nineteen. Neither side ever confirmed the number.",
+      "scene": {
+        "type": "text",
+        "big": "Never confirmed",
+        "small": "Mixer-exclusive from August 2019; the figure came from an agency source"
+      }
+    },
+    {
+      "text": "#2 xQc signs with Kick (June 2023): $70M guaranteed, up to $100M.",
+      "tts": "Number two. June twenty twenty-three. xQc signs with Kick. Seventy million guaranteed over two years, up to one hundred million with incentives.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 2,
+        "name": "xQc",
+        "shirt": [
+          40,
+          40,
+          40
+        ],
+        "hair": [
+          235,
+          200,
+          90
+        ],
+        "event": "money",
+        "value_text": "$100M",
+        "label": "two-year Kick deal, with incentives"
+      }
+    },
+    {
+      "text": "Non-exclusive. Guinness: largest streaming deal ever for one person.",
+      "tts": "Guinness World Records lists it as the largest streaming deal ever for an individual. And it's non-exclusive: he can still stream on Twitch.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Guaranteed",
+          "value": "$70M"
+        },
+        "right": {
+          "label": "With incentives",
+          "value": "$100M"
+        }
+      }
+    },
+    {
+      "text": "#1 Amazon buys Twitch (Aug 2014): $970M in cash.",
+      "tts": "Number one. August twenty fourteen. Amazon buys Twitch for nine hundred seventy million dollars, all cash.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 1,
+        "name": "Amazon buys Twitch",
+        "shirt": [
+          145,
+          70,
+          255
+        ],
+        "hair": [
+          255,
+          153,
+          0
+        ],
+        "event": "money",
+        "value_text": "$970M",
+        "label": "all cash, 2014"
+      }
+    },
+    {
+      "text": "Google was expected to buy it for about $1B. Twitch had 55M monthly visitors.",
+      "tts": "Everyone expected Google at about a billion. Twitch had fifty-five million monthly visitors and over a million broadcasters.",
+      "scene": {
+        "type": "counter",
+        "label": "Twitch monthly unique visitors, July 2014",
+        "from": 0,
+        "to": 55,
+        "unit": "M",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Platforms used to buy the house. Now they pay the stars. Follow for more streaming records.",
+      "tts": "Platforms used to buy the house. Now they pay the stars. Follow for more streaming records.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    }
+  ],
+  "title": "The 3 Biggest Money Moves in Streaming History",
+  "description": "From Ninja's Mixer move to xQc's Kick deal to Amazon buying Twitch: the three biggest money moves in streaming, ranked. Sources: Windows Central on the CNN Business report (windowscentral.com/ninja-reportedly-receiving-between-20-and-30-million-mixer); Shacknews, PC Gamer and Guinness World Records on xQc's Kick deal (shacknews.com/article/135983, pcgamer.com, guinnessworldrecords.com/world-records/763346); Engadget and Silicon Republic on Amazon's $970M Twitch purchase (engadget.com/2014-08-25-twitch-confirms-amazon-purchase.html).",
+  "hashtags": [
+    "#streaming",
+    "#twitch",
+    "#kick",
+    "#xqc",
+    "#ninja"
+  ],
+  "sources": [
+    {
+      "claim": "Ninja left Twitch for Mixer in August 2019 (exclusive); CNN Business reported the deal at $20-30M, figure never confirmed by either side",
+      "url": "https://windowscentral.com/ninja-reportedly-receiving-between-20-and-30-million-mixer",
+      "estado": "CORROBORADO CON RESERVA: cifra publicada por CNN Business (fuente original, via agencia Ader) y replicada por Windows Central; segunda fuente independiente no recuperada; el guion la presenta como 'reported'"
+    },
+    {
+      "claim": "xQc signed a two-year, non-exclusive Kick deal in June 2023: $70M guaranteed, up to $100M with incentives",
+      "url": "https://www.shacknews.com/article/135983/xqc-kick-streaming-deal",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "xQc Kick deal, $100M headline figure",
+      "url": "https://www.pcgamer.com/xqc-scores-unbelievable-dollar100-million-deal-to-start-streaming-on-kick",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Guinness World Records: largest e-sports streaming deal for an individual ever (xQc, $70M base + $30M incentives)",
+      "url": "https://guinnessworldrecords.com/world-records/763346-largest-e-sports-streaming-deal-for-an-individual-ever",
+      "estado": "CORROBORADO (registro oficial)"
+    },
+    {
+      "claim": "Amazon acquired Twitch for about $970M in cash, announced August 25, 2014; Twitch had 55M monthly unique visitors and 1M+ broadcasters",
+      "url": "https://www.engadget.com/2014-08-25-twitch-confirms-amazon-purchase.html",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Amazon, not Google, acquires Twitch for US$970M in cash",
+      "url": "https://siliconrepublic.com/?p=295838",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Amazon acquires Twitch for $970 million",
+      "url": "https://www.gematsu.com/2014/08/amazon-acquires-twitch-970-million",
+      "estado": "CORROBORADO"
+    }
+  ],
+  "descartado": "Amouranth (firma con Kick, junio 2023): monto nunca publicado, no sirve para un ranking por cifra. 'Kick sumo 1M de usuarios nuevos esa semana' (Tubefilter): una sola fuente, no entra. La compra de Twitch por Amazon se uso como 'platform move' con monto oficial para completar el top 3."
+}

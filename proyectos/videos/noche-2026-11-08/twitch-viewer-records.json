@@ -1,0 +1,186 @@
+{
+  "slug": "twitch-viewer-records",
+  "niche": "streamers",
+  "voice": "am_michael",
+  "accent": [
+    145,
+    70,
+    255
+  ],
+  "hook": "3 streams broke Twitch's all-time record. The last hit 9 million.",
+  "lines": [
+    {
+      "text": "3 streams broke Twitch's all-time record. The last hit 9 million.",
+      "tts": "Three streams broke Twitch's all-time record. The last one hit nine million.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    },
+    {
+      "text": "#3 TheGrefg — 2.4M viewers on one channel, January 2021.",
+      "tts": "Number three. TheGrefg. January twenty twenty-one. The Spanish streamer revealed his own Fortnite skin live, and two point four million people watched on one channel.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 3,
+        "name": "TheGrefg",
+        "shirt": [
+          30,
+          144,
+          255
+        ],
+        "hair": [
+          40,
+          30,
+          20
+        ],
+        "event": "viewers",
+        "value_text": "2.4M",
+        "label": "peak viewers"
+      }
+    },
+    {
+      "text": "Over 2 million were already waiting before the skin even appeared.",
+      "tts": "Over two million were already waiting before the skin appeared. His previous best was six hundred sixty thousand.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Dec 2020 peak",
+          "value": "660K"
+        },
+        "right": {
+          "label": "Jan 2021 peak",
+          "value": "2.4M"
+        }
+      }
+    },
+    {
+      "text": "#2 Ibai Llanos — La Velada del Año II, 3.3M viewers, 2022.",
+      "tts": "Number two. Ibai Llanos. His influencer boxing night, La Velada del Año two, drew three point three million viewers in twenty twenty-two.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 2,
+        "name": "Ibai Llanos",
+        "shirt": [
+          230,
+          60,
+          60
+        ],
+        "hair": [
+          60,
+          40,
+          30
+        ],
+        "event": "viewers",
+        "value_text": "3.3M",
+        "label": "peak viewers"
+      }
+    },
+    {
+      "text": "First stream in Twitch history past 3,000,000 at once.",
+      "tts": "The first stream in Twitch history past three million people at once.",
+      "scene": {
+        "type": "text",
+        "big": "3,000,000+",
+        "small": "first Twitch stream ever past three million"
+      }
+    },
+    {
+      "text": "#1 Ibai Llanos — La Velada del Año V, 9.3M viewers, July 2025.",
+      "tts": "Number one. Ibai again. La Velada del Año five, July twenty twenty-five. Nine point three million viewers on one channel. The all-time Twitch record.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 1,
+        "name": "Ibai Llanos",
+        "shirt": [
+          255,
+          200,
+          40
+        ],
+        "hair": [
+          60,
+          40,
+          30
+        ],
+        "event": "viewers",
+        "value_text": "9.3M",
+        "label": "peak viewers"
+      }
+    },
+    {
+      "text": "All of Twitch peaked at 14.1M that night. Average: 6M for 7.5 hours.",
+      "tts": "All of Twitch peaked at fourteen point one million that night, another platform record. The show averaged six million for seven and a half hours.",
+      "scene": {
+        "type": "counter",
+        "label": "Twitch platform-wide peak",
+        "from": 0,
+        "to": 14.1,
+        "unit": "M viewers",
+        "format": "float1"
+      }
+    },
+    {
+      "text": "9 million people. One channel. One night. Follow for more streaming records.",
+      "tts": "Nine million people, one channel, one night. Follow for more streaming records.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    }
+  ],
+  "title": "The 3 Biggest Twitch Streams Ever (9.3M Viewers on One Channel)",
+  "description": "The three times Twitch's all-time single-channel viewer record was shattered: TheGrefg's Fortnite skin reveal (2.4M, Jan 2021), Ibai's La Velada del Año II (3.3M, 2022) and La Velada del Año V (9.3M, July 2025).\n\nSources:\n- TheGrefg 2.4M: https://digitaltveurope.com/2021/01/12/twitch-streamer-thegrefg-sets-new-record-of-2-4-million-concurrent-viewers | https://shacknews.com/article/122155/twitch-streamer-thegrefg-breaks-concurrent-viewer-record-with-over-24-million-viewers\n- Velada II 3.3M: https://www.mercadonegro.pe/marketing/ibai-llanos-pelea-de-box-entre-influencers-alcanzo-3-3-millones-de-espectadores-en-vivo-por-twitch/ | https://guiltybit.com/la-velada-del-ano-2-de-ibai-llanos-supera-los-tres-millones-de-espectadores\n- Velada V 9.3M and 14.1M platform peak: https://www.tubefilter.com/2025/07/28/ibai-llanos-la-velada-del-ano-v-twitch-record-influencer-boxing/ | https://www.invenglobal.com/articles/19514/ibais-la-velada-del-ano-v-shatters-twitch-records-with-93-million-peak-viewers | https://streamscharts.com/news/twitch-july-2025-viewership",
+  "hashtags": [
+    "#twitch",
+    "#ibai",
+    "#thegrefg",
+    "#laveladadelaño",
+    "#streaming"
+  ],
+  "sources": [
+    {
+      "claim": "TheGrefg alcanzó 2,4M de espectadores simultáneos el 11/01/2021 al revelar su skin de Fortnite; récord de Twitch en ese momento",
+      "url": "https://digitaltveurope.com/2021/01/12/twitch-streamer-thegrefg-sets-new-record-of-2-4-million-concurrent-viewers",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "TheGrefg: más de 2M ya conectados antes de la revelación; su pico anterior era 660.000 (dic. 2020)",
+      "url": "https://shacknews.com/article/122155/twitch-streamer-thegrefg-breaks-concurrent-viewer-record-with-over-24-million-viewers",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "TheGrefg 2,4M (tercera fuente, Business Insider)",
+      "url": "https://www.businessinsider.in/tech/news/over-2-4-million-people-watched-a-spanish-fortnite-streamer-reveal-his-in-game-skin-and-it-smashed-through-twitch-records-for-concurrent-viewers/articleshow/80223784.cms",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "La Velada del Año II (2022) alcanzó 3,3M de espectadores en vivo en Twitch",
+      "url": "https://www.mercadonegro.pe/marketing/ibai-llanos-pelea-de-box-entre-influencers-alcanzo-3-3-millones-de-espectadores-en-vivo-por-twitch/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "La Velada del Año II superó los 3 millones de espectadores; primer stream de Twitch en hacerlo",
+      "url": "https://guiltybit.com/la-velada-del-ano-2-de-ibai-llanos-supera-los-tres-millones-de-espectadores",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Ibai batió el récord mundial de audiencia de Twitch con La Velada del Año II",
+      "url": "https://www.teknofilo.com/ibai-batio-ayer-el-record-mundial-de-audiencia-de-twitch-en-la-velada-del-ano",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "La Velada del Año V (26/07/2025): pico de 9.334.179 en el canal de Ibai, promedio de 6M durante 7,5 horas; récord histórico de Twitch",
+      "url": "https://www.invenglobal.com/articles/19514/ibais-la-velada-del-ano-v-shatters-twitch-records-with-93-million-peak-viewers",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "La Velada del Año V: cerca de 10M simultáneos, récord propio de Ibai (Tubefilter)",
+      "url": "https://www.tubefilter.com/2025/07/28/ibai-llanos-la-velada-del-ano-v-twitch-record-influencer-boxing/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Pico de toda la plataforma Twitch esa noche: 14.078.025 espectadores (Streams Charts)",
+      "url": "https://streamscharts.com/news/twitch-july-2025-viewership",
+      "estado": "CORROBORADO"
+    }
+  ],
+  "descartado": "Ninguno. Se evitó la Velada IV (2024) porque las fuentes daban cifras distintas (3,8M vs 4,3M) y no se podía fijar una."
+}

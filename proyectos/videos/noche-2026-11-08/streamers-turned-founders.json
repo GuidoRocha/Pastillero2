@@ -1,0 +1,201 @@
+{
+  "slug": "streamers-turned-founders",
+  "niche": "streamers",
+  "voice": "af_heart",
+  "accent": [
+    255,
+    90,
+    90
+  ],
+  "hook": "Three streamers who turned a webcam into a real company.",
+  "lines": [
+    {
+      "text": "Three streamers who turned a webcam into a real company.",
+      "tts": "Three streamers who turned a webcam into a real company.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    },
+    {
+      "text": "#3 Pokimane co-founds Myna Snacks (Nov 2023) with a Kellogg's veteran.",
+      "tts": "Number three. Pokimane. In November twenty twenty-three she co-founded Myna Snacks with a former Kellogg's executive. First product: Midnight Mini Cookies.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 3,
+        "name": "Pokimane",
+        "shirt": [
+          255,
+          160,
+          195
+        ],
+        "hair": [
+          40,
+          25,
+          20
+        ],
+        "event": "money",
+        "value_text": "2023",
+        "label": "Myna Snacks launches, November 2023"
+      }
+    },
+    {
+      "text": "Made for long stream nights. Sold online first, retail later.",
+      "tts": "Made for long stream nights. Online first, retail later.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Long streams, late-night snacks",
+          "Own snack brand idea",
+          "Myna Snacks launches (2023)",
+          "Online first, retail next"
+        ]
+      }
+    },
+    {
+      "text": "#2 Ibai Llanos co-founds esports club KOI with Gerard Piqué (2021).",
+      "tts": "Number two. Ibai Llanos. In twenty twenty-one he co-founded esports club KOI with footballer Gerard Piqué. A year later it joined forces with Rogue and took its spot in the LEC, Europe's top League of Legends league.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 2,
+        "name": "Ibai Llanos",
+        "shirt": [
+          255,
+          255,
+          255
+        ],
+        "hair": [
+          120,
+          80,
+          50
+        ],
+        "event": "trophy",
+        "value_text": "LEC",
+        "label": "Europe's top LoL league, 2023"
+      }
+    },
+    {
+      "text": "2021: launch at Palau Sant Jordi. 2022: Rogue merger. 2024: MAD Lions merger, Movistar KOI.",
+      "tts": "Launched at Palau Sant Jordi in Barcelona. In twenty twenty-four a merger with MAD Lions made it Movistar KOI.",
+      "scene": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "2021",
+            "label": "KOI founded with Piqué"
+          },
+          {
+            "year": "2022",
+            "label": "Joins forces with Rogue, LEC spot"
+          },
+          {
+            "year": "2024",
+            "label": "Merger with MAD Lions: Movistar KOI"
+          }
+        ]
+      }
+    },
+    {
+      "text": "#1 Nadeshot's 100 Thieves: $60M raised at a $460M valuation (Dec 2021).",
+      "tts": "Number one. Nadeshot founded one hundred Thieves as an esports team and apparel brand. In December twenty twenty-one it raised sixty million at a four hundred sixty million dollar valuation.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 1,
+        "name": "Nadeshot",
+        "shirt": [
+          200,
+          30,
+          40
+        ],
+        "hair": [
+          50,
+          35,
+          25
+        ],
+        "event": "money",
+        "value_text": "$460M",
+        "label": "valuation, December 2021"
+      }
+    },
+    {
+      "text": "Up from $160M in 2019. Co-owners: Valkyrae and CouRage.",
+      "tts": "Up from one hundred sixty million in twenty nineteen. Co-owners include streamers Valkyrae and CouRage.",
+      "scene": {
+        "type": "counter",
+        "label": "100 Thieves valuation",
+        "from": 160,
+        "to": 460,
+        "unit": "$M",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Cookies, an esports club, and a half-billion-dollar brand, all born on stream. Follow for more creator stories.",
+      "tts": "Cookies, an esports club, and a half-billion-dollar brand, all born on stream. Follow for more creator stories.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    }
+  ],
+  "title": "3 Streamers Who Turned Streams Into Companies",
+  "description": "Pokimane's Myna Snacks, Ibai's KOI and Nadeshot's 100 Thieves: three businesses built from a stream, ranked. Sources: Business Wire, Food Dive and esports.gg on Myna Snacks (businesswire.com/news/home/20231113316356/en); Wikipedia (Movistar KOI), esports.net and RiftFeed on KOI and the Rogue merger; Bloomberg, Tubefilter and Front Office Sports on 100 Thieves' $460M valuation (bloomberg.com/news/articles/2021-12-02/gaming-company-100-thieves-is-now-worth-460-million).",
+  "hashtags": [
+    "#pokimane",
+    "#ibai",
+    "#nadeshot",
+    "#100thieves",
+    "#streamers"
+  ],
+  "sources": [
+    {
+      "claim": "Myna Snacks launched Nov 13, 2023, co-founded by Pokimane and CPG veteran Darcey Macken (ex-Kellogg's); first product Midnight Mini Cookies",
+      "url": "https://www.businesswire.com/news/home/20231113316356/en/Myna-Snacks-Launches-to-Bring-Health-Flavor-and-Fun-to-Snacking-in-the-Digital-Age",
+      "estado": "CORROBORADO (comunicado oficial)"
+    },
+    {
+      "claim": "Myna Snacks mini cookies: gluten-free, dairy-free, $28 per four-pack online, retail postponed to the following year",
+      "url": "https://www.fooddive.com/news/myna-snacks-gamers-pokimane-mini-cookies-twitch-streamer-kellogg-noosa-darcey-macken/699408/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Pokimane launches Myna, a snack line aimed at gamers and long streaming sessions",
+      "url": "https://esports.gg/news/streamers/pokimane-launches-myna-a-healthy-snack-food-line-after-health-issues",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "KOI founded by Ibai Llanos and Gerard Piqué (announced Sept 2021, launch event Dec 2021 at Palau Sant Jordi); Oct 2022 deal with Rogue; Dec 2024 merger with MAD Lions into Movistar KOI",
+      "url": "https://en.wikipedia.org/wiki/Movistar_KOI",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "KOI reportedly set merger with Rogue (Oct 2022), keeping Rogue's LEC spot",
+      "url": "https://www.esports.net/news/koi-reportedly-agree-to-merger-with-rogue/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Rogue joins forces with KOI; Rogue's rosters compete under the KOI name in 2023",
+      "url": "https://riftfeed.gg/lol-news/rogue-joins-forces-with-koi",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "100 Thieves raised $60M Series C at a $460M valuation (Dec 2, 2021); Nadeshot founded it (2016 Call of Duty team, relaunched Nov 2017 as esports/apparel lifestyle brand); co-owners Valkyrae and CouRage",
+      "url": "https://www.bloomberg.com/news/articles/2021-12-02/gaming-company-100-thieves-is-now-worth-460-million",
+      "estado": "CORROBORADO (Bloomberg para la ronda; Dexerto y Wikipedia para el origen: equipo de CoD en 2016, relanzado en 2017 como marca de ropa y esports)"
+    },
+    {
+      "claim": "100 Thieves raises $60M at $460M valuation; about $160M valuation at Series B (2019)",
+      "url": "https://tubefilter.com/2021/12/02/100-thieves-raises-60-million-at-460-million-valuation/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "100 Thieves valued at $460M after $60M raise",
+      "url": "https://frontofficesports.com/article/100-thieves-valued-at-460m-after-60m-raise/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "100 Thieves Series C press release",
+      "url": "https://www.businesswire.com/news/home/20211202005656/en",
+      "estado": "CORROBORADO (comunicado oficial)"
+    }
+  ],
+  "descartado": "Candidatos descartados por falta de cifras publicadas por prensa reconocida: Ludwig (Mogul Moves/Offbrand) y Asmongold (OTK/Starforge Systems). MrBeast (Feastables) descartado por no ser streamer. La polemica por la receta de las galletitas de Myna no entra (regla: solo hechos positivos o neutros). Verificacion 08/11/2026: se quito el precio de lanzamiento ($28 por cuatro galletitas) y toda alusion a salud porque son el eje de la polemica de Myna; se corrigio 'started as an apparel brand' por 'esports team and apparel brand' (100 Thieves nacio como equipo de Call of Duty en 2016 y se relanzo en 2017)."
+}

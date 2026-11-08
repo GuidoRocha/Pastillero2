@@ -1,0 +1,182 @@
+{
+  "slug": "panama-canal-lifts-ships-with-gravity",
+  "niche": "engineering",
+  "voice": "af_heart",
+  "accent": [
+    0,
+    150,
+    199
+  ],
+  "hook": "The Panama Canal lifts giant ships 85 feet with zero pumps.",
+  "lines": [
+    {
+      "text": "The Panama Canal lifts giant ships 85 feet with zero pumps.",
+      "tts": "The Panama Canal lifts giant ships eighty-five feet, with zero pumps.",
+      "scene": {
+        "type": "text",
+        "big": "85 ft",
+        "small": "26 meters up, with nothing but water and gravity"
+      }
+    },
+    {
+      "text": "The canal isn't flat. Its middle is Gatun Lake, 26 meters above both oceans.",
+      "tts": "The canal isn't flat. Its middle is Gatun Lake, twenty-six meters above both oceans.",
+      "scene": {
+        "type": "counter",
+        "label": "Gatun Lake above sea level",
+        "from": 0,
+        "to": 26,
+        "unit": "m",
+        "format": "int"
+      }
+    },
+    {
+      "text": "So every ship climbs three lock steps up, crosses the lake, and takes three steps down.",
+      "tts": "So each ship climbs three locks up, crosses the lake, and steps three locks down.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Ocean",
+          "3 locks up",
+          "Gatun Lake",
+          "3 locks down",
+          "Ocean"
+        ]
+      }
+    },
+    {
+      "text": "A lock chamber is 110 feet wide and 1,000 feet long. The newer locks: 180 by 1,400.",
+      "tts": "A chamber is one hundred ten feet wide and a thousand feet long. The newer locks are even bigger.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Original lock",
+          "value": "110 × 1,000 ft"
+        },
+        "right": {
+          "label": "Neopanamax lock",
+          "value": "180 × 1,400 ft"
+        }
+      }
+    },
+    {
+      "text": "Gates close. Valves open. Lake water pours in through culverts inside the walls, and the ship floats up.",
+      "tts": "Gates close, valves open. Lake water pours in through culverts in the walls, and the ship floats up.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Gates close",
+          "Valves open",
+          "Water flows through wall culverts",
+          "Ship floats up"
+        ]
+      }
+    },
+    {
+      "text": "No pumps. The lake is higher, so water simply runs downhill into the chamber.",
+      "tts": "No pumps. The lake is higher, so water simply runs downhill into the chamber.",
+      "scene": {
+        "type": "text",
+        "big": "0 pumps",
+        "small": "water seeks its own level"
+      }
+    },
+    {
+      "text": "Each chamber fills in under 10 minutes with about 26.7 million gallons.",
+      "tts": "Each chamber fills in under ten minutes with about twenty-six point seven million gallons.",
+      "scene": {
+        "type": "counter",
+        "label": "Water per chamber",
+        "from": 0,
+        "to": 26.7,
+        "unit": "million gal",
+        "format": "float1"
+      }
+    },
+    {
+      "text": "A full transit uses about 52 million gallons of fresh water, all lost to the sea.",
+      "tts": "A full transit uses about fifty-two million gallons of fresh water, all lost to the sea.",
+      "scene": {
+        "type": "counter",
+        "label": "Fresh water per ship transit",
+        "from": 0,
+        "to": 52,
+        "unit": "million gal",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Rain refills the lake. The newer locks recycle water in side basins: about 48 million gallons.",
+      "tts": "Rain refills the lake. The newer locks recycle water in side basins: about forty-eight million gallons.",
+      "scene": {
+        "type": "bars",
+        "unit": "million gallons per transit",
+        "items": [
+          {
+            "label": "Original locks",
+            "value": 52
+          },
+          {
+            "label": "Neopanamax locks",
+            "value": 48
+          }
+        ]
+      }
+    },
+    {
+      "text": "A lake in the hills, gravity, a few gates: that's how ships cross a continent.",
+      "tts": "A lake in the hills, gravity, a few gates: that's how ships cross a continent. Follow for more engineering facts.",
+      "scene": {
+        "type": "text",
+        "big": "Gravity does the lifting",
+        "small": "Follow for more engineering facts"
+      }
+    }
+  ],
+  "title": "The Panama Canal Lifts Ships 85 Feet With Zero Pumps",
+  "description": "Ships are raised about 85 feet (26 m) from the ocean to Gatun Lake in three lock steps, cross the lake, and descend three steps on the other side. The original chambers are 110 ft wide and 1,000 ft long (the Neopanamax locks 180 by 1,400 ft). Water flows from the higher lake through culverts in the lock walls by gravity alone; each chamber takes about 26.7 million gallons and fills in under ten minutes. A full transit uses about 52 million gallons in the original locks and about 48 million in the new ones, which reuse water through side basins.\nSources: Britannica (Panama Canal: Locks); University of Florida Panama Canal Museum collection; Linda Hall Library (The Land Divided, the World United); Marine Insight; ASME; CCJ Digital; gCaptain/Reuters.",
+  "hashtags": [
+    "#PanamaCanal",
+    "#Engineering",
+    "#HowItWorks",
+    "#Ships",
+    "#Shorts"
+  ],
+  "sources": [
+    {
+      "claim": "Ships are lifted about 85 feet (26 m) to Gatun Lake, in three steps at Gatun Locks on the Atlantic side",
+      "url": "https://www.britannica.com/topic/Panama-Canal/Locks ; https://www.uflib.ufl.edu/spec/pcm/InterestingFacts.pdf",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "No pumps are used; water moves between lake and chambers by gravity through culverts in the side and center walls",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks ; https://www.marineinsight.com/guidelines/how-the-water-locks-of-panama-canal-work/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Each chamber needs about 26.7 million US gallons and fills in roughly 8 to 10 minutes",
+      "url": "https://www.lindahall.org/experience/digital-exhibitions/the-land-divided-the-world-united/08-locks ; https://en.wikipedia.org/wiki/Panama_Canal_locks ; https://www.marineinsight.com/guidelines/how-the-water-locks-of-panama-canal-work/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "A full transit uses about 52 million gallons (197 million liters) in the original locks; the new locks use about 48 million gallons (about 7 percent less) thanks to water-saving basins",
+      "url": "https://www.britannica.com/topic/Panama-Canal/Locks ; https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand ; https://gcaptain.com/panama-canal-forced-to-balance-shipping-demand-with-need-for-drinking-water",
+      "estado": "CORROBORADO (Reuters/gCaptain redondea a 51 millones)"
+    },
+    {
+      "claim": "Original chambers 110 ft wide, 1,050 ft gross / 1,000 ft usable length; Neopanamax chambers 180 ft by 1,400 ft",
+      "url": "https://en.wikipedia.org/wiki/Panamax ; https://www.ccjdigital.com/business/article/14933371/panamas-big-bet-part-1-canal-expansion-details ; https://www.dailyherald.com/?p=615351",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Water-saving basins of the new locks reuse 60 percent of the water per lockage",
+      "url": "https://www.asme.org/topics-resources/content/panama-canal-expands-to-meet-demand",
+      "estado": "SIN VERIFICAR (una sola fuente en esta busqueda; no entra al guion, se usa el dato de Britannica de 48 millones)"
+    },
+    {
+      "claim": "The canal opened in 1914",
+      "url": "",
+      "estado": "SIN VERIFICAR en esta busqueda (no entra al guion)"
+    }
+  ]
+}

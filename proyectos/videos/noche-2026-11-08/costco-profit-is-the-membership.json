@@ -1,0 +1,197 @@
+{
+  "slug": "costco-profit-is-the-membership",
+  "niche": "business",
+  "voice": "am_michael",
+  "accent": [
+    39,
+    174,
+    96
+  ],
+  "hook": "Costco barely profits on products. Half its profit is your membership.",
+  "lines": [
+    {
+      "text": "Costco barely profits on products. Half its profit is your membership.",
+      "tts": "Costco barely profits on products. Half its profit is your membership.",
+      "scene": {
+        "type": "text",
+        "big": "$5.3B",
+        "small": "membership fees in fiscal 2025: about half of Costco's operating profit"
+      }
+    },
+    {
+      "text": "In fiscal 2025, Costco sold about $270 billion of merchandise.",
+      "tts": "In fiscal twenty twenty-five, Costco sold about two hundred seventy billion dollars of merchandise.",
+      "scene": {
+        "type": "counter",
+        "label": "Net sales, fiscal 2025",
+        "from": 0,
+        "to": 270,
+        "unit": "billion $",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Gross margin: just 11%. On a $100 cart, $89 goes straight back to suppliers.",
+      "tts": "Its gross margin was just eleven percent. On a hundred-dollar cart, eighty-nine dollars go straight back to suppliers.",
+      "scene": {
+        "type": "bars",
+        "unit": "$ of every $100 sold",
+        "items": [
+          {
+            "label": "Cost of goods",
+            "value": 89
+          },
+          {
+            "label": "Gross margin",
+            "value": 11
+          }
+        ]
+      }
+    },
+    {
+      "text": "Then come warehouses, staff, electricity. Operating income: $10.4 billion.",
+      "tts": "Then come warehouses, staff, electricity. What's left is operating income: ten point four billion dollars.",
+      "scene": {
+        "type": "counter",
+        "label": "Operating income, fiscal 2025",
+        "from": 0,
+        "to": 10.4,
+        "unit": "billion $",
+        "format": "float1"
+      }
+    },
+    {
+      "text": "Membership fees alone brought in $5.3 billion. That's 51% of all operating income.",
+      "tts": "Membership fees alone brought in five point three billion. That's fifty-one percent of all operating income.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Membership fees",
+          "value": "$5.3B"
+        },
+        "right": {
+          "label": "Operating income",
+          "value": "$10.4B"
+        }
+      }
+    },
+    {
+      "text": "Strip the fees out, and Costco's operating margin on merchandise is under 2%.",
+      "tts": "Strip the fees out, and Costco's operating margin on merchandise is under two percent.",
+      "scene": {
+        "type": "counter",
+        "label": "Operating margin on products, without fees",
+        "from": 0,
+        "to": 1.9,
+        "unit": "%",
+        "format": "float1"
+      }
+    },
+    {
+      "text": "That's the model: sell near cost so the deal feels obvious, and people pay a yearly fee just to shop.",
+      "tts": "That's the model. Sell near cost so the deal feels obvious, and people pay a yearly fee just to shop.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "Sell near cost",
+          "Members feel the deal",
+          "They pay the yearly fee",
+          "Fees = half the profit"
+        ]
+      }
+    },
+    {
+      "text": "And they keep paying: 92% of U.S. members renew every year.",
+      "tts": "And they keep paying. Ninety-two percent of U.S. members renew every year.",
+      "scene": {
+        "type": "counter",
+        "label": "U.S. renewal rate",
+        "from": 0,
+        "to": 92,
+        "unit": "%",
+        "format": "int"
+      }
+    },
+    {
+      "text": "The hot dog and soda combo has cost $1.50 since 1985. Not a snack. A signal.",
+      "tts": "The hot dog and soda combo has cost a dollar fifty since nineteen eighty-five. Not a snack. A signal.",
+      "scene": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "1985",
+            "label": "Hot dog + soda: $1.50"
+          },
+          {
+            "year": "2025",
+            "label": "Still $1.50"
+          },
+          {
+            "year": "CEO",
+            "label": "\"Won't change while I'm around\""
+          }
+        ]
+      }
+    },
+    {
+      "text": "Costco isn't a store with members. It's a membership with a store attached.",
+      "tts": "Costco isn't a store with members. It's a membership with a store attached. Follow for more business facts.",
+      "scene": {
+        "type": "text",
+        "big": "A membership with a store attached",
+        "small": "Follow for more business facts"
+      }
+    }
+  ],
+  "title": "Costco Barely Profits on Products. The Membership Is the Business",
+  "description": "In fiscal 2025 (ended August 31, 2025) Costco reported total revenue of $275.2 billion, membership fees of $5.32 billion and operating income of $10.38 billion, so fees were about 51% of operating income. Gross margin was about 11.1%; without the fees, operating margin on merchandise is under 2%. U.S. renewal rate about 92%. The $1.50 hot dog and soda combo has held its price since 1985. Education, not advice.\nSources: Costco Q4 and fiscal 2025 results press release; Zacks; Retail Insider (Bruce Winder); The Spokesman-Review; Fox Business; Business Insider; RetailWire.",
+  "hashtags": [
+    "#Costco",
+    "#Business",
+    "#Economics",
+    "#Retail",
+    "#Shorts"
+  ],
+  "sources": [
+    {
+      "claim": "Fiscal 2025: total revenue $275,235M, membership fees $5,323M, operating income $10,383M, net income about $8.1B",
+      "url": "https://s201.q4cdn.com/287523651/files/doc_news/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Operating-Results-2025.pdf ; https://www.zacks.com/stock/news/2794707/costco-membership-fees-surge-in-2025-what-investors-should-track-next ; https://rallies.ai/news/costcos-membership-fees-reach-53-billion-as-net-sales-climb-8-and-27-new-warehouses-open",
+      "estado": "CORROBORADO (comunicado oficial de resultados)"
+    },
+    {
+      "claim": "Membership fees are about 51% of operating income (5.323 / 10.383); net sales about $269.9B (275.2 minus 5.3); operating margin on merchandise without fees about 1.9% ((10.383 - 5.323) / 269.9)",
+      "url": "https://s201.q4cdn.com/287523651/files/doc_news/Costco-Wholesale-Corporation-Reports-Fourth-Quarter-and-Fiscal-Year-2025-Operating-Results-2025.pdf",
+      "estado": "CORROBORADO (aritmetica directa sobre cifras oficiales)"
+    },
+    {
+      "claim": "Fiscal 2025 gross margin rate about 11.1%, up 10 basis points from 2024",
+      "url": "https://retail-insider.com/retail-insider/2025/09/costco-wholesale-corp-4th-q-fiscal-2025-earnings-review-commentary-bruce-winder/ ; https://fintool.com/app/research/companies/COST/earnings/Q4%202025",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Membership renewal rate about 92% in the U.S. and about 90% worldwide at the end of fiscal 2025",
+      "url": "https://www.zacks.com/stock/news/2794707/costco-membership-fees-surge-in-2025-what-investors-should-track-next ; https://www.spokesman.com/stories/2025/oct/17/costco-tested-members-with-higher-fees-the-results/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "The hot dog and soda combo has cost $1.50 since 1985; CEO Ron Vachris said the price will not change as long as he is around",
+      "url": "https://www.foxbusiness.com/lifestyle/why-costco-hot-dogs-have-kept-1-50-price-tag-since-1985 ; https://www.businessinsider.in/why-costco-food-courts-have-charged-1-50-for-hot-dogs-since-1985-according-to-employees/articleshow/63696676.cms ; https://retailwire.com/costcos-hot-dog-remains-at-1-50-despite-prices-spiking-elsewhere/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Inflation-adjusted the 1985 combo would cost about $4.21 today; Costco sells over 100 million hot dogs a year",
+      "url": "https://www.foxbusiness.com/lifestyle/why-costco-hot-dogs-have-kept-1-50-price-tag-since-1985",
+      "estado": "SIN VERIFICAR (una sola fuente, no entra al guion)"
+    },
+    {
+      "claim": "Costco caps markups at 14 to 15 percent",
+      "url": "",
+      "estado": "SIN VERIFICAR (no aparecio ninguna fuente de la empresa; no entra al guion)"
+    },
+    {
+      "claim": "Membership fee is $65 a year for the basic tier",
+      "url": "",
+      "estado": "SIN VERIFICAR en esta busqueda (no entra al guion)"
+    }
+  ]
+}

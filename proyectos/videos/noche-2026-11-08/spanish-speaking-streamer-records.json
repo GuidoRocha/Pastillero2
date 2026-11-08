@@ -1,0 +1,210 @@
+{
+  "slug": "spanish-speaking-streamer-records",
+  "niche": "streamers",
+  "voice": "af_heart",
+  "accent": [
+    255,
+    170,
+    0
+  ],
+  "hook": "Spanish-speaking streamers set 3 of the biggest records in live streaming.",
+  "lines": [
+    {
+      "text": "Spanish-speaking streamers set 3 of the biggest records in live streaming.",
+      "tts": "Spanish-speaking streamers set three of the biggest records in live streaming.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    },
+    {
+      "text": "#3 TheGrefg (Spain) — 2.4M viewers for a Fortnite skin reveal, January 2021.",
+      "tts": "Number three. TheGrefg, from Spain. January twenty twenty-one: he revealed his Fortnite skin live, and two point four million watched. A Twitch record then.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 3,
+        "name": "TheGrefg",
+        "shirt": [
+          30,
+          144,
+          255
+        ],
+        "hair": [
+          40,
+          30,
+          20
+        ],
+        "event": "game",
+        "value_text": "2.4M",
+        "label": "peak viewers"
+      }
+    },
+    {
+      "text": "Since that night, every all-time Twitch viewer record has belonged to a Spanish streamer.",
+      "tts": "Since then, every all-time Twitch viewer record has belonged to a Spanish streamer.",
+      "scene": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "2021",
+            "label": "TheGrefg, 2.4M"
+          },
+          {
+            "year": "2022",
+            "label": "Ibai, 3.3M"
+          },
+          {
+            "year": "2025",
+            "label": "Ibai, 9.3M"
+          }
+        ]
+      }
+    },
+    {
+      "text": "#2 Kings League final (Piqué & Ibai) — 92,522 fans at Camp Nou, March 2023.",
+      "tts": "Number two. The Kings League, founded by Gerard Piqué with Ibai Llanos. Its first final, March twenty twenty-three, sold out Camp Nou: ninety-two thousand five hundred twenty-two fans.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 2,
+        "name": "Ibai Llanos",
+        "shirt": [
+          230,
+          60,
+          60
+        ],
+        "hair": [
+          60,
+          40,
+          30
+        ],
+        "event": "crowd",
+        "value_text": "92,522",
+        "label": "fans at Camp Nou"
+      }
+    },
+    {
+      "text": "Online peak: 2.16M across Twitch, YouTube and TikTok. The biggest streamer-run live event ever.",
+      "tts": "Online it peaked at two point one six million across Twitch, YouTube and TikTok. The biggest streamer-run live event ever.",
+      "scene": {
+        "type": "text",
+        "big": "2.16M",
+        "small": "peak viewers online: Twitch + YouTube + TikTok"
+      }
+    },
+    {
+      "text": "#1 Westcol (Colombia) — Stream Fighters 4, 4.6M viewers, Kick's all-time record, Oct 2025.",
+      "tts": "Number one. Westcol, from Colombia. Stream Fighters four, his boxing event in Bogotá, October twenty twenty-five, hit a reported four point six million viewers. Kick's all-time record.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 1,
+        "name": "Westcol",
+        "shirt": [
+          20,
+          20,
+          20
+        ],
+        "hair": [
+          30,
+          20,
+          10
+        ],
+        "event": "viewers",
+        "value_text": "4.6M",
+        "label": "Kick all-time peak"
+      }
+    },
+    {
+      "text": "Kick record: 4.6M (Westcol) vs Twitch record: 9.3M (Ibai). Both in Spanish.",
+      "tts": "Only Ibai's Velada has gone bigger: nine point three million on Twitch. Two platform records, both in Spanish.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Kick record, Westcol",
+          "value": "4.6M"
+        },
+        "right": {
+          "label": "Twitch record, Ibai",
+          "value": "9.3M"
+        }
+      }
+    },
+    {
+      "text": "Two platforms, two records, one language. Follow for more streaming records.",
+      "tts": "Two platforms, two records, one language. Follow for more streaming records.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    }
+  ],
+  "title": "3 Records Spanish-Speaking Streamers Own (Twitch, Kick and a Stadium)",
+  "description": "TheGrefg's 2.4M Twitch record (Jan 2021), the Kings League final that sold out Camp Nou with 92,522 fans (March 2023, 2.16M online peak) and Westcol's Stream Fighters 4, Kick's all-time record with a reported 4.6M peak (Oct 2025).\n\nSources:\n- TheGrefg: https://digitaltveurope.com/2021/01/12/twitch-streamer-thegrefg-sets-new-record-of-2-4-million-concurrent-viewers | https://shacknews.com/article/122155/twitch-streamer-thegrefg-breaks-concurrent-viewer-record-with-over-24-million-viewers\n- Kings League final: https://gizmodo.com/pique-kings-league-camp-nou-final-contreras-el-barrio-1850267466 | https://www.tubefilter.com/2023/03/27/kings-league-twitch-streamer-ibai-the-grefg-fc-barcelona-camp-nou/ | https://sportbusiness.com/news/piques-kings-league-draws-over-two-million-viewers-for-camp-nou-finale | https://diariodelosandes.com/la-kings-league-bate-records-en-el-camp-nou-y-por-streaming\n- Westcol / Kick record: https://www.tubefilter.com/2025/10/21/influencer-boxing-westcol-stream-fighters-kick-record/ | https://streamscharts.com/news/kick-october-2025-recap | https://www.netinfluencer.com/colombian-creators-boxing-event-breaks-kick-streaming-record-with-4-6m-concurrent-viewers\n- Ibai 9.3M Twitch record: https://www.tubefilter.com/2025/07/28/ibai-llanos-la-velada-del-ano-v-twitch-record-influencer-boxing/",
+  "hashtags": [
+    "#ibai",
+    "#westcol",
+    "#thegrefg",
+    "#kingsleague",
+    "#kick"
+  ],
+  "sources": [
+    {
+      "claim": "TheGrefg: 2,4M simultáneos el 11/01/2021, récord de Twitch en ese momento",
+      "url": "https://digitaltveurope.com/2021/01/12/twitch-streamer-thegrefg-sets-new-record-of-2-4-million-concurrent-viewers",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "TheGrefg 2,4M (segunda fuente)",
+      "url": "https://shacknews.com/article/122155/twitch-streamer-thegrefg-breaks-concurrent-viewer-record-with-over-24-million-viewers",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Final de la Kings League (26/03/2023): 92.522 personas en el Camp Nou, entradas agotadas; el mayor evento en vivo organizado por streamers",
+      "url": "https://gizmodo.com/pique-kings-league-camp-nou-final-contreras-el-barrio-1850267466",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Kings League final: más de 90.000 personas en el Camp Nou y millones en línea; liga de Piqué con Ibai y TheGrefg",
+      "url": "https://www.tubefilter.com/2023/03/27/kings-league-twitch-streamer-ibai-the-grefg-fc-barcelona-camp-nou/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Kings League final: pico de más de 2M de espectadores sumando Twitch, YouTube y TikTok",
+      "url": "https://sportbusiness.com/news/piques-kings-league-draws-over-two-million-viewers-for-camp-nou-finale",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Kings League final: pico de 2.163.069 espectadores (EFE); 92.522 en el estadio",
+      "url": "https://diariodelosandes.com/la-kings-league-bate-records-en-el-camp-nou-y-por-streaming",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Westcol, Stream Fighters 4 (18/10/2025, Bogotá): pico de 4,6M simultáneos, récord histórico de Kick (cifra reportada por Kick)",
+      "url": "https://www.tubefilter.com/2025/10/21/influencer-boxing-westcol-stream-fighters-kick-record/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Stream Fighters 4: pico récord de 4,6M en Kick (Streams Charts)",
+      "url": "https://streamscharts.com/news/kick-october-2025-recap",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Stream Fighters 4: 4,6M simultáneos, récord de Kick (tercera fuente)",
+      "url": "https://www.netinfluencer.com/colombian-creators-boxing-event-breaks-kick-streaming-record-with-4-6m-concurrent-viewers",
+      "estado": "CORROBORADO (otras fuentes dicen 'poco menos de 4M'; por eso el guion dice 'reported peak')"
+    },
+    {
+      "claim": "Ibai, La Velada del Año V: 9,3M, récord histórico de Twitch",
+      "url": "https://www.tubefilter.com/2025/07/28/ibai-llanos-la-velada-del-ano-v-twitch-record-influencer-boxing/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Spreen: pico de 739.198 espectadores en su canal de Kick durante Dedsafio 4 (récord personal)",
+      "url": "https://streamscharts.com/news/dedsafio-4-kick-viewership",
+      "estado": "SIN VERIFICAR (una sola fuente y sin fecha confirmada): NO entra al guion"
+    },
+    {
+      "claim": "Coscu: no se encontró ningún récord de plataforma con cifra y fecha en prensa reconocida",
+      "url": "https://culturageek.com.ar/ranking-streamers-argentinos/",
+      "estado": "SIN VERIFICAR: NO entra al guion"
+    }
+  ],
+  "descartado": "Ninguno (el tema se mantuvo). Spreen y Coscu quedaron afuera: para Spreen solo había una fuente (Streams Charts, 739K en Dedsafio 4) sin fecha; para Coscu no apareció ningún récord de plataforma verificable. Se incluyó a Westcol (Colombia) y a la Kings League de Piqué e Ibai en su lugar."
+}

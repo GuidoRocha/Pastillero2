@@ -1,0 +1,222 @@
+{
+  "slug": "biggest-charity-streams",
+  "niche": "streamers",
+  "voice": "am_adam",
+  "accent": [
+    46,
+    204,
+    113
+  ],
+  "hook": "3 charity streams broke records. The biggest topped €32 million.",
+  "lines": [
+    {
+      "text": "3 charity streams broke records. The biggest topped €32 million.",
+      "tts": "Three charity streams broke records. The biggest one topped thirty-two million euros.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    },
+    {
+      "text": "#3 Awesome Games Done Quick 2022 — $3.4M for cancer prevention in one week.",
+      "tts": "Number three. Awesome Games Done Quick, January twenty twenty-two. One week of speedruns, fully online, raised three point four million dollars for cancer prevention.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 3,
+        "name": "Games Done Quick",
+        "shirt": [
+          0,
+          150,
+          136
+        ],
+        "hair": [
+          80,
+          50,
+          30
+        ],
+        "event": "money",
+        "value_text": "$3.4M",
+        "label": "raised in one week"
+      }
+    },
+    {
+      "text": "49,000+ donations, average $69.48. Old record: $3.16M (AGDQ 2020).",
+      "tts": "Over forty-nine thousand donations, about sixty-nine dollars each. It beat the event's own record from twenty twenty.",
+      "scene": {
+        "type": "bars",
+        "unit": "$M",
+        "items": [
+          {
+            "label": "AGDQ 2020",
+            "value": 3.16
+          },
+          {
+            "label": "AGDQ 2022",
+            "value": 3.42
+          }
+        ]
+      }
+    },
+    {
+      "text": "#2 The Yogscast's Jingle Jam 2017 — $5.2M in one December.",
+      "tts": "Number two. The Yogscast's Jingle Jam, December twenty seventeen. A month of charity streams by the British gaming group raised five point two million dollars.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 2,
+        "name": "Yogscast Jingle Jam",
+        "shirt": [
+          200,
+          30,
+          30
+        ],
+        "hair": [
+          230,
+          200,
+          80
+        ],
+        "event": "money",
+        "value_text": "$5.2M",
+        "label": "raised in Dec 2017"
+      }
+    },
+    {
+      "text": "148,853 donors. Lifetime total at the time: $11M.",
+      "tts": "Nearly one hundred forty-nine thousand people donated, pushing the group's lifetime total past eleven million.",
+      "scene": {
+        "type": "counter",
+        "label": "Jingle Jam 2017 donors",
+        "from": 0,
+        "to": 148853,
+        "unit": "donors",
+        "format": "int"
+      }
+    },
+    {
+      "text": "#1 ZEvent 2026 — French streamers raised €32.9M in three days, September 2026.",
+      "tts": "Number one. Z Event, September twenty twenty-six. Its tenth and final edition, in Montpellier: France's biggest streamers spent three days together and raised thirty-two point nine million euros.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 1,
+        "name": "ZEvent",
+        "shirt": [
+          30,
+          60,
+          200
+        ],
+        "hair": [
+          30,
+          30,
+          30
+        ],
+        "event": "money",
+        "value_text": "€32.9M",
+        "label": "raised in 3 days"
+      }
+    },
+    {
+      "text": "2022: €10.2M → 2025: €16.2M → 2026: €32.9M. Nearly double its own record from the year before.",
+      "tts": "Its previous best was about sixteen million euros, set in twenty twenty-five. The final edition nearly doubled it.",
+      "scene": {
+        "type": "bars",
+        "unit": "€M",
+        "items": [
+          {
+            "label": "ZEvent 2022",
+            "value": 10.2
+          },
+          {
+            "label": "ZEvent 2025",
+            "value": 16.2
+          },
+          {
+            "label": "ZEvent 2026",
+            "value": 32.9
+          }
+        ]
+      }
+    },
+    {
+      "text": "Nearly €33 million from three days of gaming. Follow for more streamer records.",
+      "tts": "Nearly thirty-three million euros from three days of gaming. Follow for more streamer records.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    }
+  ],
+  "title": "3 Record-Breaking Charity Streams (€32.9 Million in Three Days)",
+  "description": "Awesome Games Done Quick 2022 ($3.4M for the Prevent Cancer Foundation), the Yogscast's Jingle Jam 2017 ($5.2M) and ZEvent 2026 (€32,891,874 in its tenth and final edition, nearly double the 2025 total).\n\nSources:\n- AGDQ 2022: https://www.engadget.com/awesome-games-done-quick-2022-charity-record-212418233.html | https://gamesradar.com/speedrunning-event-agdq-raises-record-breaking-dollar34-million-for-charity | https://preventcancer.org/news/games-done-quick-sets-new-record-raises-3-4-million-for-the-prevent-cancer-foundation-at-annual-gaming-marathon/\n- Jingle Jam 2017: https://www.tubefilter.com/2018/01/08/yogscast-jingle-jam-2017-fundraising/ | https://www.thepinknews.com/2025/12/04/the-yogscast-1-million-milestone-jingle-jam\n- ZEvent 2026: https://www.helloasso.com/blog/zevent-2026/ | https://www.journaldunet.com/business/1554451-le-zevent-2026-bat-un-record-en-recoltant-32-8-millions-d-euros-en-trois-jours-pour-sa-derniere-edition/ | https://www.parismatch.be/actualites/monde/2026/09/07/record-au-zevent-pres-de-33-millions-deuros-recoltes-cest-vraiment-merveilleux-JJXQANQFLNGFBN7T7O7IPCD3VA/\n- ZEvent 2025: https://www.tubefilter.com/2025/09/09/france-streamer-charity-drive-zevent-16-million/ | https://widgets.sportskeeda.com/us/streamers/news-what-zevent-french-streamers-raise-16-million-charity\n- ZEvent 2022 total: https://www.breakflip.com/actualites/16622.html | https://www.nrj.fr/people/zevent-combien-dargent-chaque-edition-a-t-elle-rapporte-tous-les-chiffres-avant-le-record-de-2025-71365192",
+  "hashtags": [
+    "#charitystream",
+    "#gamesdonequick",
+    "#zevent",
+    "#twitch",
+    "#streaming"
+  ],
+  "sources": [
+    {
+      "claim": "AGDQ 2022 (9-16/01/2022, online) recaudó un récord de 3,4M de dólares para la Prevent Cancer Foundation",
+      "url": "https://www.engadget.com/awesome-games-done-quick-2022-charity-record-212418233.html",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "AGDQ 2022: 3.416.729 dólares; más de 49.000 donaciones, promedio 69,48 dólares; récord anterior AGDQ 2020 con 3.164.002",
+      "url": "https://gamesradar.com/speedrunning-event-agdq-raises-record-breaking-dollar34-million-for-charity",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "AGDQ 2022: comunicado oficial de la Prevent Cancer Foundation, más de 3,4M, mayor total de un solo evento GDQ",
+      "url": "https://preventcancer.org/news/games-done-quick-sets-new-record-raises-3-4-million-for-the-prevent-cancer-foundation-at-annual-gaming-marathon/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Jingle Jam 2017 cerró en un récord de 5,2M de dólares y llevó el total histórico del grupo a 11M",
+      "url": "https://www.tubefilter.com/2018/01/08/yogscast-jingle-jam-2017-fundraising/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Jingle Jam 2017: récord de la serie, 148.853 donantes y 3.894.251 libras (equivalente a los 5,2M de dólares)",
+      "url": "https://www.thepinknews.com/2025/12/04/the-yogscast-1-million-milestone-jingle-jam",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "ZEvent 2026 (3 al 6/7 de septiembre de 2026, Corum de Montpellier, décima y última edición): 32.891.874 €, casi el doble de 2025",
+      "url": "https://www.helloasso.com/blog/zevent-2026/",
+      "estado": "CORROBORADO (verificador 08/11/2026)"
+    },
+    {
+      "claim": "ZEvent 2026: 32,9 millones de euros en tres días, récord del evento",
+      "url": "https://www.journaldunet.com/business/1554451-le-zevent-2026-bat-un-record-en-recoltant-32-8-millions-d-euros-en-trois-jours-pour-sa-derniere-edition/",
+      "estado": "CORROBORADO (verificador 08/11/2026)"
+    },
+    {
+      "claim": "ZEvent 2026: cerca de 33 millones de euros, récord (tercera fuente)",
+      "url": "https://www.parismatch.be/actualites/monde/2026/09/07/record-au-zevent-pres-de-33-millions-deuros-recoltes-cest-vraiment-merveilleux-JJXQANQFLNGFBN7T7O7IPCD3VA/",
+      "estado": "CORROBORADO (verificador 08/11/2026)"
+    },
+    {
+      "claim": "ZEvent 2025 recaudó más de 16M de euros, nuevo máximo del evento (septiembre 2025)",
+      "url": "https://www.tubefilter.com/2025/09/09/france-streamer-charity-drive-zevent-16-million/",
+      "estado": "CORROBORADO (récord previo; superado por ZEvent 2026)"
+    },
+    {
+      "claim": "ZEvent 2025: 16 millones de euros, récord batido",
+      "url": "https://www.cbnews.fr/node/95026",
+      "estado": "CORROBORADO (récord previo; superado por ZEvent 2026)"
+    },
+    {
+      "claim": "ZEvent 2025: 16.179.096 euros; la prensa lo reporta como récord mundial de recaudación por streaming",
+      "url": "https://widgets.sportskeeda.com/us/streamers/news-what-zevent-french-streamers-raise-16-million-charity",
+      "estado": "CORROBORADO solo la cifra (16.179.096 € al cierre del directo); la frase 'récord mundial' se quitó del guion porque ZEvent 2026 la superó"
+    },
+    {
+      "claim": "ZEvent 2022: 10.182.126 euros (récord previo); ZEvent 2024: 10.145.881 euros",
+      "url": "https://www.breakflip.com/actualites/16622.html",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Cifras de cada edición de ZEvent antes del récord de 2025 (segunda fuente)",
+      "url": "https://www.nrj.fr/people/zevent-combien-dargent-chaque-edition-a-t-elle-rapporte-tous-les-chiffres-avant-le-record-de-2025-71365192",
+      "estado": "CORROBORADO"
+    }
+  ],
+  "descartado": "Ninguno. Se dejó afuera la cifra de Guinness (19,5M de dólares) porque no quedaba claro a qué evento corresponde. VERIFICADOR 08/11/2026: el puesto 1 pasó de ZEvent 2025 (16,2M €) a ZEvent 2026 (32,9M €, sept. 2026), porque el guion original había quedado viejo. Se quitó 'récord mundial' y el título 'biggest ever' (hay ediciones de Jingle Jam que superan a AGDQ 2022), reemplazado por 'record-breaking'. El total final de ZEvent 2025 varía según la fuente (16,2M al cierre del directo; 16,6M en prensa francesa posterior): el guion dice 'about sixteen million'."
+}

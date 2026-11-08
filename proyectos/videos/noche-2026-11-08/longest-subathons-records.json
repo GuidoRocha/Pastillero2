@@ -1,0 +1,217 @@
+{
+  "slug": "longest-subathons-records",
+  "niche": "streamers",
+  "voice": "af_bella",
+  "accent": [
+    255,
+    99,
+    71
+  ],
+  "hook": "3 marathon streams broke records. One lasted over 3 years.",
+  "lines": [
+    {
+      "text": "3 marathon streams broke records. One lasted over 3 years.",
+      "tts": "Three marathon streams broke records. One of them lasted over three years.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    },
+    {
+      "text": "#3 Ludwig — 31 days live, 282,000 subs, 2021.",
+      "tts": "Number three. Ludwig. March twenty twenty-one. A subathon planned for a day or two ran thirty-one days straight and ended near two hundred eighty-two thousand subscribers.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 3,
+        "name": "Ludwig",
+        "shirt": [
+          255,
+          140,
+          0
+        ],
+        "hair": [
+          90,
+          60,
+          30
+        ],
+        "event": "clock",
+        "value_text": "31 days",
+        "label": "live non-stop"
+      }
+    },
+    {
+      "text": "Planned: 24–48 hours. Actual: 31 days. Broke Ninja's 269,154 record.",
+      "tts": "That beat Ninja's twenty eighteen record of two hundred sixty-nine thousand, and set the template for every subathon since.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Planned",
+          "value": "24–48 h"
+        },
+        "right": {
+          "label": "Actual",
+          "value": "31 days"
+        }
+      }
+    },
+    {
+      "text": "#2 Kai Cenat — Mafiathon 2, about 728,000 subs in 30 days, Nov 2024.",
+      "tts": "Number two. Kai Cenat. Mafiathon two, November twenty twenty-four. Thirty days live, celebrity guests, and about seven hundred twenty-eight thousand subscribers.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 2,
+        "name": "Kai Cenat",
+        "shirt": [
+          20,
+          20,
+          20
+        ],
+        "hair": [
+          20,
+          15,
+          10
+        ],
+        "event": "trophy",
+        "value_text": "728K",
+        "label": "subs in 30 days"
+      }
+    },
+    {
+      "text": "Broke the old record on day 11. Hit 500,000 on Nov 22. Doubled the old mark.",
+      "tts": "He broke the old record on day eleven and doubled it by the end.",
+      "scene": {
+        "type": "counter",
+        "label": "Mafiathon 2 subscribers",
+        "from": 0,
+        "to": 728000,
+        "unit": "subs",
+        "format": "int"
+      }
+    },
+    {
+      "text": "#1 Emilycc — live since November 2021. Over 1,100 days by late 2024.",
+      "tts": "Number one. Emilycc. Her subathon began in November twenty twenty-one and never ended. By late twenty twenty-four it passed eleven hundred days, the longest stream in Twitch history.",
+      "scene": {
+        "type": "streamer_item",
+        "rank": 1,
+        "name": "Emilycc",
+        "shirt": [
+          255,
+          105,
+          180
+        ],
+        "hair": [
+          120,
+          60,
+          150
+        ],
+        "event": "clock",
+        "value_text": "1,100+ days",
+        "label": "longest stream ever"
+      }
+    },
+    {
+      "text": "Nov 2021: start → Nov 2022: one full year → Nov 2024: 1,104 days → 20,000 subs after Kai Cenat's shout-out.",
+      "tts": "Kai Cenat shouted her out that month, and she crossed twenty thousand subscribers two weeks later.",
+      "scene": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "Nov 2021",
+            "label": "Subathon starts"
+          },
+          {
+            "year": "Nov 2022",
+            "label": "First full year live"
+          },
+          {
+            "year": "Nov 2024",
+            "label": "1,104 days, Kai Cenat shout-out"
+          },
+          {
+            "year": "+2 weeks",
+            "label": "20,000 subscribers"
+          }
+        ]
+      }
+    },
+    {
+      "text": "Three years live. Nobody turned the camera off. Follow for more streamer stories.",
+      "tts": "Three years live, and nobody turned the camera off. Follow for more streamer stories.",
+      "scene": {
+        "type": "streamers_intro"
+      }
+    }
+  ],
+  "title": "3 Marathon Streams That Broke Twitch (One Has Lasted 3+ Years)",
+  "description": "Ludwig's 31-day subathon (2021, ~282,000 subs), Kai Cenat's Mafiathon 2 (Nov 2024, ~728,000 subs in 30 days) and Emilycc's never-ending subathon, past 1,100 days by November 2024.\n\nSources:\n- Ludwig: https://www.engadget.com/twitch-record-broken-234452712.html | https://www.shacknews.com/article/123844/ludwig-sets-new-twitch-subscriber-record-as-he-wraps-up-31-day-subathon | https://www.itv.com/news/2021-04-14/twitch-streamer-ludwig-ahgren-breaks-subscription-record-with-31-day-stint\n- Kai Cenat Mafiathon 2: https://www.complex.com/pop-culture/a/treyalston/kai-cenat-breaks-twitch-subscriber-record | https://www.nbcnewyork.com/news/business/money-report/streamer-kai-cenat-earns-millions-breaks-twitch-subscriber-record-during-30-day-livestream/6032827/ | https://cache.esports.gg/news/streamers/kai-cenat-breaks-500000-subs\n- Emilycc: https://dexerto.com/twitch/twitch-streamer-with-longest-subathon-ever-hits-20000-subs-after-kai-cenat-shoutout-3000267 | https://www.tubefilter.com/2024/11/27/kai-cenat-emilycc-twitch-longest-stream-subathon/ | https://www.buzzfeednews.com/article/kelseyweekman/emilycc-twitch-streamer-subathon-record",
+  "hashtags": [
+    "#twitch",
+    "#kaicenat",
+    "#ludwig",
+    "#subathon",
+    "#streaming"
+  ],
+  "sources": [
+    {
+      "claim": "Ludwig: subathon del 14/03/2021 al 13/04/2021 (31 días), récord de suscriptores de Twitch, superó los 269.154 de Ninja (2018)",
+      "url": "https://www.engadget.com/twitch-record-broken-234452712.html",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Ludwig cerró con unos 282.000 suscriptores; esperaba que durara entre 24 y 48 horas",
+      "url": "https://www.shacknews.com/article/123844/ludwig-sets-new-twitch-subscriber-record-as-he-wraps-up-31-day-subathon",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Ludwig rompe el récord de suscripciones con 31 días seguidos (ITV)",
+      "url": "https://www.itv.com/news/2021-04-14/twitch-streamer-ludwig-ahgren-breaks-subscription-record-with-31-day-stint",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Kai Cenat terminó Mafiathon 2 con 728.535 suscriptores, superando el récord anterior de Ironmouse",
+      "url": "https://www.complex.com/pop-culture/a/treyalston/kai-cenat-breaks-twitch-subscriber-record",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Kai Cenat llegó a casi 727.700 suscriptores a fin de noviembre de 2024 según un vocero de Twitch (cifra oficial); 30 días de stream",
+      "url": "https://www.nbcnewyork.com/news/business/money-report/streamer-kai-cenat-earns-millions-breaks-twitch-subscriber-record-during-30-day-livestream/6032827/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Kai Cenat superó el récord anterior el día 11 (12/11/2024) y llegó a 500.000 subs el 22/11/2024",
+      "url": "https://cache.esports.gg/news/streamers/kai-cenat-breaks-500000-subs",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Mafiathon 2 con invitados de Snoop Dogg a Kim Kardashian; récord histórico de subs",
+      "url": "https://www.pcgamer.com/hardware/streaming/kai-cenat-smashes-all-time-twitch-subs-record-during-marathon-livestream-featuring-everyone-from-snoop-dogg-to-kim-kardashian",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Emilycc: subathon más largo de la historia, 1.104 días a fines de noviembre de 2024; 20.000 subs tras el shout-out de Kai Cenat",
+      "url": "https://dexerto.com/twitch/twitch-streamer-with-longest-subathon-ever-hits-20000-subs-after-kai-cenat-shoutout-3000267",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Kai Cenat reconoció el subathon de tres años de Emilycc en su stream del 20/11/2024",
+      "url": "https://www.tubefilter.com/2024/11/27/kai-cenat-emilycc-twitch-longest-stream-subathon/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Emilycc empezó el subathon en noviembre de 2021 y fue la primera en completar un año entero",
+      "url": "https://www.buzzfeednews.com/article/kelseyweekman/emilycc-twitch-streamer-subathon-record",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Emilycc cruzó 20.000 suscriptores dos semanas después del shout-out de Kai Cenat (segunda fuente)",
+      "url": "https://sportskeeda.com/us/streamers/news-longest-twitch-subathon-record-holder-emilycc-crosses-20-000-subscribers-two-weeks-shoutout-kai-cenat",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Emilycc seguiría en vivo en su quinto año (nov. 2025)",
+      "url": "https://www.uniladtech.com/streaming/woman-streamed-every-second-of-life-three-years-887319-20250505",
+      "estado": "SIN VERIFICAR (una sola fuente; el guion solo afirma lo verificado hasta nov. 2024)"
+    }
+  ],
+  "descartado": "Ninguno. Para el puesto 1 se eligió a Emilycc (horas) en vez de Mafiathon 3 (subs) para no repetir el récord de Kai Cenat, que es el puesto 1 del video 5."
+}

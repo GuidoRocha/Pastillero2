@@ -1,0 +1,211 @@
+{
+ "slug": "biggest-multi-streamer-events",
+ "niche": "streamers",
+ "voice": "am_michael",
+ "accent": [
+  255,
+  193,
+  7
+ ],
+ "hook": "Three events put dozens of streamers online at once and broke records.",
+ "lines": [
+  {
+   "text": "Three events put dozens of streamers online at once and broke records.",
+   "tts": "Three events put dozens of streamers online at once and broke records.",
+   "scene": {
+    "type": "streamers_intro"
+   }
+  },
+  {
+   "text": "#3 Rust streamer servers — 1M+ viewers, Jan 3, 2021",
+   "tts": "Number three. Rust, January twenty twenty-one. OfflineTV's server and Spain's Egoland filled one game with dozens of top streamers.",
+   "scene": {
+    "type": "streamer_item",
+    "rank": 3,
+    "name": "Egoland & OfflineTV Rust",
+    "shirt": [
+     120,
+     90,
+     60
+    ],
+    "hair": [
+     200,
+     60,
+     60
+    ],
+    "event": "game",
+    "value_text": "1M+",
+    "label": "Rust viewers on Twitch"
+   }
+  },
+  {
+   "text": "A seven-year-old game passed 1,000,000 viewers — briefly Twitch's top game",
+   "tts": "On January third it passed one million concurrent viewers on Twitch, seven years after launch, briefly the top game on the platform.",
+   "scene": {
+    "type": "counter",
+    "label": "Rust viewers on Twitch",
+    "from": 0,
+    "to": 1000000,
+    "unit": "viewers",
+    "format": "int"
+   }
+  },
+  {
+   "text": "#2 Squid Craft Games — 2M+ peak viewers (2022), 200 creators (2023)",
+   "tts": "Number two. Squid Craft Games, Twitch Rivals' Minecraft Squid Game. The twenty twenty-two edition peaked above two million viewers, a Twitch Rivals record.",
+   "scene": {
+    "type": "streamer_item",
+    "rank": 2,
+    "name": "Squid Craft Games",
+    "shirt": [
+     230,
+     60,
+     120
+    ],
+    "hair": [
+     30,
+     30,
+     30
+    ],
+    "event": "viewers",
+    "value_text": "2M+",
+    "label": "peak viewers (2022)"
+   }
+  },
+  {
+   "text": "2023: 200 creators competing, about 190 channels live at once",
+   "tts": "In twenty twenty-three, two hundred creators competed, with about one hundred ninety channels live at the same time.",
+   "scene": {
+    "type": "counter",
+    "label": "channels live at once (2023)",
+    "from": 0,
+    "to": 190,
+    "unit": "channels",
+    "format": "int"
+   }
+  },
+  {
+   "text": "#1 LoL Worlds 2024 Final — 6.94M peak viewers, Nov 2, 2024",
+   "tts": "Number one. The League of Legends Worlds final, November twenty twenty-four. Six point nine four million peak viewers, the most watched esports match ever.",
+   "scene": {
+    "type": "streamer_item",
+    "rank": 1,
+    "name": "Worlds 2024 Final",
+    "shirt": [
+     20,
+     40,
+     90
+    ],
+    "hair": [
+     230,
+     200,
+     80
+    ],
+    "event": "trophy",
+    "value_text": "6.94M",
+    "label": "peak viewers"
+   }
+  },
+  {
+   "text": "Co-streams carried it — 2023's 6.4M record fell on the way to 6.94M",
+   "tts": "Co-streamers across dozens of channels carried it, and the twenty twenty-three record of six point four million fell on the way to six point nine four.",
+   "scene": {
+    "type": "bars",
+    "unit": "M peak viewers",
+    "items": [
+     {
+      "label": "Worlds 2023 final",
+      "value": 6.4
+     },
+     {
+      "label": "Worlds 2024 final",
+      "value": 6.94
+     }
+    ]
+   }
+  },
+  {
+   "text": "One final, dozens of co-streams, one record. Follow for more streaming records.",
+   "tts": "One final, dozens of co-streams, one record. Follow for more streaming records.",
+   "scene": {
+    "type": "streamers_intro"
+   }
+  }
+ ],
+ "title": "3 Biggest Multi-Streamer Events Ever",
+ "description": "When dozens or hundreds of channels go live on the same thing: the Rust streamer servers of January 2021, Twitch Rivals' Squid Craft Games and the co-streamed League of Legends Worlds 2024 final.\n\nSources:\n- PC Gamer on Rust passing 1M peak viewers: https://pcgamer.com/rust-tops-a-million-peak-viewers-on-twitch-thanks-to-dozens-of-big-time-streamers\n- PCGamesInsider on Rust's 1M+ concurrent viewers: https://www.pcgamesinsider.biz/news/71821/rust-had-over-one-million-concurrent-viewers-on-twitch/\n- GINX on OfflineTV and Egoland making Rust the most watched game: https://www.ginx.tv/en/rust-becomes-most-watched-on-twitch-thanks-to-offlinetv-and-egoland\n- Inven Global on Squid Craft Games' 2M+ Twitch Rivals record: https://invenglobal.com/articles/16246/squidcraft-twitch-rivals-new-record-concurrent-viewers\n- Streams Charts on Squid Craft Games records: https://streamscharts.com/news/squidcraft-games-streamers-records\n- Stream Hatchet on Squid Craft Games 2 (190 co-streaming channels): https://streamhatchet.com/blog/squid-craft-games-2/\n- Streams Charts on Squid Craft Games 2 (200 creators): https://streamscharts.com/news/twitch-rivals-squidcraft-games-2-how-watch\n- KitGuru on Worlds 2024's 6.94M peak: https://www.kitguru.net/gaming/joao-silva/league-of-legends-worlds-2024-hits-record-high-with-6-94m-peak-concurrent-viewers/\n- Esports.gg on the most-watched esports match: https://cache.esports.gg/news/league-of-legends/worlds-2024-finals-most-watched-esports-match\n- Linea Laterale on co-casting driving Worlds 2024 viewership: https://www.linealaterale.it/2024/11/12/how-co-casting-transformed-league-of-legends-worlds-2024-viewership/",
+ "hashtags": [
+  "#twitch",
+  "#rust",
+  "#squidcraft",
+  "#worlds2024",
+  "#leagueoflegends"
+ ],
+ "sources": [
+  {
+   "claim": "Rust topped 1M peak viewers on Twitch (Jan 3, 2021) thanks to dozens of big streamers on OfflineTV and Egoland servers",
+   "url": "https://pcgamer.com/rust-tops-a-million-peak-viewers-on-twitch-thanks-to-dozens-of-big-time-streamers",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Rust over 1M concurrent viewers on Twitch (second source)",
+   "url": "https://www.pcgamesinsider.biz/news/71821/rust-had-over-one-million-concurrent-viewers-on-twitch/",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Rust became most watched game on Twitch thanks to OfflineTV and Egoland servers",
+   "url": "https://www.ginx.tv/en/rust-becomes-most-watched-on-twitch-thanks-to-offlinetv-and-egoland",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Rust released (early access) December 2013, seven years before Jan 2021",
+   "url": "https://www.xataka.com.mx/videojuegos/rust-juego-supervivencia-regresa-a-vida-siete-anos-ser-lanzado-que-trata-como-jugarlo-requisitos-precio",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Egoland had 76 streamers",
+   "url": "https://www.levelup.com/noticias/657356/Rust-la-rompe-en-Twitch-gracias-a-Rubius-Auronplay-Ibai-TheGrefg-y-mas-streamers",
+   "estado": "SIN VERIFICAR (una sola fuente): no entra, se dice 'dozens'"
+  },
+  {
+   "claim": "Squid Craft Games (January 2022) peaked above 2M concurrent viewers (2.1-2.26M by tracker), Twitch Rivals record",
+   "url": "https://invenglobal.com/articles/16246/squidcraft-twitch-rivals-new-record-concurrent-viewers",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Squid Craft Games 2022 records (second source)",
+   "url": "https://streamscharts.com/news/squidcraft-games-streamers-records",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Squid Craft Games 2 (2023): about 190 co-streaming channels",
+   "url": "https://streamhatchet.com/blog/squid-craft-games-2/",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Squid Craft Games 2: 200 creators competing",
+   "url": "https://streamscharts.com/news/twitch-rivals-squidcraft-games-2-how-watch",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Worlds 2024 final: 6.94M peak concurrent viewers, esports record (Esports Charts)",
+   "url": "https://www.kitguru.net/gaming/joao-silva/league-of-legends-worlds-2024-hits-record-high-with-6-94m-peak-concurrent-viewers/",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Worlds 2024 final most-watched esports match in history; 2023 final 6.4M",
+   "url": "https://cache.esports.gg/news/league-of-legends/worlds-2024-finals-most-watched-esports-match",
+   "estado": "CORROBORADO"
+  },
+  {
+   "claim": "Caedrel peaked at 372K co-streaming Worlds 2024 — DUDOSO: Streams Charts da 403K para la final; cifra quitada del guion",
+   "url": "https://dexerto.com/league-of-legends/caedrels-lol-worlds-2024-co-streams-skyrocket-him-to-the-top-of-twitch-2953335",
+   "estado": "DUDOSO (fuentes en conflicto): no entra"
+  },
+  {
+   "claim": "Co-casters drove growth (se quitó del guion el dato 'Riot lowest peak since 2018', una sola fuente)",
+   "url": "https://www.linealaterale.it/2024/11/12/how-co-casting-transformed-league-of-legends-worlds-2024-viewership/",
+   "estado": "CORROBORADO solo la parte de co-streams"
+  }
+ ]
+}

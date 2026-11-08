@@ -1,0 +1,182 @@
+{
+  "slug": "gps-needs-einstein",
+  "niche": "technology",
+  "voice": "af_bella",
+  "accent": [
+    155,
+    89,
+    182
+  ],
+  "hook": "Without Einstein, your GPS would be six miles off by tomorrow.",
+  "lines": [
+    {
+      "text": "Without Einstein, your GPS would be 6 miles off by tomorrow.",
+      "tts": "Without Einstein, your GPS would be six miles off by tomorrow.",
+      "scene": {
+        "type": "text",
+        "big": "10 km / day",
+        "small": "GPS drift without Einstein's corrections. About 6 miles."
+      }
+    },
+    {
+      "text": "GPS satellites orbit about 20,200 km up, circling Earth twice a day.",
+      "tts": "GPS satellites orbit about twenty thousand two hundred kilometers up, circling Earth twice a day.",
+      "scene": {
+        "type": "counter",
+        "label": "Orbit altitude",
+        "from": 0,
+        "to": 20200,
+        "unit": "km",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Each carries an atomic clock. Your phone times their signals: light moves 30 cm per nanosecond.",
+      "tts": "Each one carries an atomic clock. Your phone finds you by timing their signals: light moves thirty centimeters per nanosecond.",
+      "scene": {
+        "type": "text",
+        "big": "1 ns = 30 cm",
+        "small": "every timing error becomes a position error"
+      }
+    },
+    {
+      "text": "Problem one: the satellites move fast. Moving clocks tick slower: about 7 µs a day.",
+      "tts": "Problem one: the satellites move fast. Special relativity says moving clocks tick slower, about seven microseconds a day.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Clock on the ground",
+          "value": "normal"
+        },
+        "right": {
+          "label": "Moving satellite clock",
+          "value": "−7 µs/day"
+        }
+      }
+    },
+    {
+      "text": "Problem two: they're far from Earth's gravity. Clocks up there tick faster: about 45 µs a day.",
+      "tts": "Problem two: they sit far from Earth's gravity. General relativity says clocks up there tick faster, about forty-five microseconds a day.",
+      "scene": {
+        "type": "counter",
+        "label": "Weaker gravity: clock gains",
+        "from": 0,
+        "to": 45,
+        "unit": "µs/day",
+        "format": "int"
+      }
+    },
+    {
+      "text": "Net result: satellite clocks run 38 µs fast, every single day.",
+      "tts": "Net result: the satellite clocks run thirty-eight microseconds fast, every single day.",
+      "scene": {
+        "type": "bars",
+        "unit": "µs/day",
+        "items": [
+          {
+            "label": "Gravity (+)",
+            "value": 45
+          },
+          {
+            "label": "Speed (−)",
+            "value": 7
+          },
+          {
+            "label": "Net (+)",
+            "value": 38
+          }
+        ]
+      }
+    },
+    {
+      "text": "At the speed of light, 38 µs is roughly 10 km of position error. And it piles up daily.",
+      "tts": "That sounds like nothing. At the speed of light, it's roughly ten kilometers of position error. And it piles up daily.",
+      "scene": {
+        "type": "flow",
+        "steps": [
+          "38 µs/day",
+          "× speed of light",
+          "≈ 10 km of error",
+          "grows every day"
+        ]
+      }
+    },
+    {
+      "text": "So before launch, each clock is tuned a hair slow: under half a part per billion. From orbit, it ticks exactly right.",
+      "tts": "So before launch, engineers tune each clock a hair slow, less than half a part per billion. From orbit, it ticks exactly right.",
+      "scene": {
+        "type": "compare",
+        "left": {
+          "label": "Nominal clock",
+          "value": "10.23 MHz"
+        },
+        "right": {
+          "label": "Set before launch",
+          "value": "10.22999999543 MHz"
+        }
+      }
+    },
+    {
+      "text": "Einstein's century-old math is running inside your phone right now.",
+      "tts": "Einstein's century-old math is running inside your phone right now. Follow for more physics facts.",
+      "scene": {
+        "type": "timeline",
+        "events": [
+          {
+            "year": "1905",
+            "label": "Special relativity"
+          },
+          {
+            "year": "1915",
+            "label": "General relativity"
+          },
+          {
+            "year": "Today",
+            "label": "Inside every GPS fix"
+          }
+        ]
+      }
+    }
+  ],
+  "title": "Without Einstein, GPS Would Drift 6 Miles a Day",
+  "description": "GPS satellites orbit about 20,200 km up. Their speed slows their clocks by about 7 microseconds a day (special relativity) while weaker gravity speeds them up by about 45 (general relativity): a net gain of 38 microseconds a day, which at the speed of light is roughly 10 km of error. So each clock is set slightly slow before launch: 10.22999999543 MHz instead of 10.23 MHz.\nSources: GPS.gov (Space Segment), Ohio State University (Pogge, Real-World Relativity), Ashby, Living Reviews in Relativity 2003, GPS World, Penn State GEOG 862, NASA GR centennial brochure.",
+  "hashtags": [
+    "#GPS",
+    "#Einstein",
+    "#Relativity",
+    "#Physics",
+    "#Shorts"
+  ],
+  "sources": [
+    {
+      "claim": "GPS satellites fly in medium Earth orbit at about 20,200 km altitude and circle Earth twice a day",
+      "url": "https://www.gps.gov/systems/gps/space ; https://gssc.esa.int/navipedia/index.php/GPS_Space_Segment",
+      "estado": "CORROBORADO (gps.gov oficial)"
+    },
+    {
+      "claim": "Special relativity slows satellite clocks by about 7 microseconds/day; general relativity speeds them up by about 45; net about 38 microseconds/day fast",
+      "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html ; https://www.gpsworld.com/inside-the-box-gps-and-relativity/ ; https://emis.dsd.sztaki.hu/journals/LRG/Articles/lrr-2003-1/articlese5.html",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Ignoring the 38 microseconds/day drift would produce a position error of about 10 km per day, accumulating",
+      "url": "https://www.astronomy.ohio-state.edu/pogge.1/Ast162/Unit5/gps.html ; https://assets.science.nasa.gov/content/dam/science/astro/programs/physics-of-the-cosmos/documents/brochures-factsheets/jan-2015-aas/GR_Centennial_Brochure-Final.pdf ; https://www.gpsworld.com/gps-takes-into-account-mysterious-black-hole-time-warps/",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Satellite clocks are set before launch to 10.22999999543 MHz instead of 10.23 MHz (fractional offset 4.4647e-10, under half a part per billion)",
+      "url": "https://courses.ems.psu.edu/geog862/node/1714 ; https://emis.dsd.sztaki.hu/journals/LRG/Articles/lrr-2003-1/articlese5.html ; https://www.febo.com/pipermail/time-nuts/2010-September/050629.html",
+      "estado": "CORROBORADO"
+    },
+    {
+      "claim": "Light travels about 30 cm in one nanosecond (c = 299,792 km/s)",
+      "url": "https://www.physicsforums.com/threads/how-does-gps-correct-for-time-dilation.801117/post-5032985",
+      "estado": "CORROBORADO (constante fisica, aritmetica directa)"
+    },
+    {
+      "claim": "Orbital speed about 14,000 km/h; first GPS launch 1978; full operation 1995",
+      "url": "https://www.gps.gov/systems/gps/space",
+      "estado": "SIN VERIFICAR en esta busqueda (no entra al guion)"
+    }
+  ]
+}
