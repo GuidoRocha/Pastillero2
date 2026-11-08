@@ -1,6 +1,6 @@
 # Jarvis: tu asistente que corre tu vida y tu negocio, y la versión para pymes
 
-Para Adriel, 07/11/2026. Es la idea general, lo que se puede y lo que no, la arquitectura, el presupuesto, los números del negocio para pymes y los pasos. El prompt para dárselo a tu Claude está en [PROMPT.md](PROMPT.md).
+Para Adriel, 07/11/2026. Es la idea general, lo que se puede y lo que no, la arquitectura, el presupuesto, los números del negocio para pymes y los pasos. El prompt para dárselo a tu Claude está en [PROMPT.md](PROMPT.md), y el esqueleto de la etapa 1 ya programado y probado sin claves (memoria, herramientas simuladas, autonomía por capas, consola y Telegram) en [esqueleto/](esqueleto/LEEME.md).
 
 ## La idea, y la parte que hay que decir con honestidad
 

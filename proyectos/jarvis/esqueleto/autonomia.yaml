@@ -1,0 +1,15 @@
+# Autonomía por capas. Todo arranca en "pregunta". Cada cosa que Jarvis demuestra hacer bien se baja a "avisa"
+# y después a "hace_solo". Lo que no figura en ninguna lista, pregunta.
+hace_solo:
+  - agenda_hoy
+  - agenda_manana
+  - mails
+  - cobros
+  - recordar
+  - preguntar_memoria
+  - charla
+avisa: []
+pregunta:
+  - mandar      # mandar mensajes a terceros
+  - pagar       # cualquier cosa con plata
+  - borrar      # borrar archivos, mails o eventos
