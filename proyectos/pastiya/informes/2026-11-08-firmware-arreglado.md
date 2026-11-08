@@ -176,3 +176,8 @@ Variables del servidor que intervienen (solo nombres): `DEVICE_SECRET_KEK`, `DEF
    Claude de la PC cuando aplique los cambios.
 6. **No se pudo acá:** compilar para el ESP8266 ni correr `pio test` (registro de PlatformIO
    fuera de la red permitida) ni las pruebas de integración del servidor (sin Postgres).
+
+
+---
+
+**Siguió después:** la [auditoría a fondo del firmware del 08/11](2026-11-08-auditoria-firmware.md), con 30 hallazgos confirmados (ninguno alto) y lo que decide Adriel.

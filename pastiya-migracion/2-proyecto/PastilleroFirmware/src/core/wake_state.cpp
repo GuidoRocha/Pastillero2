@@ -23,8 +23,10 @@ constexpr uint8_t F_LOCAL_CHANGE = 0x10;
 // Bits nuevos (F2): un registro de la version 3 sin ellos se lee igual (quedan en false).
 constexpr uint8_t F_BATT_LOW = 0x20;
 constexpr uint8_t F_PORTAL = 0x40;
-constexpr uint8_t F_ALL =
-    F_CLOCK_VALID | F_DOUBTFUL | F_FLASH_REBOOT | F_BOOT_EVENT | F_LOCAL_CHANGE | F_BATT_LOW | F_PORTAL;
+// ADR 0009: ultimo bit libre del byte de flags; un registro sin el tambien se lee (false).
+constexpr uint8_t F_RADIO = 0x80;
+constexpr uint8_t F_ALL = F_CLOCK_VALID | F_DOUBTFUL | F_FLASH_REBOOT | F_BOOT_EVENT | F_LOCAL_CHANGE | F_BATT_LOW |
+                          F_PORTAL | F_RADIO;
 
 void put16(uint8_t* p, uint16_t v) {
   p[0] = static_cast<uint8_t>(v);
@@ -77,7 +79,7 @@ void encodeWakeState(const WakeState& s, uint8_t* out) {
                                 (s.bootEventPending ? F_BOOT_EVENT : 0) |
                                 (s.localChangePending ? F_LOCAL_CHANGE : 0) |
                                 (s.flashReboot ? F_FLASH_REBOOT : 0) | (s.batteryLowSent ? F_BATT_LOW : 0) |
-                                (s.portalRunning ? F_PORTAL : 0));
+                                (s.portalRunning ? F_PORTAL : 0) | (s.radioWasOn ? F_RADIO : 0));
   out[7] = s.ntpFailStreak;
   put64(out + 8, s.epochMs);
   put32(out + 16, s.rtcTicks);
@@ -115,6 +117,7 @@ bool decodeWakeState(const uint8_t* in, WakeState& out) {
   out.flashReboot = (in[6] & F_FLASH_REBOOT) != 0;
   out.batteryLowSent = (in[6] & F_BATT_LOW) != 0;
   out.portalRunning = (in[6] & F_PORTAL) != 0;
+  out.radioWasOn = (in[6] & F_RADIO) != 0;
   out.ntpFailStreak = in[7];
   out.epochMs = get64(in + 8);
   out.rtcTicks = get32(in + 16);

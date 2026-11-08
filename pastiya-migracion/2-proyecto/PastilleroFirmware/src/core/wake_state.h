@@ -41,6 +41,11 @@ struct WakeState {
   bool batteryLowSent = false;
   // Habia un portal Wi-Fi abierto: un reset que lo corta no es una pulsacion de vinculacion.
   bool portalRunning = false;
+  // La radio estaba prendida (conexion al backend o NTP) al guardar. Si el proximo arranque no
+  // es CONFIRMAR (reset externo), el chip se corto en medio (cuelgue, watchdog o caida de tension
+  // por el pico de la radio con pilas flojas): no se vuelve a prender enseguida, entra la espera
+  // de los reintentos (ADR 0009). Con CONFIRMAR no se toca nada: la persona esta ahi.
+  bool radioWasOn = false;
   uint8_t ntpFailStreak = 0;
   uint64_t epochMs = 0;    // hora UTC al guardar (si clockValid); dormido, al empezar el tramo
   uint32_t rtcTicks = 0;   // system_get_rtc_time() al guardar

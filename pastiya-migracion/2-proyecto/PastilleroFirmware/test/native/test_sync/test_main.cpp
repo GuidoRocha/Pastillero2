@@ -375,6 +375,74 @@ void test_wake_state_keeps_net_fields() {
   TEST_ASSERT_EQUAL(0u, WAKE_STATE_BYTES % 4u);
 }
 
+// ADR 0009: la radio prendida al guardar viaja en el byte de flags (bit 0x80, el ultimo libre) y un
+// registro de la misma version sin el bit se sigue leyendo (false): no cambia WAKE_VERSION.
+void test_wake_state_keeps_radio_was_on_flag() {
+  WakeState s;
+  s.mode = DeviceMode::Idle;
+  s.clockValid = true;
+  s.radioWasOn = true;
+  uint8_t bytes[WAKE_STATE_BYTES];
+  encodeWakeState(s, bytes);
+  TEST_ASSERT_EQUAL_HEX8(0x80, bytes[6] & 0x80);
+  WakeState back;
+  TEST_ASSERT_TRUE(decodeWakeState(bytes, back));
+  TEST_ASSERT_TRUE(back.radioWasOn);
+  TEST_ASSERT_TRUE(back.clockValid);  // los otros bits no se mezclan
+  TEST_ASSERT_FALSE(back.portalRunning);
+  s.radioWasOn = false;
+  encodeWakeState(s, bytes);
+  TEST_ASSERT_EQUAL_HEX8(0x00, bytes[6] & 0x80);
+  TEST_ASSERT_TRUE(decodeWakeState(bytes, back));
+  TEST_ASSERT_FALSE(back.radioWasOn);
+}
+
+// ADR 0009: CONFIRMAR deja `confirmed` en la cola y un sync "button" pendiente; la conexion arranca
+// y el chip se reinicia con la radio prendida (brownout con pilas al limite, watchdog). Al arrancar,
+// restoreState recupera el planificador de la memoria RTC y, como el registro traia radioWasOn y el
+// reset no fue externo, lo cierra como una falla de red con un plan vacio: entra la espera de 1, 5,
+// 15 y 60 min sin perder el sync pendiente ni su motivo. Sin eso, reconectaria en el primer loop.
+void test_reboot_with_the_radio_on_waits_before_reconnecting_and_keeps_the_pending_sync() {
+  SyncScheduler s;
+  NetGate g = readyGate();
+  g.queueHasEvents = true;
+  s.requestEvents();
+  s.requestSync(SyncReason::Button);
+  SessionPlan p = s.plan(1000, g);
+  TEST_ASSERT_TRUE(p.start && p.events && p.sync);
+  // startSession guarda la memoria RTC con la radio prendida; onSessionDone nunca corre.
+  const SyncPersist saved = s.save(1000);
+  SyncScheduler r;  // la RAM se perdio en el reinicio
+  r.restore(saved, 5000);
+  TEST_ASSERT_TRUE(r.plan(5000, g).start);  // asi quedaba antes: la radio otra vez, ya
+  r.onSessionDone(5000, SessionPlan{}, SessionOutcome::NetError, false, false);
+  TEST_ASSERT_TRUE(r.waiting());
+  TEST_ASSERT_TRUE(r.syncPending());
+  TEST_ASSERT_EQUAL(SyncReason::Button, r.pendingReason());
+  TEST_ASSERT_EQUAL_UINT32(60000u, r.dueInMs(5000));
+  TEST_ASSERT_FALSE(r.plan(5000, g).start);
+  TEST_ASSERT_FALSE(r.plan(5000 + 59999, g).start);
+  TEST_ASSERT_EQUAL_UINT32(1, r.msUntilAttempt(5000 + 59999, g));  // el sueno despierta para esto
+  p = r.plan(5000 + 60000, g);
+  TEST_ASSERT_TRUE(p.start && p.events && p.sync);
+  TEST_ASSERT_EQUAL(SyncReason::Button, p.reason);
+  // Si vuelve a pasar, el escalon siguiente (5 min); si sale bien, todo vuelve a cero.
+  r.onSessionDone(65000, SessionPlan{}, SessionOutcome::NetError, false, false);
+  TEST_ASSERT_EQUAL_UINT32(300000u, r.dueInMs(65000));
+  r.onSessionDone(365000, p, SessionOutcome::Ok, true, true);
+  TEST_ASSERT_FALSE(r.waiting());
+  TEST_ASSERT_FALSE(r.syncPending());
+  TEST_ASSERT_EQUAL_UINT8(0, r.backoffStep());
+  // Sin nada pendiente (la radio era del NTP): tambien espera, y no inventa un sync periodico distinto
+  // del que el arranque pide de todas formas.
+  SyncScheduler n;
+  n.onSessionDone(0, SessionPlan{}, SessionOutcome::NetError, false, false);
+  TEST_ASSERT_TRUE(n.waiting());
+  TEST_ASSERT_FALSE(n.syncPending());
+  TEST_ASSERT_FALSE(n.plan(0, g).start);
+  TEST_ASSERT_TRUE(n.plan(60000, g).start);
+}
+
 // --- planificador -----------------------------------------------------------------------------------
 
 void test_plan_needs_config_wifi_clock_and_a_free_radio() {
@@ -688,6 +756,8 @@ int main(int, char**) {
   RUN_TEST(test_unsynced_version_survives_alarms_file);
   RUN_TEST(test_server_url_parse_and_format);
   RUN_TEST(test_wake_state_keeps_net_fields);
+  RUN_TEST(test_wake_state_keeps_radio_was_on_flag);
+  RUN_TEST(test_reboot_with_the_radio_on_waits_before_reconnecting_and_keeps_the_pending_sync);
   RUN_TEST(test_plan_needs_config_wifi_clock_and_a_free_radio);
   RUN_TEST(test_plan_events_as_they_occur_then_sync_when_asked);
   RUN_TEST(test_plan_periodic_sync_follows_next_sync_s);
