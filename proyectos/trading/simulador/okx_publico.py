@@ -56,18 +56,30 @@ def traders_reales(limite=100):
     return out[:limite]
 
 
-def historial_real(unique_code, limite=100):
-    datos = _get("/api/v5/copytrading/public-subpositions-history", {"instType": "SWAP", "uniqueCode": unique_code, "limit": min(100, limite)})
-    out = []
-    for p in datos:
-        out.append({"unique_code": unique_code, "inst": p.get("instId"), "lado": p.get("posSide"), "abre_ms": int(p.get("openTime", 0)), "cierra_ms": int(p.get("closeTime", 0) or 0) or None,
-                    "precio_abre": float(p.get("openAvgPx", 0) or 0), "precio_cierra": float(p.get("closeAvgPx", 0) or 0) or None, "apalancamiento": float(p.get("lever", 1) or 1), "pnl_ratio": float(p.get("pnlRatio", 0) or 0)})
+def historial_real(unique_code, limite=300):
+    """Posiciones cerradas del trader, de la más nueva a la más vieja. El endpoint devuelve como mucho 100 por pedido, así que
+    pagina con `after` (subPosId de la última recibida: trae las anteriores) hasta juntar `limite` o quedarse sin datos. Un trader
+    muy activo cierra más de 100 por día: sin paginar, entre dos corridas diarias se perdían operaciones."""
+    out = []; after = None
+    while len(out) < limite:
+        params = {"instType": "SWAP", "uniqueCode": unique_code, "limit": min(100, limite - len(out))}
+        if after: params["after"] = after
+        datos = _get("/api/v5/copytrading/public-subpositions-history", params)
+        for p in datos:
+            out.append({"unique_code": unique_code, "inst": p.get("instId"), "lado": p.get("posSide"), "abre_ms": int(p.get("openTime", 0)), "cierra_ms": int(p.get("closeTime", 0) or 0) or None,
+                        "precio_abre": float(p.get("openAvgPx", 0) or 0), "precio_cierra": float(p.get("closeAvgPx", 0) or 0) or None, "apalancamiento": float(p.get("lever", 1) or 1), "pnl_ratio": float(p.get("pnlRatio", 0) or 0)})
+        ultimo = datos[-1].get("subPosId") if datos else None
+        if len(datos) < 100 or not ultimo or ultimo == after: break
+        after = ultimo
     return out
 
 
 # ---------- simulado ----------
 def traders_simulados(n=60, semilla=1, fecha=None):
-    rng = random.Random(semilla + (hash(fecha) % 1000 if fecha else 0))
+    """Ranking simulado del día `fecha` (ISO). Misma semilla y misma fecha, mismo ranking en cualquier proceso: la semilla sale
+    del ordinal de la fecha y no de hash(), que Python cambia en cada corrida (PYTHONHASHSEED). Es ruido por diseño: la mayoría
+    de los traders no tiene ventaja real."""
+    rng = random.Random(semilla + (dt.date.fromisoformat(str(fecha)[:10]).toordinal() % 1000 if fecha else 0))
     out = []
     for i in range(n):
         habilidad = rng.gauss(0, 0.004)  # la mayoría sin ventaja; algunos con suerte reciente
@@ -91,6 +103,17 @@ def historial_simulado(trader, desde_ms, hasta_ms, semilla=1):
     return out
 
 
+def a_seguir(con, ranking, hoy, top=40, dias=90):
+    """A quién bajarle el historial hoy: los `top` primeros del ranking de hoy MÁS todos los que ya tienen posiciones guardadas y
+    figuraron en algún ranking de los últimos `dias` días. Si solo se siguiera al top de hoy, un trader elegido a principio de mes
+    que pierde y cae del ranking dejaría de tener sus operaciones perdedoras guardadas: el backtest quedaría condicionado a
+    'seguir arriba a fin de mes' (sesgo de supervivencia). En orden: primero el ranking, después los viejos."""
+    desde = (hoy - dt.timedelta(days=dias)).isoformat()
+    hoy_top = [t["unique_code"] for t in ranking[:top]]
+    viejos = [r[0] for r in con.execute("SELECT DISTINCT unique_code FROM posiciones WHERE unique_code IN (SELECT unique_code FROM traders WHERE fecha>=?) ORDER BY unique_code", (desde,))]
+    return hoy_top + [uc for uc in viejos if uc not in set(hoy_top)]
+
+
 def recolectar(simulado=False, db=DB, dias_sim=180):
     con = abrir(db)
     hoy = dt.date.today()
@@ -105,13 +128,14 @@ def recolectar(simulado=False, db=DB, dias_sim=180):
         print(f"[sim] {dias_sim} días de 60 traders simulados guardados en {db}")
     else:
         tr = traders_reales(100); guardar_traders(con, hoy.isoformat(), tr)
+        seguir = a_seguir(con, tr, hoy)
         n = 0
-        for t in tr[:40]:
+        for uc in seguir:
             try:
-                h = historial_real(t["unique_code"]); guardar_posiciones(con, h); n += len(h)
+                h = historial_real(uc); guardar_posiciones(con, h); n += len(h)
             except Exception as e:
-                print("[okx]", t["unique_code"], e)
-        print(f"[okx] {len(tr)} traders y {n} posiciones guardadas en {db}")
+                print("[okx]", uc, e)
+        print(f"[okx] {len(tr)} traders en el ranking, historial de {len(seguir)} seguidos, {n} posiciones guardadas en {db}")
     con.close()
 
 

@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Informe semanal del agente. Lee agente.sqlite (la base que escribe agente.py) y arma un texto con: señales recibidas,
 aprobadas, rechazadas, sin respuesta y descartadas en los últimos 7 días; órdenes en la Testnet (de la semana y el
-acumulado); y la ganancia neta estimada al último precio, con 0,1 % de comisión por lado. Si están TELEGRAM_TOKEN y
-TELEGRAM_CHAT lo manda por Telegram; si no, lo imprime. No opera ni toca ninguna cuenta: solo lee la base.
+acumulado); la ganancia neta estimada al último precio, con 0,1 % de comisión por lado; y dos referencias de bitcoin sin
+operar: una desde la primera compra (comparable con la ganancia acumulada) y otra de los últimos N días del informe.
+Si están TELEGRAM_TOKEN y TELEGRAM_CHAT lo manda por Telegram; si no, lo imprime. No opera ni toca ninguna cuenta: solo lee la base.
 El último precio sale, en este orden, de: --precio, el ticker público de Binance (velas.py, sin clave), la última vela
 guardada en velas.sqlite. Si no hay ninguno, lo dice y no estima.
 Uso: python informe_semanal.py                     (7 días; manda por Telegram si hay claves, si no imprime)
@@ -41,7 +42,7 @@ def leer_senales(db, desde=None, hasta=None):
 
 def clasificar(senales):
     """Cuenta por decisión. 'aprobada' es la que dijiste Sí; 'no' la que rechazaste; 'sin_respuesta' se venció a los 30 min;
-    'descartada: ...' la frenó una regla (short, pérdida diaria); 'error ...' falló la orden."""
+    'descartada: ...' la frenó una regla (short, pérdida diaria, exposición total); 'error ...' falló la orden o la red."""
     c = {"recibidas": len(senales), "aprobadas": 0, "rechazadas": 0, "sin_respuesta": 0, "descartadas": 0, "errores": 0, "otras": 0}
     for s in senales:
         d = s.get("decision") or ""
@@ -106,6 +107,10 @@ def armar(db=DB, dias=7, precio_actual=None, ahora=None, velas_db=velas.DB, red=
     est_sem = estimar(ords_sem, precio, fee_pct); est_tot = estimar(ords_tot, precio, fee_pct)
     btc_sem = velas.precios(desde.date(), ahora.date(), db=velas_db) if velas_db else []
     btc_pct = round((btc_sem[-1][1] / btc_sem[0][1] - 1) * 100, 2) if len(btc_sem) >= 2 else None
+    # la ganancia acumulada arranca en la primera compra: bitcoin se compara desde esa misma fecha, no desde hace N días
+    primera = min(o["fecha"] for o in ords_tot)[:10] if ords_tot else None
+    btc_acum = velas.precios(primera, ahora.date(), db=velas_db) if primera and velas_db else []
+    btc_acum_pct = round((btc_acum[-1][1] / btc_acum[0][1] - 1) * 100, 2) if len(btc_acum) >= 2 else None
 
     L = [f"Informe del agente: {desde.strftime('%d/%m')} al {ahora.strftime('%d/%m/%Y')} ({dias} días)"]
     if not os.path.exists(db):
@@ -114,7 +119,7 @@ def armar(db=DB, dias=7, precio_actual=None, ahora=None, velas_db=velas.DB, red=
         L.append("No hubo ninguna señal en estos días. ¿El agente está prendido?")
     else:
         L += [f"Señales recibidas: {c['recibidas']}", f"- aprobadas (Sí): {c['aprobadas']}", f"- rechazadas (No): {c['rechazadas']}",
-              f"- sin respuesta a los 30 min: {c['sin_respuesta']}", f"- descartadas por regla (short o pérdida diaria): {c['descartadas']}"]
+              f"- sin respuesta a los 30 min: {c['sin_respuesta']}", f"- descartadas por regla (short, pérdida diaria o exposición): {c['descartadas']}"]
         if c["errores"]: L.append(f"- con error al ordenar: {c['errores']}")
         if c["otras"]: L.append(f"- otras: {c['otras']}")
         if c["riesgo_promedio"] is not None: L.append(f"Riesgo promedio de las señales: {num(c['riesgo_promedio'], 1)}/5")
@@ -127,11 +132,18 @@ def armar(db=DB, dias=7, precio_actual=None, ahora=None, velas_db=velas.DB, red=
         if est_tot["ordenes"]:
             signo = "+" if est_tot["neta_usdt"] >= 0 else ""
             L.append(f"Valor hoy: {num(est_tot['valor_usdt'])} USDT. Ganancia neta estimada: {signo}{num(est_tot['neta_usdt'])} USDT ({signo}{num(est_tot['neta_pct'])} %), con {num(fee_pct, 1)} % de comisión por lado y la posición todavía abierta.")
+            if btc_acum_pct is not None:
+                L.append(f"Bitcoin sin operar desde la primera compra ({btc_acum[0][0]} a {btc_acum[-1][0]}): {'+' if btc_acum_pct >= 0 else ''}{num(btc_acum_pct)} %. Esa es la comparación de la ganancia acumulada.")
+            elif primera == ahora.date().isoformat():
+                L.append("Bitcoin desde la primera compra: fue hoy, todavía no hay tramo que comparar.")
+            elif primera:
+                L.append(f"Bitcoin desde la primera compra ({primera}): sin velas para ese tramo, corré velas.py.")
     if btc_pct is not None:
-        L.append(f"Bitcoin sin operar en el mismo período: {'+' if btc_pct >= 0 else ''}{num(btc_pct)} % ({btc_sem[0][0]} a {btc_sem[-1][0]})")
+        L.append(f"Bitcoin sin operar en los últimos {dias} días: {'+' if btc_pct >= 0 else ''}{num(btc_pct)} % ({btc_sem[0][0]} a {btc_sem[-1][0]})")
     L.append("Todo es simulación en la Testnet de Binance: plata ficticia.")
     datos = {"desde": desde.isoformat(timespec="seconds"), "hasta": ahora.isoformat(timespec="seconds"), "dias": dias, "senales": c, "ordenes_periodo": est_sem,
-             "acumulado": est_tot, "precio": precio, "fuente_precio": fuente, "bitcoin_pct": btc_pct}
+             "acumulado": est_tot, "precio": precio, "fuente_precio": fuente, "bitcoin_pct": btc_pct,
+             "primera_compra": primera, "bitcoin_acumulado_pct": btc_acum_pct}
     return "\n".join(L), datos
 
 
