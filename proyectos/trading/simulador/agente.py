@@ -43,8 +43,8 @@ class Binance:
         return self._firmado("/api/v3/order", {"symbol": simbolo, "side": lado, "type": "MARKET", "quoteOrderQty": round(usdt, 2)})
 
 
-def abrir_db():
-    con = sqlite3.connect(DB)
+def abrir_db(db=DB):
+    con = sqlite3.connect(db)
     con.execute("CREATE TABLE IF NOT EXISTS senales (fecha TEXT, trader TEXT, inst TEXT, lado TEXT, precio REAL, analisis TEXT, riesgo INTEGER, decision TEXT, orden TEXT)")
     con.execute("CREATE TABLE IF NOT EXISTS estado (clave TEXT PRIMARY KEY, valor TEXT)")
     con.commit(); return con
