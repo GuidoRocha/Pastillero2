@@ -6,18 +6,18 @@
 <style>
 :root{
   --bg:#f3f4f6; --bg2:#e7e9ee; --fg:#141a24; --muted:#56606f; --card:#ffffff; --line:#d5d9e1;
-  --navy:#17243a; --navy-ink:#f3f4f6; --accent:#f5b800; --accent-ink:#141a24; --accent-dark:#d9a300; --ok:#1f8a4c; --urg:#d6422b;
+  --navy:#17243a; --navy-ink:#f3f4f6; --accent:#f5b800; --accent-ink:#141a24; --accent-dark:#d9a300; --eyebrow:#7d5c00; --ok:#1b7a43; --urg:#c0392b; --urg-ink:#ffffff;
   --shadow:0 14px 34px -20px rgba(20,26,36,.35);
   --cond:"Barlow Condensed","Arial Narrow",Impact,sans-serif; --sans:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px));
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --bg:#0f141c; --bg2:#161d28; --fg:#eef1f5; --muted:#a4adbb; --card:#1b2330; --line:#2c3645;
-  --navy:#0b1019; --navy-ink:#eef1f5; --accent:#ffc82e; --accent-ink:#141a24; --accent-dark:#f5b800; --ok:#43b374; --urg:#ff6b52;
+  --navy:#0b1019; --navy-ink:#eef1f5; --accent:#ffc82e; --accent-ink:#141a24; --accent-dark:#f5b800; --eyebrow:#ffc82e; --ok:#43b374; --urg:#ff6b52; --urg-ink:#141a24;
   --shadow:0 14px 34px -20px rgba(0,0,0,.8); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0f141c; --bg2:#161d28; --fg:#eef1f5; --muted:#a4adbb; --card:#1b2330; --line:#2c3645;
-  --navy:#0b1019; --navy-ink:#eef1f5; --accent:#ffc82e; --accent-ink:#141a24; --accent-dark:#f5b800; --ok:#43b374; --urg:#ff6b52;
+  --navy:#0b1019; --navy-ink:#eef1f5; --accent:#ffc82e; --accent-ink:#141a24; --accent-dark:#f5b800; --eyebrow:#ffc82e; --ok:#43b374; --urg:#ff6b52; --urg-ink:#141a24;
   --shadow:0 14px 34px -20px rgba(0,0,0,.8); color-scheme:dark}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
@@ -29,7 +29,7 @@ p{margin:0}
 a{color:inherit}
 button,input,select,textarea{font:inherit;color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
-.eyebrow{font-family:var(--cond);font-weight:700;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark)}
+.eyebrow{font-family:var(--cond);font-weight:700;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--eyebrow)}
 .muted{color:var(--muted)}
 .rayas{height:10px;background:repeating-linear-gradient(135deg,var(--accent) 0 18px,var(--navy) 18px 36px)}
 /* top */
@@ -88,7 +88,7 @@ section.bloque.alt{background:var(--bg2)}
 /* pasos */
 .pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:paso}
 .paso{position:relative;padding:22px 22px 22px 24px;background:var(--card);border:1px solid var(--line);border-radius:18px;min-width:0}
-.paso::before{counter-increment:paso;content:counter(paso,decimal-leading-zero);font-family:var(--cond);font-weight:800;font-size:3rem;line-height:1;color:var(--accent);display:block;margin-bottom:8px}
+.paso::before{counter-increment:paso;content:counter(paso,decimal-leading-zero);font-family:var(--cond);font-weight:800;font-size:3rem;line-height:1;color:var(--eyebrow);display:block;margin-bottom:8px}
 .paso h3{font-size:1.3rem;margin-bottom:6px}
 .paso p{color:var(--muted);font-size:.95rem}
 /* zona */
@@ -116,9 +116,16 @@ form.tarjeta,.tarjeta{background:var(--card);border:1px solid var(--line);border
 .seg label{position:relative;display:block;text-align:center;padding:9px 6px;border-radius:8px;font-weight:600;font-size:.92rem;cursor:pointer;color:var(--muted)}
 .seg input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .seg label:has(input:checked){background:var(--fg);color:var(--bg)}
-.seg label.urg:has(input:checked){background:var(--urg);color:#fff}
+.seg label.urg:has(input:checked){background:var(--urg);color:var(--urg-ink)}
+/* sitios-10: foco visible por teclado cuando el control real está oculto bajo el label */
+.seg label:has(input:focus-visible),.fotos .subir:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+fieldset.campo{border:0;padding:0;margin:0;min-width:0}
+.campo legend{font-weight:600;font-size:.92rem;padding:0;margin-bottom:6px}
 .fotos{display:flex;flex-wrap:wrap;gap:8px}
-.fotos img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.fotos .foto{position:relative;width:72px;height:72px}
+.fotos img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line);display:block}
+.fotos .foto button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:0;background:var(--fg);color:var(--bg);font-size:15px;line-height:1;padding:0;cursor:pointer}
+.fotos .subir.lleno{display:none}
 .fotos .subir{width:72px;height:72px;border-radius:10px;border:1.5px dashed var(--line);display:grid;place-items:center;cursor:pointer;color:var(--muted);font-size:1.6rem;position:relative}
 .fotos .subir input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .aviso{padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--accent) 18%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));font-size:.93rem}
@@ -150,7 +157,7 @@ footer.pie p{opacity:.85}
   .fila{grid-template-columns:1fr}
   .marca span{display:none}
   nav.menu a.ocultable{display:none}
-  .flotante{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);background:color-mix(in srgb,var(--navy) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.08)}
+  .flotante{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);background:color-mix(in srgb,var(--navy) 92%,transparent);color:var(--navy-ink);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.08)}
   .flotante .btn{padding:12px 10px;font-size:1.05rem}
   body{padding-bottom:84px}
 }
@@ -282,21 +289,21 @@ footer.pie p{opacity:.85}
         <p class="muted">Con una foto alcanza. Te armamos el mensaje para WhatsApp con todo lo que necesitamos saber, así no hay idas y vueltas.</p>
       </div>
       <form class="tarjeta" id="form-pres" novalidate>
-        <div class="campo"><label>Urgencia</label>
+        <fieldset class="campo"><legend>Urgencia</legend>
           <div class="seg">
             <label><input type="radio" name="urgencia" value="hoy" checked>Para hoy</label>
             <label><input type="radio" name="urgencia" value="semana">Esta semana</label>
             <label class="urg"><input type="radio" name="urgencia" value="urgente">¡Urgente!</label>
           </div>
-        </div>
+        </fieldset>
         <div class="aviso urg" id="aviso-urg" hidden>Si hay olor a gas: cerrá la llave de paso, abrí ventanas, no prendas luces y llamanos desde afuera. Si salta la térmica y hay humo, cortá la general.</div>
         <div class="fila">
           <div class="campo"><label for="p-tipo">Qué necesitás</label><select id="p-tipo" name="tipo"></select></div>
           <div class="campo"><label for="p-zona">Localidad</label><select id="p-zona" name="zona"></select></div>
         </div>
         <div class="campo"><label for="p-desc">Qué pasa</label><textarea id="p-desc" name="desc" rows="3" placeholder="Ej.: gotea la canilla de la cocina desde ayer, es monocomando"></textarea></div>
-        <div class="campo"><label>Fotos (opcional)</label>
-          <div class="fotos" id="fotos"><label class="subir" title="Agregar fotos">+<input type="file" id="p-fotos" accept="image/*" multiple></label></div>
+        <div class="campo"><label for="p-fotos">Fotos (opcional, hasta 4)</label>
+          <div class="fotos" id="fotos"><label class="subir" title="Agregar fotos"><span aria-hidden="true">+</span><input type="file" id="p-fotos" accept="image/*" multiple></label></div>
         </div>
         <div class="fila">
           <div class="campo"><label for="p-nombre">Tu nombre</label><input id="p-nombre" name="nombre" autocomplete="name" required placeholder="Nombre"></div>
@@ -355,6 +362,7 @@ const SERVICIOS=[
 const ZONAS=["San Isidro","Martínez","Acassuso","Beccar","Boulogne","Villa Adelina","Olivos","La Lucila","Vicente López","Florida","Munro","San Fernando","Tigre centro","Otra (cotizamos traslado)"];
 const $=s=>document.querySelector(s);
 const ars=n=>"$ "+Math.round(n).toLocaleString("es-AR");
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("ver");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("ver"),2200)}
 function copiar(texto,ok){const fin=()=>toast(ok||"Copiado");
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(fin).catch(()=>sel(texto,fin))}else sel(texto,fin)}
@@ -371,13 +379,15 @@ $("#p-tipo").innerHTML=SERVICIOS.map(s=>`<option value="${s.id}">${s.nombre}</op
 $("#p-zona").innerHTML=ZONAS.map(z=>`<option>${z}</option>`).join("");
 document.addEventListener("click",e=>{const a=e.target.closest("[data-serv]");if(a){$("#p-tipo").value=a.dataset.serv;estimar()}});
 
-/* estado horario en Buenos Aires */
-(function(){
+/* estado horario en Buenos Aires: lunes a sábados de 8 a 20 */
+function pintarEstado(){
   const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Argentina/Buenos_Aires",weekday:"short",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
-  const g=t=>(p.find(x=>x.type===t)||{}).value; const h=+g("hour"), dom=g("weekday")==="Sun";
+  const g=t=>(p.find(x=>x.type===t)||{}).value; const h=+g("hour"), dia=g("weekday"), dom=dia==="Sun", sab=dia==="Sat";
   const abierto=!dom&&h>=8&&h<20;
-  $("#estado-txt").innerHTML=abierto?`Ahora estamos atendiendo · <b>respondemos en menos de 2 horas</b>`:`Fuera de horario · <b>urgencias las 24 h</b>, el resto lo respondemos mañana a las 8`;
-})();
+  const cuando=dom?"mañana":h<8?"hoy":sab?"el lunes":"mañana";
+  $("#estado-txt").innerHTML=abierto?`Ahora estamos atendiendo · <b>respondemos en menos de 2 horas</b>`:`Fuera de horario · <b>urgencias las 24 h</b>, el resto lo respondemos ${cuando} a las 8`;
+}
+pintarEstado(); setInterval(pintarEstado,60000);
 
 /* estimación */
 function estimar(){
@@ -397,15 +407,29 @@ function estimar(){
 ["change","input"].forEach(ev=>$("#form-pres").addEventListener(ev,e=>{if(e.target.name==="tipo"||e.target.name==="urgencia"||e.target.name==="zona")estimar()}));
 estimar();
 
-/* fotos */
-let fotos=[];
+/* fotos: hasta MAX_FOTOS, en el orden elegido, cada una se puede sacar */
+const MAX_FOTOS=4; let fotos=[];
 $("#p-fotos").addEventListener("change",e=>{
-  for(const f of Array.from(e.target.files).slice(0,4-fotos.length)){
-    const r=new FileReader(); r.onload=()=>{fotos.push({nombre:f.name,src:r.result});pintarFotos()}; r.readAsDataURL(f);
+  const elegidas=Array.from(e.target.files), lugar=Math.max(0,MAX_FOTOS-fotos.length);
+  if(elegidas.length>lugar) toast(lugar?`Hasta ${MAX_FOTOS} fotos: dejamos las primeras ${lugar}`:`Ya hay ${MAX_FOTOS} fotos: sacá una para agregar otra`);
+  for(const f of elegidas.slice(0,lugar)){
+    const item={nombre:f.name,src:""}; fotos.push(item); /* reserva el lugar ya, así el orden no depende de cuál termina de leerse primero */
+    const r=new FileReader(); r.onload=()=>{item.src=r.result;pintarFotos()}; r.onerror=()=>{fotos=fotos.filter(x=>x!==item);pintarFotos()}; r.readAsDataURL(f);
   }
-  e.target.value="";
+  e.target.value=""; pintarFotos();
 });
-function pintarFotos(){const c=$("#fotos");c.querySelectorAll("img").forEach(i=>i.remove());fotos.forEach(f=>{const im=new Image();im.src=f.src;im.alt=f.nombre;c.insertBefore(im,c.firstChild)})}
+function pintarFotos(){
+  const c=$("#fotos"), subir=c.querySelector(".subir");
+  c.querySelectorAll(".foto").forEach(i=>i.remove());
+  fotos.filter(f=>f.src).forEach(f=>{
+    const caja=document.createElement("span"); caja.className="foto";
+    const im=new Image(); im.src=f.src; im.alt=f.nombre;
+    const b=document.createElement("button"); b.type="button"; b.textContent="×"; b.setAttribute("aria-label","Quitar "+f.nombre);
+    b.addEventListener("click",()=>{fotos=fotos.filter(x=>x!==f);pintarFotos()});
+    caja.append(im,b); c.insertBefore(caja,subir);
+  });
+  subir.classList.toggle("lleno",fotos.length>=MAX_FOTOS);
+}
 
 /* envío */
 $("#form-pres").addEventListener("submit",e=>{
@@ -417,10 +441,10 @@ $("#form-pres").addEventListener("submit",e=>{
   const msg=`Hola, soy ${d.nombre.trim()}. Necesito presupuesto de ${nombreServ.toLowerCase()} (${urgTxt}) en ${d.zona}${d.dir?", "+d.dir.trim():""}.${d.desc?" "+d.desc.trim():""}${fotos.length?` Te adjunto ${fotos.length} foto${fotos.length>1?"s":""}.`:""}`;
   const wa=`https://wa.me/${TEL}?text=${encodeURIComponent(msg)}`;
   const r=$("#resumen"); r.hidden=false;
-  r.innerHTML=`<p class="eyebrow">Tu pedido</p><h3 style="font-size:1.7rem">Listo, ${d.nombre.trim().split(" ")[0]}. Mandalo y te respondemos.</h3>
-    <dl><dt>Trabajo</dt><dd>${nombreServ}</dd><dt>Cuándo</dt><dd>${urgTxt}</dd><dt>Zona</dt><dd>${d.zona}</dd>${fotos.length?`<dt>Fotos</dt><dd>${fotos.length} (adjuntalas en el chat)</dd>`:""}</dl>
+  r.innerHTML=`<p class="eyebrow">Tu pedido</p><h3 style="font-size:1.7rem">Listo, ${esc(d.nombre.trim().split(/\s+/)[0])}. Mandalo y te respondemos.</h3>
+    <dl><dt>Trabajo</dt><dd>${nombreServ}</dd><dt>Cuándo</dt><dd>${urgTxt}</dd><dt>Zona</dt><dd>${esc(d.zona)}</dd>${fotos.length?`<dt>Fotos</dt><dd>${fotos.length} (adjuntalas en el chat)</dd>`:""}</dl>
     ${s?`<div class="estim"><b>${ars(s.desde+(d.urgencia==="urgente"?15000:0))}</b><span class="muted">mano de obra desde · materiales aparte</span></div>`:""}
-    <pre class="msg">${msg.replace(/</g,"&lt;")}</pre>
+    <pre class="msg">${esc(msg)}</pre>
     <div class="btn-row"><a class="btn primario chico" href="${wa}" target="_blank" rel="noopener">Abrir WhatsApp</a><button class="btn borde chico" type="button" id="copiar-msg">Copiar mensaje</button></div>
     <p class="muted" style="font-size:.88rem">Si WhatsApp no se abre desde acá, copiá el mensaje y pegalo en el chat del <b>${TEL_VISIBLE}</b>.</p>`;
   $("#copiar-msg").addEventListener("click",()=>copiar(msg,"Mensaje copiado"));

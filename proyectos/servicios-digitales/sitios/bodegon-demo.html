@@ -162,6 +162,13 @@ table.platos .sw{display:inline-flex;align-items:center;gap:8px;font-size:.88rem
   .top .wrap{min-height:56px}
   .marca span{display:none}
   nav.menu a.ocultable{display:none}
+  /* panel: la tabla de platos se apila como tarjetas para que entre sin scroll */
+  table.platos thead{display:none}
+  table.platos,table.platos tbody,table.platos tr,table.platos td{display:block}
+  table.platos tr{border:1px solid var(--line);border-radius:12px;padding:8px 12px 10px;margin-bottom:10px;background:var(--bg)}
+  table.platos td{border:0;padding:6px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}
+  table.platos td:first-child{display:block;padding-bottom:2px}
+  table.platos td[data-th]::before{content:attr(data-th);font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:600}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -304,6 +311,7 @@ table.platos .sw{display:inline-flex;align-items:center;gap:8px;font-size:.88rem
         <div>
           <h3>El QR de las mesas</h3>
           <p class="muted" style="font-size:.93rem">Este código abre la carta de esta misma página. Se imprime y va en cada mesa: los precios cambian acá y el papel no hace falta reimprimirlo.</p>
+          <p class="muted" id="qr-url" style="font-size:.8rem;word-break:break-all"></p>
         </div>
       </div>
     </div>
@@ -332,6 +340,7 @@ table.platos .sw{display:inline-flex;align-items:center;gap:8px;font-size:.88rem
 'use strict';
 const BASE = {
   nombre:"Bodegón Demo", whatsapp:"5491100000000",
+  urlPublica:"https://claude.ai/artifact/KPrCaufqZ4XJ6LUNA6oS4G", /* enlace que codifica el QR: cambiarlo al publicar en hosting propio */
   horas:{1:[["12:00","15:30"],["20:00","24:00"]],2:[["12:00","15:30"],["20:00","24:00"]],3:[["12:00","15:30"],["20:00","24:00"]],4:[["12:00","15:30"],["20:00","24:00"]],5:[["12:00","16:00"],["20:00","26:00"]],6:[["12:00","16:00"],["20:00","26:00"]],0:[["12:00","16:00"]]},
   categorias:[{id:"milanesas",nombre:"Milanesas para compartir"},{id:"pastas",nombre:"Pastas"},{id:"clasicos",nombre:"Clásicos"},{id:"postres",nombre:"Postres"},{id:"bebidas",nombre:"Bebidas"}],
   platos:[
@@ -354,6 +363,7 @@ const K_DATOS="bodegon_demo_datos_v2", K_RES="bodegon_demo_reservas_v2", K_SES="
 const DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
 const $=s=>document.querySelector(s);
 const ars=n=>"$ "+Math.round(n).toLocaleString("es-AR");
+const esc=v=>String(v==null?"":v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function leer(k,def){try{const s=localStorage.getItem(k);return s?JSON.parse(s):def}catch(e){return def}}
 function escribir(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 let datos=leer(K_DATOS,null); if(!datos||!datos.platos) datos=JSON.parse(JSON.stringify(BASE));
@@ -434,10 +444,11 @@ document.addEventListener("click",e=>{
 
 /* ---------- reservas ---------- */
 function fechaLocalISO(d){const f=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Argentina/Buenos_Aires"}).format(d);return f}
+const esHoy=iso=>iso===fechaLocalISO(new Date());
+const rangosDe=iso=>iso?(datos.horas[new Date(iso+"T12:00:00").getDay()]||[]):[];
 function horasDisponibles(iso){
-  if(!iso) return [];
-  const d=new Date(iso+"T12:00:00").getDay(), rangos=datos.horas[d]||[], out=[];
-  for(const [a,b] of rangos){ for(let m=aMin(a); m<=aMin(b)-90; m+=30) out.push(deMin(m)); }
+  const out=[], tope=esHoy(iso)?ahoraBA().min+60:-1; /* hoy, con al menos una hora de anticipación */
+  for(const [a,b] of rangosDe(iso)){ for(let m=aMin(a); m<=aMin(b)-90; m+=30) if(m>tope) out.push(deMin(m)); }
   return out;
 }
 function armarForm(){
@@ -447,8 +458,9 @@ function armarForm(){
   pintarHoras();
 }
 function pintarHoras(){
-  const h=horasDisponibles($("#r-fecha").value), sel=$("#r-hora");
-  sel.innerHTML=h.length?h.map(x=>`<option>${x}</option>`).join(""):`<option value="">Ese día está cerrado</option>`;
+  const iso=$("#r-fecha").value, h=horasDisponibles(iso), sel=$("#r-hora");
+  const vacio=esHoy(iso)&&rangosDe(iso).length?"Hoy ya no quedan turnos":"Ese día está cerrado";
+  sel.innerHTML=h.length?h.map(x=>`<option>${x}</option>`).join(""):`<option value="">${vacio}</option>`;
   const cena=h.find(x=>x>="20:30"); if(cena) sel.value=cena;
 }
 function pintarAviso(){
@@ -464,17 +476,18 @@ $("#form-reserva").addEventListener("submit",e=>{
   e.preventDefault();
   const fd=new FormData(e.target), r=Object.fromEntries(fd.entries()); r.cumple=!!fd.get("cumple");
   if(!r.nombre.trim()){toast("Decinos tu nombre");$("#r-nombre").focus();return}
-  if(!r.hora){toast("Elegí un día en que estemos abiertos");$("#r-fecha").focus();return}
+  const f=$("#r-fecha"); if(!r.fecha||!f.checkValidity()){toast("Elegí un día desde hoy");f.focus();return}
+  if(!r.hora){toast(esHoy(r.fecha)?"Hoy ya no quedan turnos: elegí otro día":"Elegí un día en que estemos abiertos");f.focus();return}
   r.id=Date.now(); r.creada=new Date().toISOString();
   reservas.unshift(r); escribir(K_RES,reservas);
   const [y,m,d]=r.fecha.split("-"); const fechaTxt=`${DIAS[new Date(r.fecha+"T12:00:00").getDay()]} ${+d}/${+m}`;
   const msg=`Hola, soy ${r.nombre.trim()}. Quiero reservar para ${r.personas} el ${fechaTxt} a las ${r.hora}${r.cumple?" (es un cumpleaños)":""}.${r.nota?" "+r.nota.trim():""}`;
   const wa=`https://wa.me/${datos.whatsapp}?text=${encodeURIComponent(msg)}`;
   const c=$("#confirmacion"); c.hidden=false;
-  c.innerHTML=`<p class="eyebrow">Pedido de reserva</p><h3>Listo, ${r.nombre.trim().split(" ")[0]}. Falta que lo confirmemos.</h3>
-    <dl><dt>Día</dt><dd>${fechaTxt}</dd><dt>Hora</dt><dd>${r.hora}</dd><dt>Personas</dt><dd>${r.personas}</dd>${r.cumple?`<dt>Cumple</dt><dd>${+r.personas>=6?"El agasajado no paga":"Sin promo (menos de 6)"}</dd>`:""}</dl>
+  c.innerHTML=`<p class="eyebrow">Pedido de reserva</p><h3>Listo, ${esc(r.nombre.trim().split(/\s+/)[0])}. Falta que lo confirmemos.</h3>
+    <dl><dt>Día</dt><dd>${fechaTxt}</dd><dt>Hora</dt><dd>${esc(r.hora)}</dd><dt>Personas</dt><dd>${esc(r.personas)}</dd>${r.cumple?`<dt>Cumple</dt><dd>${+r.personas>=6?"El agasajado no paga":"Sin promo (menos de 6)"}</dd>`:""}</dl>
     <p class="muted" style="font-size:.93rem">Mandanos este mensaje por WhatsApp y te respondemos en el momento:</p>
-    <pre class="msg" id="msg-reserva">${msg.replace(/</g,"&lt;")}</pre>
+    <pre class="msg" id="msg-reserva">${esc(msg)}</pre>
     <div class="btn-row"><a class="btn primario chico" href="${wa}" target="_blank" rel="noopener">Abrir WhatsApp</a><button class="btn secundario chico" type="button" id="copiar-msg">Copiar mensaje</button></div>`;
   $("#copiar-msg").addEventListener("click",()=>copiar(msg,"Mensaje copiado"));
   c.scrollIntoView({behavior:"smooth",block:"nearest"});
@@ -486,7 +499,8 @@ $("#copiar-dir").addEventListener("click",()=>copiar("Av. Ejemplo 1234, San Isid
 function pintarQR(){
   try{
     if(typeof qrcode!=="function") throw 0;
-    const url=location.href.split("#")[0]+"#carta";
+    const url=(datos.urlPublica||BASE.urlPublica||location.href.split("#")[0])+"#carta";
+    $("#qr-url").textContent=url;
     const qr=qrcode(0,"M"); qr.addData(url); qr.make();
     $("#qr").innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
   }catch(e){$("#qr").innerHTML='<span class="muted" style="font-size:.8rem;text-align:center">QR no disponible sin conexión</span>'}
@@ -494,6 +508,8 @@ function pintarQR(){
 
 /* ---------- panel ---------- */
 function sesion(){return leer(K_SES,false)===true}
+const redondear=p=>Math.round(p/100)*100; /* a centenas, igual en la vista previa y al aplicar */
+let pctActual=5;
 function renderPanel(){
   const c=$("#panel-cuerpo");
   if(!sesion()){
@@ -519,27 +535,27 @@ function renderPanel(){
     </div>
     <div class="tarjeta herr">
       <div><p class="eyebrow">Precios</p><h3>Subir toda la carta de una vez</h3><p class="muted" style="font-size:.93rem">Poné el porcentaje y mirá cómo quedan antes de aplicar. Sirve para seguir la inflación sin tocar plato por plato.</p></div>
-      <div class="fila"><div class="campo"><label for="pct">Porcentaje</label><input id="pct" type="number" step="0.5" value="5" inputmode="decimal"></div><div class="btn-row"><button class="btn secundario chico" type="button" id="pct-ver">Ver cómo queda</button><button class="btn primario chico" type="button" id="pct-aplicar">Aplicar a todo</button></div></div>
+      <div class="fila"><div class="campo"><label for="pct">Porcentaje</label><input id="pct" type="number" step="0.5" value="${pctActual}" inputmode="decimal"></div><div class="btn-row"><button class="btn secundario chico" type="button" id="pct-ver">Ver cómo queda</button><button class="btn primario chico" type="button" id="pct-aplicar">Aplicar a todo</button></div></div>
       <div id="pct-prev" class="muted" style="font-size:.9rem"></div>
     </div>
     <div class="tarjeta">
       <div><p class="eyebrow">Carta</p><h3>Precios, agotados y destacado</h3><p class="muted" style="font-size:.93rem">Lo que cambiás acá se ve al instante en la página que escanean los clientes.</p></div>
-      <div class="scroll"><table class="platos"><thead><tr><th>Plato</th><th>Precio</th><th>Agotado</th><th>La más pedida</th></tr></thead><tbody>
+      <div class="scroll"><table class="platos"><thead><tr><th>Plato</th><th>Precio</th><th>Agotado</th><th>Destacado</th></tr></thead><tbody>
       ${datos.platos.map(p=>`<tr data-id="${p.id}"><td><b>${p.nombre}</b><br><span class="muted" style="font-size:.85rem">${datos.categorias.find(c=>c.id===p.cat).nombre}</span></td>
-        <td><input type="number" class="precio-in" value="${p.precio}" min="0" step="100" inputmode="numeric"></td>
-        <td><label class="sw"><input type="checkbox" class="agot-in" ${p.agotado?"checked":""}> <span>${p.agotado?"Sí":"No"}</span></label></td>
-        <td><input type="radio" name="dest" class="dest-in" ${p.destacado?"checked":""}></td></tr>`).join("")}
+        <td data-th="Precio"><input type="number" class="precio-in" value="${p.precio}" min="0" step="100" inputmode="numeric" aria-label="Precio de ${esc(p.nombre)}"></td>
+        <td data-th="Agotado"><label class="sw"><input type="checkbox" class="agot-in" ${p.agotado?"checked":""} aria-label="${esc(p.nombre)} agotado hoy"> <span>${p.agotado?"Sí":"No"}</span></label></td>
+        <td data-th="Destacado"><input type="radio" name="dest" class="dest-in" ${p.destacado?"checked":""} aria-label="Destacar ${esc(p.nombre)} como la más pedida"></td></tr>`).join("")}
       </tbody></table></div>
       <div class="btn-row"><button class="btn primario chico" type="button" id="guardar">Guardar cambios</button><button class="btn secundario chico" type="button" id="restaurar">Restaurar la demo</button></div>
     </div>
     <div class="tarjeta">
       <div><p class="eyebrow">Reservas</p><h3>Pedidos que llegaron desde la página</h3></div>
-      <div class="res-lista">${reservas.length?reservas.slice(0,30).map(r=>{const [y,m,d]=r.fecha.split("-");return `<div class="res"><div class="fecha">${+d}/${+m}<small>${r.hora}</small></div><div><b>${(r.nombre||"").replace(/</g,"&lt;")}</b> · ${r.personas} personas${r.cumple?" · cumple":""}${r.tel?` · ${r.tel}`:""}${r.nota?`<br><span class="muted" style="font-size:.88rem">${String(r.nota).replace(/</g,"&lt;")}</span>`:""}</div><button class="btn secundario chico" type="button" data-borrar="${r.id}">Listo</button></div>`}).join(""):`<div class="vacio">Todavía no hay reservas. Probá pedir una desde el sitio.</div>`}</div>
+      <div class="res-lista">${reservas.length?reservas.slice(0,30).map(r=>{const [y,m,d]=r.fecha.split("-");return `<div class="res"><div class="fecha">${+d}/${+m}<small>${esc(r.hora)}</small></div><div><b>${esc(r.nombre)}</b> · ${esc(r.personas)} personas${r.cumple?" · cumple":""}${r.tel?` · ${esc(r.tel)}`:""}${r.nota?`<br><span class="muted" style="font-size:.88rem">${esc(r.nota)}</span>`:""}</div><button class="btn secundario chico" type="button" data-borrar="${esc(r.id)}">Listo</button></div>`}).join(""):`<div class="vacio">Todavía no hay reservas. Probá pedir una desde el sitio.</div>`}</div>
     </div>
     <div class="btn-row"><button class="btn secundario chico" type="button" id="salir">Cerrar sesión</button></div>`;
-  const prev=()=>{const pct=parseFloat($("#pct").value)||0;const ej=datos.platos.slice(0,3).map(p=>`${p.nombre}: ${ars(p.precio)} → ${ars(p.precio*(1+pct/100))}`).join(" · ");$("#pct-prev").textContent=`Con ${pct} %: ${ej}`};
+  const prev=()=>{const pct=parseFloat($("#pct").value)||0;const ej=datos.platos.slice(0,3).map(p=>`${p.nombre}: ${ars(p.precio)} → ${ars(redondear(p.precio*(1+pct/100)))}`).join(" · ");$("#pct-prev").textContent=`Con ${pct} %: ${ej}`};
   $("#pct-ver").addEventListener("click",prev); prev();
-  $("#pct-aplicar").addEventListener("click",()=>{const pct=parseFloat($("#pct").value)||0;datos.platos.forEach(p=>p.precio=Math.round(p.precio*(1+pct/100)/100)*100);escribir(K_DATOS,datos);renderPanel();toast(`Carta actualizada ${pct>=0?"+":""}${pct} %`)});
+  $("#pct-aplicar").addEventListener("click",()=>{const pct=parseFloat($("#pct").value)||0;pctActual=pct;datos.platos.forEach(p=>p.precio=redondear(p.precio*(1+pct/100)));escribir(K_DATOS,datos);renderPanel();toast(`Carta actualizada ${pct>=0?"+":""}${pct} %`)});
   $("#guardar").addEventListener("click",()=>{
     c.querySelectorAll("tr[data-id]").forEach(tr=>{const p=datos.platos.find(x=>x.id===+tr.dataset.id);p.precio=Math.max(0,parseInt(tr.querySelector(".precio-in").value)||0);p.agotado=tr.querySelector(".agot-in").checked;p.destacado=tr.querySelector(".dest-in").checked});
     escribir(K_DATOS,datos);renderPanel();toast("Cambios guardados")});
