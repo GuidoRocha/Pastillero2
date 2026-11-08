@@ -103,9 +103,13 @@ No hay que emparejar nada desde el celular: el ESP32 es el que se conecta al ada
 2. Ponelos en el firmware: `ELM_NOMBRE` o `ELM_MAC` (por dirección conecta más rápido y no se confunde con el
    adaptador del vecino). El PIN casi siempre es `1234`; si no, `0000` o `6789`.
 3. **Desconectá el celular del ELM327** (o cerrá Car Scanner): el adaptador acepta un solo cliente a la vez.
-4. Enchufá el ESP32 en el USB. Un punto azul va y viene por la tira mientras busca (tarda 5 a 15 segundos).
-   Cuando el auto responde, suena una escalita ascendente y la tira pasa a mostrar las revoluciones. Si a los
-   20 segundos no encontró nada, suena un tono grave doble y el monitor serie dice por qué.
+4. Enchufá el ESP32 en el USB. Un punto azul va y viene por la tira mientras busca (tarda 5 a 15 segundos si el
+   adaptador está encendido; si no aparece, cada intento dura hasta 32 s buscando por nombre o 10 s por
+   dirección, y se repite a los 5 s). La búsqueda corre en una tarea aparte del ESP32: **mientras el monitor
+   serie dice `Buscando ELM327...`, la tira tiene que seguir barriendo, el botón tiene que responder y los bips
+   del modo tienen que sonar cortos**. Si la tira se queda quieta o el botón no hace nada durante la búsqueda,
+   es un error: avisame. Cuando el auto responde, suena una escalita ascendente y la tira pasa a mostrar las
+   revoluciones. Si a los 20 segundos no encontró nada, suena un tono grave doble y el monitor serie dice por qué.
 
 Con el auto apagado pero el contacto puesto el adaptador contesta `UNABLE TO CONNECT`: es normal, el firmware
 reintenta cada 4 segundos hasta que arranques. El ELM327 se alimenta del auto todo el tiempo; si el auto va a
@@ -128,7 +132,10 @@ La app necesita **Chrome en Android** (Web Bluetooth). En iPhone no anda: Safari
   sea con un toque). Dejá el celular en el soporte: la voz hace el trabajo, no hace falta mirarlo.
 
 Si el celular corta los mensajes (pasa con algunos Android viejos que usan un MTU chico), la app lo nota y pasa
-sola a un formato corto; lo avisa abajo.
+sola a un formato corto; lo avisa abajo. Ese formato son **15 caracteres hexadecimales de ancho fijo**
+(revoluciones, velocidad, acelerador, modo, aviso, luz, número de aviso y dos banderas: auto respondiendo y
+buzzer silenciado), así nunca se corta aunque las revoluciones tengan cuatro cifras, la voz dice cada aviso una
+sola vez y el punto "auto" y el estado del buzzer siguen siendo reales.
 
 ## Qué hace cada modo
 
@@ -185,7 +192,10 @@ Decime marca, modelo, año y combustible y te propongo la tabla.
 - **La app sola**, en Chrome: "Probar sin auto".
 - **ESP32 + app sin auto:** conectá la app por BLE y tocá **"Prueba de banco"**: el celular le manda al ESP32
   un viaje de mentira cada 200 ms y la tira y el buzzer reaccionan como si fuera el auto. Sirve para armar la
-  cajita en la mesa y para ver que todo se entiende antes de salir.
+  cajita en la mesa y para ver que todo se entiende antes de salir. Si el celular se desconecta, o la app deja de
+  mandar lecturas 3 segundos (pantalla bloqueada, Chrome cerrado), el ESP32 **sale solo del banco** y vuelve a
+  escuchar al auto; lo dice el monitor serie. El banco prendido desde el monitor serie (`banco:1`) no se apaga
+  solo: mandá `banco:0`.
 
 ## Seguridad: reglas que no se negocian
 
@@ -204,16 +214,26 @@ Decime marca, modelo, año y combustible y te propongo la tabla.
 
 **Probado acá, sin hardware:**
 - El firmware **compila** con arduino-cli 1.2.2 y el core esp32 **3.3.12** de Espressif para "ESP32 Dev
-  Module" con partición Huge APP: **1.148.219 bytes de programa (36 % de 3 MB)** y **44.388 bytes de RAM
+  Module" con partición Huge APP: **1.148.791 bytes de programa (36 % de 3 MB)** y **44.404 bytes de RAM
   estática (13 %)**. Sin errores; el único aviso del compilador es que BluetoothSerial dejará de venir por
-  defecto en el core 4.0. También compila la variante plan B (`FUENTE_ELM327 0`).
-- La app pasa 22 chequeos automáticos en Chromium (Playwright): carga sin errores de JavaScript, la demo anda,
-  los botones de modo mandan `modo:X`, un Bluetooth simulado entrega lecturas y la app las muestra, la prueba de
-  banco manda `banco:1` y lecturas JSON, y si el JSON llega cortado pasa sola al formato corto.
+  defecto en el core 4.0. También compila la variante plan B (`FUENTE_ELM327 0`): 1.130.791 bytes y 42.932 de RAM.
+- El `.ino` real se compiló también **en la PC con g++** sobre stubs de Arduino, BLE, BluetoothSerial y FreeRTOS,
+  y pasa **47 chequeos** de la máquina de estados con el reloj simulado: con el adaptador ausente (connect de
+  32 s) los bips de modo duran 60 ms, la tira se refresca 1.400 veces en 35 s, el botón cambia de modo y el BLE
+  notifica mientras busca, `sin_obd` suena a los 20 s, el tope de 60 s devuelve a esperar sin crear dos tareas;
+  la secuencia ATZ...0100 y los PIDs 010C/010D/0111/0104/0105/0110 se interpretan bien (con cabeceras CAN y
+  `SEARCHING...`); el banco prendido por BLE se apaga solo al cortarse el BLE o a los 3 s sin lecturas y el de
+  serie no; el formato corto da siempre 15 caracteres (3.000 tramas al azar) y el JSON entra en 182 bytes.
+- La app pasa **28 chequeos** en Chromium (Playwright, a 400 px y en escritorio, claro y oscuro): carga sin
+  errores de JavaScript, conecta con un Bluetooth simulado, si el JSON llega cortado pasa sola al formato corto,
+  con el formato corto hex habla **una sola vez** por aviso y muestra el punto "auto" y el buzzer reales, ignora
+  tramas inválidas, se reconecta tras dos cortes y se rinde al quinto, la demo anda y no hay scroll horizontal.
 
 **No probado, porque acá no hay hardware ni auto:**
 - Cargar el firmware en una placa real; Bluetooth clásico y BLE funcionando **a la vez** (el riesgo conocido:
-  ver el encabezado del `.ino`); la conexión con un ELM327 real y cuántas lecturas por segundo da (el objetivo
+  ver el encabezado del `.ino`); que la tira siga barriendo, el botón responda y los bips del modo suenen cortos
+  mientras dice `Buscando ELM327...` (la búsqueda corre en una tarea aparte; acá solo se simuló en la PC); la
+  conexión con un ELM327 real y cuántas lecturas por segundo da (el objetivo
   son 5; los clones lentos pueden dar 3); los umbrales en un auto de verdad; la app en un Android real (el MTU,
   la voz, el permiso de Bluetooth).
 - Publicar la app en GitHub Pages: hace falta tu OK.

@@ -177,6 +177,8 @@ static bool silenciado = false;
 static bool obdOk = false;          // hay lecturas frescas del auto (o del plan B)
 static uint32_t msUltimaLectura = 0;
 static bool banco = false;          // true: acepta lecturas por BLE/serie aunque haya ELM327 (prueba de banco)
+static bool bancoPorBle = false;    // el banco lo prendió el celular: se apaga solo si el BLE se corta o deja de mandar
+static uint32_t msUltimaExterna = 0;   // última lectura externa (JSON) recibida; sirve para ese apagado automático
 static bool simInterna = false;     // true: genera rpm de mentira para probar la tira sin nada conectado
 
 static Aviso ultimoAviso = AV_NINGUNO;
@@ -386,7 +388,7 @@ static Aviso evaluarReglas(const Lectura &l) {
 static BluetoothSerial SerialBT;
 static bool btIniciado = false;
 
-enum EstadoObd : uint8_t { OBD_SIN_BT, OBD_INICIANDO, OBD_LEYENDO };
+enum EstadoObd : uint8_t { OBD_SIN_BT, OBD_CONECTANDO, OBD_INICIANDO, OBD_LEYENDO };
 static EstadoObd estadoObd = OBD_SIN_BT;
 static uint32_t msProximoIntento = 0;
 static uint8_t erroresSeguidos = 0;
@@ -503,11 +505,28 @@ static bool conectarBt() {
     btIniciado = true;
   }
   logSerie("Buscando ELM327 %s...", macConfigurada() ? "por MAC" : ELM_NOMBRE);
-  // Esta llamada bloquea varios segundos (busca el dispositivo y el canal SPP). La tira queda quieta.
+  // Esta llamada BLOQUEA mientras el adaptador no aparece: hasta 32 s por nombre (inquiry de Bluedroid, SCAN_TIMEOUT)
+  // o 10 s por MAC (READY_TIMEOUT), y connected(3000) suma hasta 3 s más. Por eso conectarBt() corre en
+  // tareaConectar() y no en loop(): configurar ELM_MAC acorta la espera, pero no saca el bloqueo.
   bool ok = macConfigurada() ? SerialBT.connect(ELM_MAC) : SerialBT.connect(String(ELM_NOMBRE));
   if (!ok || !SerialBT.connected(3000)) { SerialBT.disconnect(); logSerie("No se conectó al ELM327"); return false; }
   logSerie("Conectado al ELM327 por Bluetooth");
   return true;
+}
+
+// conectarBt() bloquea hasta ~35 s cuando el adaptador no aparece. Corre en una tarea aparte (misma pila de 8 KB que
+// loopTask, donde corría antes) para que loop() siga refrescando la tira, el buzzer, el botón y las notificaciones
+// BLE mientras tanto. Un solo escritor por variable: la tarea escribe resultadoConexion y tareaBtViva; loop() los lee.
+static volatile int8_t resultadoConexion = 0;   // 0 = en curso, 1 = conectó, -1 = falló
+static volatile bool tareaBtViva = false;        // true mientras la tarea existe: nunca se crean dos a la vez
+static uint32_t msConectandoDesde = 0;
+#define MS_TOPE_CONECTANDO 60000                 // tope defensivo por si la tarea no vuelve (lo normal es <= 35 s)
+
+static void tareaConectar(void *) {
+  int8_t r = conectarBt() ? 1 : -1;
+  tareaBtViva = false;
+  resultadoConexion = r;
+  vTaskDelete(nullptr);
 }
 
 static void pedirSiguientePid() {
@@ -534,7 +553,7 @@ static void reiniciarObd(const char *motivo) {
 
 static void obdLoop() {
   uint32_t ahora = millis();
-  if (estadoObd != OBD_SIN_BT && btIniciado && !SerialBT.connected()) {
+  if (estadoObd != OBD_SIN_BT && estadoObd != OBD_CONECTANDO && btIniciado && !SerialBT.connected()) {
     logSerie("Se cortó el Bluetooth con el ELM327");
     obdOk = false; esperando = false; enRonda = false;
     estadoObd = OBD_SIN_BT; msProximoIntento = ahora + 3000;
@@ -542,8 +561,22 @@ static void obdLoop() {
   switch (estadoObd) {
     case OBD_SIN_BT:
       if (ahora < msProximoIntento) return;
-      if (conectarBt()) { estadoObd = OBD_INICIANDO; initIdx = 0; msProximoIntento = 0; }
-      else msProximoIntento = millis() + 5000;
+      if (tareaBtViva) { msProximoIntento = ahora + 5000; return; }   // la tarea anterior sigue colgada: no se crea otra
+      resultadoConexion = 0; tareaBtViva = true; msConectandoDesde = ahora;
+      if (xTaskCreatePinnedToCore(tareaConectar, "btconn", 8192, nullptr, 1, nullptr, 0) == pdPASS) estadoObd = OBD_CONECTANDO;
+      else { tareaBtViva = false; logSerie("No pude crear la tarea de conexión Bluetooth"); msProximoIntento = ahora + 5000; }
+      return;
+
+    case OBD_CONECTANDO:   // la tarea está buscando; la tira, el botón, el buzzer y el BLE siguen vivos
+      if (resultadoConexion == 0) {
+        if (ahora - msConectandoDesde > MS_TOPE_CONECTANDO) {
+          logSerie("La conexión Bluetooth no responde hace %u s; vuelvo a esperar", (unsigned)(MS_TOPE_CONECTANDO / 1000));
+          estadoObd = OBD_SIN_BT; msProximoIntento = ahora + 5000;
+        }
+        return;
+      }
+      if (resultadoConexion > 0) { estadoObd = OBD_INICIANDO; initIdx = 0; msProximoIntento = 0; }
+      else { estadoObd = OBD_SIN_BT; msProximoIntento = ahora + 5000; }
       return;
 
     case OBD_INICIANDO:
@@ -629,7 +662,7 @@ static void lecturaExterna(const char *json) {
   if (extraerNumero(json, "carga", v)) lectura.carga = v;
   if (extraerNumero(json, "temp", v)) lectura.temp = v;
   if (!algo) return;
-  lectura.ms = millis(); lectura.valida = true; msUltimaLectura = lectura.ms;
+  lectura.ms = millis(); lectura.valida = true; msUltimaLectura = lectura.ms; msUltimaExterna = lectura.ms;
   obdOk = true; nuevaLectura = true;
 }
 
@@ -647,11 +680,11 @@ static void simulacionLoop() {   // barrido de rpm para probar la tira y el buzz
 }
 
 // =====================================================================================================
-// BLE (GATT): servicio del copiloto con estado (JSON), estado corto (CSV de 20 bytes) y comandos.
+// BLE (GATT): servicio del copiloto con estado (JSON), estado corto (15 caracteres hex de ancho fijo) y comandos.
 // =====================================================================================================
 #define UUID_SERVICIO "c0b1a000-7e5e-4a2c-9d6b-0b1a7e5e0001"
 #define UUID_ESTADO   "c0b1a000-7e5e-4a2c-9d6b-0b1a7e5e0002"   // notify + read: JSON
-#define UUID_CORTO    "c0b1a000-7e5e-4a2c-9d6b-0b1a7e5e0003"   // notify: "rpm,kmh,acel,modo,aviso,luz,n" (<= 20 bytes)
+#define UUID_CORTO    "c0b1a000-7e5e-4a2c-9d6b-0b1a7e5e0003"   // notify: 15 chars hex "RRRRKKAAMVLLNNF" = rpm, kmh, acel, modo, aviso, luz, n%256, banderas (1 obd, 2 mute)
 #define UUID_COMANDO  "c0b1a000-7e5e-4a2c-9d6b-0b1a7e5e0004"   // write: "modo:SPORT" | "mute:1" | "banco:1" | {"rpm":..}
 
 static BLEServer *servidorBle = nullptr;
@@ -712,11 +745,17 @@ static void bleLoop() {
   size_t n = armarJson(json, sizeof json);
   carEstado->setValue((uint8_t *)json, n);
   carEstado->notify();
-  char corto[24];
+  // Formato corto para celulares con MTU de 23 (20 bytes útiles): hex de ancho fijo, SIEMPRE 15 caracteres.
+  // RRRR KK AA M V LL NN F = rpm (4), km/h (2), acelerador (2), modo (1), aviso (1), luz (2), n%256 (2), banderas (1:
+  // obd, 2: buzzer silenciado). Antes era CSV cortado a 20 bytes y con rpm de 4 cifras + luz 100 perdía la última
+  // cifra de n: la app leía dos números distintos para el mismo aviso y lo hablaba dos veces.
+  char corto[16];
   bool avisoVigente = ultimoAviso != AV_NINGUNO && ahora - msUltimoAviso < 1500;
-  int m = snprintf(corto, sizeof corto, "%d,%d,%d,%d,%d,%d,%u", (int)lectura.rpm, (int)lectura.kmh, (int)lectura.acel,
-                   modoActual, avisoVigente ? (int)ultimoAviso : 0, porcentajeLuz(), numAviso % 100);
-  if (m > 20) m = 20;
+  auto tope = [](float v, unsigned maxi) -> unsigned { return v < 0 ? 0u : (v > maxi ? maxi : (unsigned)v); };
+  int m = snprintf(corto, sizeof corto, "%04X%02X%02X%X%X%02X%02X%X", tope(lectura.rpm, 0xFFFF), tope(lectura.kmh, 0xFF),
+                   tope(lectura.acel, 100), (unsigned)modoActual, avisoVigente ? (unsigned)ultimoAviso : 0u,
+                   (unsigned)porcentajeLuz(), (unsigned)(numAviso % 256), (obdOk ? 1u : 0u) | (silenciado ? 2u : 0u));
+  if (m < 0 || m >= (int)sizeof corto) m = sizeof corto - 1;
   carCorto->setValue((uint8_t *)corto, (size_t)m);
   carCorto->notify();
 }
@@ -752,6 +791,8 @@ static void procesarComando(const char *cmdCrudo, const char *origen) {
     guardarPreferencias(); logSerie("buzzer %s", silenciado ? "silenciado" : "activo");
   } else if (clave == "banco") {
     banco = valor == "1"; if (!banco) obdOk = false;
+    bancoPorBle = banco && strcmp(origen, "ble") == 0;   // prendido desde el celular: se apaga solo si el BLE se cae
+    msUltimaExterna = millis();
     logSerie("modo banco %s", banco ? "ON: acepto lecturas por BLE/serie" : "OFF");
   } else if (clave == "sim") {
     simInterna = valor != "0"; if (!simInterna) obdOk = false;
@@ -831,6 +872,13 @@ void loop() {
   botonLoop();
   serialLoop();
   if (hayComando) { procesarComando(comandoPendiente, "ble"); hayComando = false; }
+  // El banco prendido desde el celular se apaga solo si el BLE se corta o si la app deja de mandar lecturas 3 s
+  // (pantalla bloqueada, Chrome cerrado): si no, el ESP32 seguiría ignorando el auto real hasta reiniciarlo.
+  // El banco prendido por el monitor serie no se toca: ahí nunca hay celular.
+  if (banco && bancoPorBle && (!clienteBle || ahora - msUltimaExterna > 3000)) {
+    banco = false; bancoPorBle = false; obdOk = false;
+    logSerie("modo banco OFF: %s", clienteBle ? "la app dejó de mandar lecturas" : "se cortó el BLE");
+  }
 
   if (simInterna) simulacionLoop();
   else obdLoop();

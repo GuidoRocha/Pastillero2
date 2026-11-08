@@ -288,9 +288,14 @@ function onEstado(ev) {
   }
 }
 function onCorto(ev) {
-  const p = decodificar(ev.target.value).split(',').map(Number);
-  if (p.length < 7) return;
-  render({ rpm: p[0], kmh: p[1], acel: p[2], modo: MODOS[p[3]] || '?', aviso: AVISOS[p[4]] || '', luz: p[5], n: p[6], obd: 1 });
+  // 15 caracteres hex de ancho fijo (siempre entra en un MTU de 23): RRRR KK AA M V LL NN F =
+  // rpm, km/h, acelerador, modo, aviso, luz, n % 256, banderas (1 = auto respondiendo, 2 = buzzer silenciado).
+  // Antes era CSV cortado a 20 bytes: con rpm de 4 cifras se perdía la última cifra de n y la voz repetía el aviso.
+  const s = decodificar(ev.target.value).trim();
+  if (!/^[0-9A-Fa-f]{15}$/.test(s)) return;
+  const h = (i, l) => parseInt(s.substr(i, l), 16);
+  const banderas = h(14, 1);
+  render({ rpm: h(0, 4), kmh: h(4, 2), acel: h(6, 2), modo: MODOS[h(8, 1)] || '?', aviso: AVISOS[h(9, 1)] || '', luz: h(10, 2), n: h(12, 2), obd: banderas & 1, mute: !!(banderas & 2) });
 }
 async function cambiarACorto() {
   usandoCorto = true;
