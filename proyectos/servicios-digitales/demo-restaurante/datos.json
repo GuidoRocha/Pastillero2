@@ -1,0 +1,39 @@
+{
+  "negocio": {
+    "nombre": "Bodegón Demo",
+    "lema": "Milanesas para compartir, de 2 a 5",
+    "direccion": "Av. Ejemplo 1234, San Isidro",
+    "whatsapp": "5491100000000",
+    "instagram": "bodegondemo",
+    "horarios": [
+      {"dias": "Lunes a jueves", "horas": "12:00 a 15:30 y 20:00 a 00:00"},
+      {"dias": "Viernes y sábados", "horas": "12:00 a 16:00 y 20:00 a 02:00"},
+      {"dias": "Domingos", "horas": "12:00 a 16:00"}
+    ],
+    "promo_cumple": "En mesas de 6 o más, el que cumple años no paga.",
+    "mapa": "https://maps.google.com/?q=Av.+Ejemplo+1234+San+Isidro",
+    "color": "#b23a2a"
+  },
+  "categorias": [
+    {"id": "milanesas", "nombre": "Milanesas para compartir", "orden": 1},
+    {"id": "pastas", "nombre": "Pastas", "orden": 2},
+    {"id": "clasicos", "nombre": "Clásicos", "orden": 3},
+    {"id": "postres", "nombre": "Postres", "orden": 4},
+    {"id": "bebidas", "nombre": "Bebidas", "orden": 5}
+  ],
+  "platos": [
+    {"id": 1, "cat": "milanesas", "nombre": "Milanesa napolitana", "desc": "Con jamón, queso y salsa. Para 2 a 3.", "precio": 28000, "personas": [2, 3], "foto": "", "agotado": false, "destacado": true},
+    {"id": 2, "cat": "milanesas", "nombre": "Milanesa a caballo XXL", "desc": "Dos huevos fritos y papas. Para 3 a 4.", "precio": 34000, "personas": [3, 4], "foto": "", "agotado": false, "destacado": false},
+    {"id": 3, "cat": "milanesas", "nombre": "Milanesa fugazzeta", "desc": "Cebolla, mozzarella y orégano. Para 2 a 3.", "precio": 29500, "personas": [2, 3], "foto": "", "agotado": false, "destacado": false},
+    {"id": 4, "cat": "milanesas", "nombre": "Milanesa de la casa", "desc": "Cuatro quesos y panceta. Para 4 a 5.", "precio": 42000, "personas": [4, 5], "foto": "", "agotado": true, "destacado": false},
+    {"id": 5, "cat": "pastas", "nombre": "Sorrentinos de jamón y queso", "desc": "Con salsa a elección.", "precio": 14500, "personas": [1], "foto": "", "agotado": false, "destacado": false},
+    {"id": 6, "cat": "pastas", "nombre": "Ñoquis caseros", "desc": "Los 29 y todos los días.", "precio": 12000, "personas": [1], "foto": "", "agotado": false, "destacado": false},
+    {"id": 7, "cat": "clasicos", "nombre": "Tortilla de papas", "desc": "Babé o bien cocida, para 2.", "precio": 11000, "personas": [2], "foto": "", "agotado": false, "destacado": false},
+    {"id": 8, "cat": "clasicos", "nombre": "Bife a la crema", "desc": "Con puré o papas.", "precio": 19500, "personas": [1], "foto": "", "agotado": false, "destacado": false},
+    {"id": 9, "cat": "postres", "nombre": "Flan casero con dulce y crema", "desc": "", "precio": 6500, "personas": [1], "foto": "", "agotado": false, "destacado": false},
+    {"id": 10, "cat": "postres", "nombre": "Vigilante", "desc": "Queso y batata.", "precio": 5800, "personas": [1], "foto": "", "agotado": false, "destacado": false},
+    {"id": 11, "cat": "bebidas", "nombre": "Gaseosa 1,5 L", "desc": "", "precio": 4500, "personas": [1], "foto": "", "agotado": false, "destacado": false},
+    {"id": 12, "cat": "bebidas", "nombre": "Vino de la casa", "desc": "Tinto o blanco, 750 ml.", "precio": 9800, "personas": [1], "foto": "", "agotado": false, "destacado": false}
+  ],
+  "panel": {"usuario": "dueno", "clave": "demo1234"}
+}

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bodegón Demo</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+</head>
+<body>
+<header class="portada">
+  <h1 id="nombre">Cargando…</h1>
+  <p id="lema"></p>
+</header>
+<main class="contenedor">
+  <div class="chips" id="chips"></div>
+  <div class="filtro">
+    <label for="personas">¿Cuántos son?</label>
+    <select id="personas">
+      <option value="0">Mostrar todo</option>
+      <option value="2">2 personas</option>
+      <option value="3">3 personas</option>
+      <option value="4">4 personas</option>
+      <option value="5">5 o más</option>
+    </select>
+  </div>
+  <div id="lista"></div>
+
+  <section class="tarjeta" id="reservar">
+    <h3>Reservar una mesa</h3>
+    <p id="promo" style="color:var(--suave)"></p>
+    <form id="reserva">
+      <label>Nombre<input name="nombre" required placeholder="Tu nombre"></label>
+      <label>Teléfono<input name="telefono" type="tel" required placeholder="11 2345 6789"></label>
+      <label>Fecha<input name="fecha" type="date" required></label>
+      <label>Hora<input name="hora" type="time" required></label>
+      <label>Cuántos<input name="cant" type="number" min="1" max="30" value="2" required></label>
+      <label>¿Hay cumpleaños en la mesa?<select name="cumple"><option value="no">No</option><option value="si">Sí</option></select></label>
+      <button class="boton" type="submit">Pedir reserva</button>
+      <div class="aviso" id="aviso-reserva"></div>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    <h3>Horarios</h3>
+    <div class="horarios" id="horarios"></div>
+  </section>
+
+  <section class="tarjeta">
+    <h3>Dónde estamos</h3>
+    <p id="direccion"></p>
+    <a class="boton secundario" id="mapa" target="_blank" rel="noopener">Cómo llegar</a>
+  </section>
+
+  <section class="tarjeta qr">
+    <h3>Carta en la mesa</h3>
+    <div id="qr"></div>
+    <p style="color:var(--suave);font-size:.9rem">Este código lleva a esta misma carta. Se imprime y va en cada mesa.</p>
+  </section>
+
+  <footer>Demo de página para restaurantes · nombres y precios ficticios · <a href="panel.html">panel del dueño</a></footer>
+</main>
+<nav class="barra-inferior">
+  <a id="wa" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+  <a href="#reservar" class="secundario">Reservar</a>
+  <a id="ig" class="secundario" target="_blank" rel="noopener">Instagram</a>
+  <a id="wa2" hidden></a>
+</nav>
+<script src="app.js"></script>
+<script>DemoRestaurante.cliente();</script>
+</body>
+</html>

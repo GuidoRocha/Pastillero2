@@ -46,5 +46,5 @@ Fuentes: [Cronista](https://www.cronista.com/informacion-gral/como-es-el-restaur
 
 - [ ] Guido: confirmar el permiso y hacer sus pasos del documento de automatización.
 - [ ] Adriel: crear el correo, el GitHub, la clave de Google Maps y la cuenta de hosting.
-- [ ] Armar una demo general de restaurante con las dos vistas.
+- [x] Armar una demo general de restaurante con las dos vistas: [demo-restaurante](demo-restaurante/LEEME.md) (08/11/2026).
 - [ ] Elegir zona y rubro para la primera tanda.

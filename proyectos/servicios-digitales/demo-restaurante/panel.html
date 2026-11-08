@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel del dueño · Bodegón Demo</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="contenedor">
+  <div id="login" class="login tarjeta">
+    <h3>Panel del dueño</h3>
+    <form id="form-login">
+      <label>Usuario<input name="usuario" autocomplete="username" required></label>
+      <label>Clave<input name="clave" type="password" autocomplete="current-password" required></label>
+      <button class="boton" type="submit">Entrar</button>
+      <p id="error-login" style="color:#c0392b"></p>
+      <p style="color:var(--suave);font-size:.85rem">Demo: usuario <code>dueno</code>, clave <code>demo1234</code>. En la versión real cada negocio tiene su clave y los datos viven en un servidor.</p>
+    </form>
+  </div>
+
+  <div id="app" style="display:none">
+    <div class="panel-barra">
+      <h1>Panel del dueño</h1>
+      <div class="fila-acciones">
+        <a class="boton chico secundario" href="index.html" target="_blank" rel="noopener">Ver la carta</a>
+        <button class="boton chico secundario" id="salir">Salir</button>
+      </div>
+    </div>
+
+    <section class="tarjeta">
+      <h3>Subir o bajar todos los precios</h3>
+      <div class="fila-acciones">
+        <input type="number" id="pct" step="0.5" placeholder="%"> <span>%</span>
+        <button class="boton chico" id="aplicar-pct">Aplicar a toda la carta</button>
+      </div>
+      <p style="color:var(--suave);font-size:.9rem;margin:8px 0 0">Ejemplo: 8 sube todo un 8 %; -5 baja un 5 %. Redondea a $50.</p>
+      <div class="aviso" id="aviso-pct"></div>
+    </section>
+
+    <section class="tarjeta" style="padding:0;overflow:auto">
+      <table>
+        <thead><tr><th>Plato</th><th>Precio</th><th>Categoría</th><th>Estado</th><th>Destacado</th></tr></thead>
+        <tbody id="tabla-platos"></tbody>
+      </table>
+    </section>
+
+    <section class="tarjeta" style="padding:0;overflow:auto">
+      <table>
+        <thead><tr><th>Cuándo</th><th>Quién</th><th>Cuántos</th><th>Teléfono</th><th>Estado</th></tr></thead>
+        <tbody id="tabla-reservas"></tbody>
+      </table>
+    </section>
+
+    <section class="tarjeta">
+      <h3>Horarios y promoción</h3>
+      <label style="color:var(--suave);font-size:.9rem">Horarios, uno por línea, con el formato <code>días | horas</code></label>
+      <textarea id="horarios-panel" rows="4" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--linea);background:var(--fondo);color:var(--texto)"></textarea>
+      <label style="color:var(--suave);font-size:.9rem;display:block;margin-top:10px">Promoción de cumpleaños</label>
+      <input id="promo-panel" type="text" style="width:100%;padding:10px;border-radius:10px;border:1px solid var(--linea);background:var(--fondo);color:var(--texto)">
+      <button class="boton chico" id="guardar-textos" style="margin-top:10px">Guardar</button>
+      <div class="aviso" id="aviso-textos">Guardado.</div>
+    </section>
+
+    <section class="tarjeta">
+      <h3>Copia de seguridad</h3>
+      <div class="fila-acciones">
+        <button class="boton chico secundario" id="exportar">Descargar datos.json</button>
+        <button class="boton chico secundario" id="restaurar">Volver a los datos originales</button>
+      </div>
+    </section>
+  </div>
+</main>
+<script src="app.js"></script>
+<script>DemoRestaurante.panel();</script>
+</body>
+</html>

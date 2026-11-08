@@ -37,7 +37,7 @@ flowchart TD
 | PastiYa, pastillero inteligente | [proyectos/pastiya](proyectos/pastiya/README.md) | Versión final presentada el 29/10. Informes de mejora y plan de empresa con $400.000 listos; falta tu OK para pasarlos a SUGERENCIAS.md y verificar los precios | 05/11/2026 |
 | Cohete de 3 etapas y planeador C3b | [proyectos/cohete-y-planeador](proyectos/cohete-y-planeador/README.md) | En pausa: primero el planeador, con gasto mínimo | 03/11/2026 |
 | Licencia de conducir | [proyectos/licencia-de-conducir](proyectos/licencia-de-conducir/README.md) | Resumen del examen teórico listo | 03/11/2026 |
-| Venta de servicios digitales | [proyectos/servicios-digitales](proyectos/servicios-digitales/README.md) | Falta configurar cuentas para automatizar | 03/11/2026 |
+| Venta de servicios digitales | [proyectos/servicios-digitales](proyectos/servicios-digitales/README.md) | Demo de restaurante con carta para el cliente y panel del dueño, probada; falta configurar cuentas para automatizar la búsqueda de clientes | 08/11/2026 |
 | Compartido: impresoras 3D | [proyectos/compartido/impresoras-3d](proyectos/compartido/impresoras-3d/README.md) | Comparación lista; recomendada la Bambu Lab A1 | 03/11/2026 |
 | Compartido: notebook | [proyectos/compartido/notebook](proyectos/compartido/notebook/README.md) | Comparación y tasación listas; recomendada la Lenovo LOQ 15 Gen 9 | 03/11/2026 |
 | Prompter: prompts y reglas de ahorro para Claude Code | [proyectos/prompter](proyectos/prompter/README.md) | Primera versión lista para copiar: `/prompt` con Haiku, hook, reglas y CLAUDE.md | 07/11/2026 |
