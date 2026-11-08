@@ -52,5 +52,5 @@ Están en `para-copiar/`. Se copian tal cual a la raíz de tu repo (o a `~/.clau
 ## Lo que no hace todavía, y los pasos que siguen
 
 - **Paso 2, hecho el 08/11:** el programa externo que recibe tu pedido, lo mejora (Haiku por API si hay clave, reglas si no) y puede llamar a `claude -p` con el prompt mejorado: [paso2/](paso2/LEEME.md).
-- **Paso 3:** medir automáticamente tokens antes y después con los transcriptos.
+- **Paso 3, hecho el 08/11:** `paso3/medir_tokens.py` lee los transcriptos locales (`%USERPROFILE%\.claude\projects`) y saca tokens, llamadas y dólares de API por sesión y por tarea, con la tabla "con prompter vs sin prompter" y un CSV para Excel: [paso3/](paso3/LEEME.md). Hasta que uses `/prompt` un tiempo, la columna "con prompter" sale vacía.
 - Las reglas se ajustan con el uso. Si Claude pregunta de más, bajá el umbral de 12 palabras en el hook. Si lee de más, sumá una regla con los directorios que no debe tocar.
