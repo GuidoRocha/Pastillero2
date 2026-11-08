@@ -74,9 +74,23 @@ export default tseslint.config(
     },
   },
   {
-    // Los archivos de configuracion en JS no estan en el proyecto de TypeScript.
-    files: ['**/*.js'],
+    // Los archivos de configuracion en JS y los scripts .mjs sin dependencias
+    // (scripts/whatsapp-plantillas.mjs) no estan en el proyecto de TypeScript.
+    files: ['**/*.js', '**/*.mjs'],
     ...tseslint.configs.disableTypeChecked,
+  },
+  {
+    // Scripts de Node sin dependencias: globals del runtime (sin el parser de TS, ESLint no las conoce).
+    files: ['scripts/**/*.mjs'],
+    languageOptions: {
+      sourceType: 'module',
+      globals: {
+        process: 'readonly',
+        console: 'readonly',
+        fetch: 'readonly',
+        AbortSignal: 'readonly',
+      },
+    },
   },
   {
     // La vista del simulador web (ADR 0026): script clasico del navegador, sin framework.

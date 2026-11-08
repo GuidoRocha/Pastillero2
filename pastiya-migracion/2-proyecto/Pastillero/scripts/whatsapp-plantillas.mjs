@@ -300,9 +300,10 @@ async function listarRemotas(cred) {
   for (let pagina = 0; pagina < 20 && path !== null; pagina += 1) {
     const json = await graph(cred, 'GET', path);
     out.push(...(json.data ?? []));
+    // Meta manda `paging.next` solo cuando queda otra pagina; `cursors.after` viene siempre.
     const siguiente = json.paging?.cursors?.after;
     path =
-      siguiente !== undefined && (json.data ?? []).length > 0
+      json.paging?.next !== undefined && siguiente !== undefined && (json.data ?? []).length > 0
         ? `/${cred.wabaId}/message_templates?fields=${campos}&limit=100&after=${encodeURIComponent(siguiente)}`
         : null;
   }

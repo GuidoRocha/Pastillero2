@@ -13,7 +13,12 @@ Comandos (runbook §13):
 npm run wa:templates -- create   # crea por API en la WABA las que falten
 npm run wa:templates -- status   # estado de cada una (APPROVED / PENDING / REJECTED / PAUSED)
 npm run wa:templates -- check    # exit 1 si falta alguna, no está APPROVED o el cuerpo aprobado difiere del código
+node scripts/whatsapp-plantillas.mjs            # sin dependencias: imprime los payloads que se crean (dry-run)
+node scripts/whatsapp-plantillas.mjs --enviar   # idem `create`; `--estado` idem `status`, con el motivo de rechazo
 ```
+
+La puesta en marcha completa (cuenta de Meta, número, token, webhook, costos, prueba) está en
+[whatsapp-listo-para-usar.md](whatsapp-listo-para-usar.md).
 
 Un test unitario (`tests/unit/whatsapp.test.ts`) exige que cada notificación renderizada para
 Telegram/fake sea exactamente la plantilla rellenada: lo que ve una persona es lo mismo por
@@ -96,7 +101,8 @@ cualquier canal.
 
 - Texto: igual a `texts.bot.consent` (aviso de datos con "¿Aceptás?" al final; dos párrafos).
 - Botones de respuesta rápida: `Acepto`, `No acepto`. Al mandarla, cada botón lleva como
-  payload el id interno (`consent:accept` / `consent:reject`), que el webhook devuelve en
+  payload el id interno (`consent:yes` / `consent:no`, `BUTTON.consentAccept` /
+  `BUTTON.consentReject` en `src/modules/conversation/types.ts`), que el webhook devuelve en
   `button.payload`: es el mismo `button_press` que el mensaje interactivo dentro de ventana.
 - Se usa solo cuando el consentimiento sale fuera de la ventana de 24 h (por ejemplo, la
   persona mandó el código, apretó el botón del pastillero al día siguiente).
