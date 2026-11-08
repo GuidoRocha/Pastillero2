@@ -1,0 +1,431 @@
+<title>Ruiz Plomería y Electricidad</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f3f4f6; --bg2:#e7e9ee; --fg:#141a24; --muted:#56606f; --card:#ffffff; --line:#d5d9e1;
+  --navy:#17243a; --navy-ink:#f3f4f6; --accent:#f5b800; --accent-ink:#141a24; --accent-dark:#d9a300; --ok:#1f8a4c; --urg:#d6422b;
+  --shadow:0 14px 34px -20px rgba(20,26,36,.35);
+  --cond:"Barlow Condensed","Arial Narrow",Impact,sans-serif; --sans:"Barlow",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gl:max(16px,env(safe-area-inset-left,0px)); --gr:max(16px,env(safe-area-inset-right,0px));
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f141c; --bg2:#161d28; --fg:#eef1f5; --muted:#a4adbb; --card:#1b2330; --line:#2c3645;
+  --navy:#0b1019; --navy-ink:#eef1f5; --accent:#ffc82e; --accent-ink:#141a24; --accent-dark:#f5b800; --ok:#43b374; --urg:#ff6b52;
+  --shadow:0 14px 34px -20px rgba(0,0,0,.8); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f141c; --bg2:#161d28; --fg:#eef1f5; --muted:#a4adbb; --card:#1b2330; --line:#2c3645;
+  --navy:#0b1019; --navy-ink:#eef1f5; --accent:#ffc82e; --accent-ink:#141a24; --accent-dark:#f5b800; --ok:#43b374; --urg:#ff6b52;
+  --shadow:0 14px 34px -20px rgba(0,0,0,.8); color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
+h1,h2,h3{font-family:var(--cond);font-weight:700;line-height:.98;margin:0;text-wrap:balance;text-transform:uppercase;letter-spacing:.005em}
+h2{font-size:clamp(2.1rem,5vw,3.2rem)}
+h3{font-size:1.35rem}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.eyebrow{font-family:var(--cond);font-weight:700;font-size:.95rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-dark)}
+.muted{color:var(--muted)}
+.rayas{height:10px;background:repeating-linear-gradient(135deg,var(--accent) 0 18px,var(--navy) 18px 36px)}
+/* top */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);color:var(--navy-ink)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:62px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--cond);font-weight:800;font-size:1.35rem;text-transform:uppercase;letter-spacing:.02em}
+.marca .logo{width:36px;height:36px;background:var(--accent);color:var(--accent-ink);border-radius:8px;display:grid;place-items:center}
+.marca .logo svg{width:22px;height:22px}
+nav.menu{margin-left:auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.menu::-webkit-scrollbar{display:none}
+nav.menu a{text-decoration:none;font-weight:600;font-size:.95rem;padding:8px 12px;border-radius:8px;white-space:nowrap;opacity:.85}
+nav.menu a:hover{opacity:1;background:rgba(255,255,255,.08)}
+nav.menu a.cta{background:var(--accent);color:var(--accent-ink);opacity:1}
+/* hero */
+.hero{background:var(--navy);color:var(--navy-ink);padding-block:clamp(40px,7vw,88px) clamp(40px,7vw,80px)}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:center}
+.hero h1{font-size:clamp(3rem,9vw,6rem);font-weight:800}
+.hero h1 span{color:var(--accent)}
+.hero .lead{font-size:1.15rem;max-width:40ch;margin-top:18px;opacity:.9}
+.hero .puntos{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-weight:600;font-size:.95rem}
+.hero .puntos span::before{content:"✓";display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-size:.75rem;margin-right:8px;font-weight:800}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border-radius:12px;border:2px solid transparent;text-decoration:none;font-weight:700;cursor:pointer;transition:transform .15s,background .15s;font-family:var(--cond);font-size:1.15rem;text-transform:uppercase;letter-spacing:.03em}
+.btn:active{transform:translateY(1px)}
+.btn.primario{background:var(--accent);color:var(--accent-ink)}
+.btn.primario:hover{background:var(--accent-dark)}
+.btn.fantasma{background:transparent;border-color:rgba(255,255,255,.35);color:inherit}
+.btn.fantasma:hover{background:rgba(255,255,255,.08)}
+.btn.borde{background:var(--card);border-color:var(--line);color:var(--fg)}
+.btn.borde:hover{border-color:var(--fg)}
+.btn.chico{padding:10px 16px;font-size:1rem}
+.btn svg{width:20px;height:20px}
+.tarjeta-urg{background:var(--card);color:var(--fg);border-radius:20px;padding:clamp(20px,3.5vw,30px);box-shadow:var(--shadow);display:grid;gap:14px;border-top:6px solid var(--accent)}
+.tarjeta-urg .titulo{display:flex;align-items:center;gap:12px}
+.tarjeta-urg .titulo .pulso{width:12px;height:12px;border-radius:50%;background:var(--urg);box-shadow:0 0 0 0 color-mix(in srgb,var(--urg) 50%,transparent);animation:pulso 1.6s infinite}
+@keyframes pulso{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--urg) 45%,transparent)}100%{box-shadow:0 0 0 12px transparent}}
+.tel{font-family:var(--cond);font-weight:800;font-size:clamp(2rem,6vw,2.8rem);letter-spacing:.02em;line-height:1}
+.tarjeta-urg .fila-btn{display:flex;flex-wrap:wrap;gap:10px}
+.tarjeta-urg .estado{display:flex;align-items:center;gap:8px;font-size:.92rem;font-weight:600;color:var(--muted)}
+.tarjeta-urg .estado b{color:var(--ok)}
+/* bloques */
+section.bloque{padding-block:clamp(48px,7vw,88px)}
+section.bloque.alt{background:var(--bg2)}
+.cabecera{display:grid;gap:10px;max-width:62ch;margin-bottom:30px}
+.grilla{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.serv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:12px;grid-template-rows:auto auto 1fr auto;min-width:0}
+.serv .ico{width:52px;height:52px;border-radius:12px;background:color-mix(in srgb,var(--accent) 22%,var(--card));display:grid;place-items:center}
+.serv .ico svg{width:28px;height:28px;stroke:var(--fg);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.serv h3{font-size:1.5rem}
+.serv ul{margin:0;padding-left:18px;color:var(--muted);font-size:.95rem;display:grid;gap:4px}
+.serv .desde{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:1px dashed var(--line);padding-top:12px;flex-wrap:wrap}
+.serv .desde b{font-family:var(--cond);font-size:1.5rem;font-weight:800}
+.serv .desde small{color:var(--muted);font-size:.85rem}
+.serv.urgente{border-color:color-mix(in srgb,var(--urg) 40%,var(--line))}
+.serv.urgente .ico{background:color-mix(in srgb,var(--urg) 16%,var(--card))}
+/* pasos */
+.pasos{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;counter-reset:paso}
+.paso{position:relative;padding:22px 22px 22px 24px;background:var(--card);border:1px solid var(--line);border-radius:18px;min-width:0}
+.paso::before{counter-increment:paso;content:counter(paso,decimal-leading-zero);font-family:var(--cond);font-weight:800;font-size:3rem;line-height:1;color:var(--accent);display:block;margin-bottom:8px}
+.paso h3{font-size:1.3rem;margin-bottom:6px}
+.paso p{color:var(--muted);font-size:.95rem}
+/* zona */
+.zona{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.zona .mapa{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;max-width:100%}
+.zona .mapa svg{width:100%;height:auto;display:block}
+.localidades{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.localidades span{padding:8px 12px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:600;font-size:.92rem}
+.localidades span.fuera{opacity:.55;text-decoration:line-through}
+/* garantía */
+.garantias{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.gar{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:start;padding:18px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.gar svg{width:30px;height:30px;stroke:var(--accent-dark);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gar b{display:block;font-family:var(--cond);font-size:1.25rem;text-transform:uppercase}
+.gar span{color:var(--muted);font-size:.93rem}
+/* presupuesto */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+form.tarjeta,.tarjeta{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3.5vw,30px);display:grid;gap:16px;min-width:0}
+.campo{display:grid;gap:6px}
+.campo label{font-weight:600;font-size:.92rem}
+.campo input,.campo select,.campo textarea{padding:12px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.seg{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;background:var(--bg);padding:5px;border-radius:12px;border:1.5px solid var(--line)}
+.seg label{position:relative;display:block;text-align:center;padding:9px 6px;border-radius:8px;font-weight:600;font-size:.92rem;cursor:pointer;color:var(--muted)}
+.seg input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.seg label:has(input:checked){background:var(--fg);color:var(--bg)}
+.seg label.urg:has(input:checked){background:var(--urg);color:#fff}
+.fotos{display:flex;flex-wrap:wrap;gap:8px}
+.fotos img{width:72px;height:72px;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.fotos .subir{width:72px;height:72px;border-radius:10px;border:1.5px dashed var(--line);display:grid;place-items:center;cursor:pointer;color:var(--muted);font-size:1.6rem;position:relative}
+.fotos .subir input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.aviso{padding:12px 14px;border-radius:10px;background:color-mix(in srgb,var(--accent) 18%,var(--card));border:1px solid color-mix(in srgb,var(--accent) 55%,var(--line));font-size:.93rem}
+.aviso.urg{background:color-mix(in srgb,var(--urg) 12%,var(--card));border-color:color-mix(in srgb,var(--urg) 45%,var(--line))}
+pre.msg{white-space:pre-wrap;font:.93rem/1.5 var(--sans);background:var(--bg);border:1px dashed var(--line);border-radius:10px;padding:14px;margin:0}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.resumen dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.resumen dt{color:var(--muted)}
+.resumen dd{margin:0;font-weight:600}
+.estim{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.estim b{font-family:var(--cond);font-size:2.2rem;font-weight:800;line-height:1}
+/* reseñas */
+.resenas{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.resena{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;display:grid;gap:10px;min-width:0}
+.resena .estrellas{color:var(--accent-dark);letter-spacing:2px;font-size:1.05rem}
+.resena p{font-size:.98rem}
+.resena footer{font-size:.88rem;color:var(--muted)}
+/* footer */
+footer.pie{background:var(--navy);color:var(--navy-ink);padding-block:36px 44px;font-size:.92rem}
+footer.pie .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
+footer.pie b{font-family:var(--cond);text-transform:uppercase;letter-spacing:.06em;font-size:1rem;display:block;margin-bottom:6px}
+footer.pie p{opacity:.85}
+/* flotante móvil */
+.flotante{display:none}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:calc(100% - 32px);text-align:center}
+.toast.ver{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (max-width:820px){
+  .hero .wrap,.zona,.dos{grid-template-columns:1fr}
+  .fila{grid-template-columns:1fr}
+  .marca span{display:none}
+  nav.menu a.ocultable{display:none}
+  .flotante{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:25;padding:10px var(--gr) calc(10px + env(safe-area-inset-bottom,0px)) var(--gl);background:color-mix(in srgb,var(--navy) 92%,transparent);backdrop-filter:blur(10px);border-top:1px solid rgba(255,255,255,.08)}
+  .flotante .btn{padding:12px 10px;font-size:1.05rem}
+  body{padding-bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<div class="rayas" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Ruiz Plomería y Electricidad, inicio">
+      <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+      <span>Ruiz</span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#como" class="ocultable">Cómo trabajamos</a>
+      <a href="#zona" class="ocultable">Zona</a>
+      <a href="#resenas" class="ocultable">Opiniones</a>
+      <a href="#presupuesto" class="cta">Pedir presupuesto</a>
+    </nav>
+  </div>
+</header>
+
+<section id="inicio" class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" style="color:var(--accent)">Plomería · Gas · Electricidad · Zona norte GBA</p>
+      <h1>Lo arreglamos <span>hoy</span>, y queda bien.</h1>
+      <p class="lead">Plomero y electricista matriculados. Presupuesto por WhatsApp con foto, precio cerrado antes de empezar y garantía escrita de 6 meses.</p>
+      <div class="puntos"><span>Urgencias 24 h</span><span>Precio antes de tocar nada</span><span>Factura y garantía</span></div>
+      <div class="acciones">
+        <a class="btn primario" href="#presupuesto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.2L4 21l1.8-5.4A8 8 0 1 1 21 12z"/></svg>Pedir presupuesto</a>
+        <a class="btn fantasma" href="#servicios">Ver precios desde</a>
+      </div>
+    </div>
+    <div class="tarjeta-urg">
+      <div class="titulo"><span class="pulso" aria-hidden="true"></span><p class="eyebrow" style="margin:0">Urgencias las 24 horas</p></div>
+      <div class="tel" id="tel-visible">11 2345 6789</div>
+      <p class="muted" style="font-size:.95rem">Caño roto, pérdida de gas, sin luz en toda la casa: llamanos o mandá un WhatsApp y vamos en el día. Fuera de horario, recargo fijo de $ 15.000.</p>
+      <div class="fila-btn">
+        <a class="btn primario chico" href="https://wa.me/5491123456789?text=Hola%2C%20tengo%20una%20urgencia" target="_blank" rel="noopener">WhatsApp</a>
+        <button class="btn borde chico" type="button" id="copiar-tel">Copiar número</button>
+      </div>
+      <div class="estado"><span id="estado-txt">Hoy atendemos de 8 a 20 · <b>urgencias toda la noche</b></span></div>
+    </div>
+  </div>
+</section>
+
+<section id="servicios" class="bloque">
+  <div class="wrap">
+    <div class="cabecera">
+      <p class="eyebrow">Servicios y precios</p>
+      <h2>Lo que hacemos, con precio desde</h2>
+      <p class="muted">El “desde” es mano de obra con visita incluida. Los materiales se cotizan aparte y te mostramos el ticket. Si al llegar el trabajo es otro, te avisamos antes de seguir.</p>
+    </div>
+    <div class="grilla" id="servicios-lista"></div>
+  </div>
+</section>
+
+<section id="como" class="bloque alt">
+  <div class="wrap">
+    <div class="cabecera">
+      <p class="eyebrow">Cómo trabajamos</p>
+      <h2>Cuatro pasos, cero sorpresas</h2>
+    </div>
+    <div class="pasos">
+      <div class="paso"><h3>Nos mandás una foto</h3><p>Por WhatsApp o desde el formulario de acá abajo. Con la foto y dos líneas ya sabemos qué llevar.</p></div>
+      <div class="paso"><h3>Precio cerrado</h3><p>Te pasamos el presupuesto por escrito en menos de dos horas en horario laboral. Si hace falta ver en el lugar, la visita es sin cargo si aceptás.</p></div>
+      <div class="paso"><h3>Vamos a horario</h3><p>Elegís el turno. Avisamos 30 minutos antes de llegar y trabajamos con el piso protegido.</p></div>
+      <div class="paso"><h3>Garantía por escrito</h3><p>Factura y garantía de 6 meses sobre la mano de obra. Si algo falla, volvemos sin cargo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="zona" class="bloque">
+  <div class="wrap zona">
+    <div>
+      <div class="cabecera" style="margin-bottom:10px">
+        <p class="eyebrow">Zona de cobertura</p>
+        <h2>Zona norte, sin cargo de traslado</h2>
+        <p class="muted">Dentro de estas localidades la visita está incluida. Fuera de la zona cotizamos el viaje aparte.</p>
+      </div>
+      <div class="localidades">
+        <span>San Isidro</span><span>Martínez</span><span>Acassuso</span><span>Beccar</span><span>Boulogne</span><span>Villa Adelina</span><span>Olivos</span><span>La Lucila</span><span>Vicente López</span><span>Florida</span><span>Munro</span><span>San Fernando</span><span>Tigre centro</span><span class="fuera">Pilar</span><span class="fuera">Escobar</span>
+      </div>
+    </div>
+    <div class="mapa" aria-hidden="true">
+      <svg viewBox="0 0 400 300">
+        <defs><pattern id="agua" width="12" height="12" patternUnits="userSpaceOnUse"><path d="M0 6c3-3 6-3 12 0" stroke="var(--line)" fill="none" stroke-width="1.2"/></pattern></defs>
+        <rect width="400" height="300" rx="14" fill="var(--bg)"/>
+        <path d="M250 0 L400 0 L400 300 L330 300 C300 230 290 150 250 90 Z" fill="url(#agua)"/>
+        <path d="M250 0 C260 60 290 140 330 300" stroke="var(--line)" stroke-width="2" fill="none"/>
+        <text x="345" y="150" font-family="var(--cond)" font-size="14" fill="var(--muted)" text-anchor="middle" transform="rotate(68 345 150)">RÍO DE LA PLATA</text>
+        <path d="M40 40 L245 20 L270 110 L300 200 L290 290 L40 280 Z" fill="var(--accent)" fill-opacity=".22" stroke="var(--accent-dark)" stroke-width="2" stroke-dasharray="6 4"/>
+        <g font-family="var(--sans)" font-size="12" font-weight="600" fill="var(--fg)">
+          <circle cx="235" cy="60" r="4" fill="var(--fg)"/><text x="150" y="64">San Fernando</text>
+          <circle cx="215" cy="110" r="4" fill="var(--fg)"/><text x="130" y="114">San Isidro</text>
+          <circle cx="205" cy="150" r="4" fill="var(--fg)"/><text x="125" y="154">Martínez</text>
+          <circle cx="215" cy="190" r="4" fill="var(--fg)"/><text x="150" y="194">Olivos</text>
+          <circle cx="225" cy="235" r="4" fill="var(--fg)"/><text x="130" y="239">Vicente López</text>
+          <circle cx="110" cy="130" r="4" fill="var(--fg)"/><text x="60" y="118">Boulogne</text>
+          <circle cx="120" cy="200" r="4" fill="var(--fg)"/><text x="70" y="222">Munro</text>
+          <circle cx="60" cy="60" r="4" fill="var(--muted)"/><text x="20" y="48" fill="var(--muted)">Pilar →</text>
+        </g>
+        <g transform="translate(205 150)"><circle r="12" fill="var(--accent)"/><path d="M-4 0l3 3 6-6" stroke="var(--accent-ink)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>
+        <text x="20" y="285" font-family="var(--sans)" font-size="11" fill="var(--muted)">Plano esquemático: la zona pintada es la que no paga traslado.</text>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="bloque alt">
+  <div class="wrap">
+    <div class="garantias">
+      <div class="gar"><svg viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><div><b>Matriculados</b><span>Electricista matriculado categoría III y gasista matriculado. Trabajos con certificado cuando lo pide la distribuidora.</span></div></div>
+      <div class="gar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg><div><b>Turnos puntuales</b><span>Franjas de dos horas. Si nos atrasamos más de 30 minutos, el traslado corre por nuestra cuenta.</span></div></div>
+      <div class="gar"><svg viewBox="0 0 24 24"><path d="M4 7h16v12H4zM4 7l2-3h12l2 3"/><path d="M9 12h6"/></svg><div><b>Materiales con ticket</b><span>Comprás vos o compramos nosotros al mismo precio del corralón: te mostramos la factura.</span></div></div>
+      <div class="gar"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg><div><b>6 meses de garantía</b><span>Sobre la mano de obra, por escrito en la factura. Volvemos sin cargo si algo falla.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="presupuesto" class="bloque">
+  <div class="wrap dos">
+    <div>
+      <div class="cabecera">
+        <p class="eyebrow">Presupuesto</p>
+        <h2>Contanos qué pasa y te respondemos hoy</h2>
+        <p class="muted">Con una foto alcanza. Te armamos el mensaje para WhatsApp con todo lo que necesitamos saber, así no hay idas y vueltas.</p>
+      </div>
+      <form class="tarjeta" id="form-pres" novalidate>
+        <div class="campo"><label>Urgencia</label>
+          <div class="seg">
+            <label><input type="radio" name="urgencia" value="hoy" checked>Para hoy</label>
+            <label><input type="radio" name="urgencia" value="semana">Esta semana</label>
+            <label class="urg"><input type="radio" name="urgencia" value="urgente">¡Urgente!</label>
+          </div>
+        </div>
+        <div class="aviso urg" id="aviso-urg" hidden>Si hay olor a gas: cerrá la llave de paso, abrí ventanas, no prendas luces y llamanos desde afuera. Si salta la térmica y hay humo, cortá la general.</div>
+        <div class="fila">
+          <div class="campo"><label for="p-tipo">Qué necesitás</label><select id="p-tipo" name="tipo"></select></div>
+          <div class="campo"><label for="p-zona">Localidad</label><select id="p-zona" name="zona"></select></div>
+        </div>
+        <div class="campo"><label for="p-desc">Qué pasa</label><textarea id="p-desc" name="desc" rows="3" placeholder="Ej.: gotea la canilla de la cocina desde ayer, es monocomando"></textarea></div>
+        <div class="campo"><label>Fotos (opcional)</label>
+          <div class="fotos" id="fotos"><label class="subir" title="Agregar fotos">+<input type="file" id="p-fotos" accept="image/*" multiple></label></div>
+        </div>
+        <div class="fila">
+          <div class="campo"><label for="p-nombre">Tu nombre</label><input id="p-nombre" name="nombre" autocomplete="name" required placeholder="Nombre"></div>
+          <div class="campo"><label for="p-dir">Dirección aproximada</label><input id="p-dir" name="dir" placeholder="Calle y altura, piso si es depto"></div>
+        </div>
+        <div class="aviso" id="estimacion"></div>
+        <button class="btn primario" type="submit">Armar el pedido</button>
+        <p class="muted" style="font-size:.85rem">Página de demostración: el número y los precios son de ejemplo y el pedido no se envía a ningún lado hasta que vos abras WhatsApp.</p>
+      </form>
+    </div>
+    <div class="tarjeta resumen" id="resumen" hidden></div>
+  </div>
+</section>
+
+<section id="resenas" class="bloque alt">
+  <div class="wrap">
+    <div class="cabecera">
+      <p class="eyebrow">Opiniones</p>
+      <h2>Lo que dicen los vecinos</h2>
+      <p class="muted">Reseñas de ejemplo para la demo. En la página real se traen de la ficha de Google del negocio.</p>
+    </div>
+    <div class="resenas">
+      <div class="resena"><div class="estrellas" aria-label="5 estrellas">★★★★★</div><p>“Se me rompió el flexible del baño un domingo a la noche. Vinieron en 40 minutos, cerraron la pérdida y el lunes lo dejaron nuevo. El precio fue el que dijeron.”</p><footer>Carolina · Martínez · ejemplo</footer></div>
+      <div class="resena"><div class="estrellas" aria-label="5 estrellas">★★★★★</div><p>“Cambiaron el tablero completo, con disyuntor y térmicas por circuito. Me dejaron todo rotulado y el certificado para Edenor.”</p><footer>Marcelo · Boulogne · ejemplo</footer></div>
+      <div class="resena"><div class="estrellas" aria-label="5 estrellas">★★★★★</div><p>“Lo que más valoro: avisan antes de llegar, protegen el piso y se llevan los escombros. Parece poco y nadie lo hace.”</p><footer>Inés · Olivos · ejemplo</footer></div>
+    </div>
+  </div>
+</section>
+
+<footer class="pie">
+  <div class="wrap">
+    <div><b>Ruiz Plomería y Electricidad</b><p>Lunes a sábados de 8 a 20. Urgencias las 24 horas, todos los días.</p></div>
+    <div><b>Contacto</b><p>WhatsApp y llamadas: 11 2345 6789<br>Base en Martínez, San Isidro</p></div>
+    <div><b>Matrículas</b><p>Electricista cat. III N.º 00000 · Gasista matriculado N.º 00000<br>Responsable inscripto, factura A o B</p></div>
+  </div>
+</footer>
+
+<div class="flotante">
+  <a class="btn primario" href="https://wa.me/5491123456789?text=Hola%2C%20necesito%20un%20presupuesto" target="_blank" rel="noopener">WhatsApp</a>
+  <a class="btn fantasma" href="#presupuesto">Presupuesto</a>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+const TEL="5491123456789", TEL_VISIBLE="11 2345 6789";
+const SERVICIOS=[
+  {id:"perdida",nombre:"Pérdidas y destapaciones",urgente:true,desde:25000,ico:'<path d="M12 3c-3 4-6 7.5-6 11a6 6 0 0 0 12 0c0-3.5-3-7-6-11z"/><path d="M9.5 15.5a2.5 2.5 0 0 0 2.5 2.5"/>',items:["Canillas, flexibles y cisternas","Destapación de cocina, baño y pluviales","Detección de pérdidas sin romper de más"]},
+  {id:"termotanque",nombre:"Termotanques y calefones",urgente:false,desde:35000,ico:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 7v4M9 13c1 2 5 2 6 0"/>',items:["Instalación y cambio","Cambio de ánodo y válvula","Pasaje de gas a eléctrico"]},
+  {id:"tablero",nombre:"Tableros y disyuntores",urgente:true,desde:45000,ico:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',items:["Tablero nuevo con térmicas por circuito","Disyuntor que salta","Puesta a tierra y jabalina"]},
+  {id:"instalacion",nombre:"Instalación eléctrica",urgente:false,desde:18000,ico:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',items:["Tomas, llaves y luces nuevas","Cableado de ambientes","Certificado para la distribuidora"]},
+  {id:"bano",nombre:"Baños y cocinas",urgente:false,desde:60000,ico:'<path d="M4 12h16v3a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M6 12V5a2 2 0 0 1 4 0"/>',items:["Cambio de grifería e inodoro","Conexión de lavavajillas y lavarropas","Mesadas y bachas"]},
+  {id:"gas",nombre:"Gas matriculado",urgente:true,desde:30000,ico:'<path d="M12 22c-4 0-7-3-7-7 0-4 3-6 4-9 1 2 2 3 3 3 0-3 1-5 3-7 0 4 4 6 4 13 0 4-3 7-7 7z"/>',items:["Pérdidas y prueba de hermeticidad","Instalación de cocinas y estufas","Habilitación y planos"]}
+];
+const ZONAS=["San Isidro","Martínez","Acassuso","Beccar","Boulogne","Villa Adelina","Olivos","La Lucila","Vicente López","Florida","Munro","San Fernando","Tigre centro","Otra (cotizamos traslado)"];
+const $=s=>document.querySelector(s);
+const ars=n=>"$ "+Math.round(n).toLocaleString("es-AR");
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("ver");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("ver"),2200)}
+function copiar(texto,ok){const fin=()=>toast(ok||"Copiado");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(fin).catch(()=>sel(texto,fin))}else sel(texto,fin)}
+function sel(texto,fin){const ta=document.createElement("textarea");ta.value=texto;ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");fin()}catch(e){toast("Seleccioná y copiá el texto")}document.body.removeChild(ta)}
+
+/* servicios */
+$("#servicios-lista").innerHTML=SERVICIOS.map(s=>`<article class="serv${s.urgente?" urgente":""}">
+  <div class="ico"><svg viewBox="0 0 24 24">${s.ico}</svg></div>
+  <h3>${s.nombre}</h3>
+  <ul>${s.items.map(i=>`<li>${i}</li>`).join("")}</ul>
+  <div class="desde"><span><small>Mano de obra desde</small><br><b>${ars(s.desde)}</b></span><a class="btn borde chico" href="#presupuesto" data-serv="${s.id}">Pedir</a></div>
+</article>`).join("");
+$("#p-tipo").innerHTML=SERVICIOS.map(s=>`<option value="${s.id}">${s.nombre}</option>`).join("")+`<option value="otro">Otra cosa</option>`;
+$("#p-zona").innerHTML=ZONAS.map(z=>`<option>${z}</option>`).join("");
+document.addEventListener("click",e=>{const a=e.target.closest("[data-serv]");if(a){$("#p-tipo").value=a.dataset.serv;estimar()}});
+
+/* estado horario en Buenos Aires */
+(function(){
+  const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Argentina/Buenos_Aires",weekday:"short",hour:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  const g=t=>(p.find(x=>x.type===t)||{}).value; const h=+g("hour"), dom=g("weekday")==="Sun";
+  const abierto=!dom&&h>=8&&h<20;
+  $("#estado-txt").innerHTML=abierto?`Ahora estamos atendiendo · <b>respondemos en menos de 2 horas</b>`:`Fuera de horario · <b>urgencias las 24 h</b>, el resto lo respondemos mañana a las 8`;
+})();
+
+/* estimación */
+function estimar(){
+  const fd=new FormData($("#form-pres")), tipo=fd.get("tipo"), urg=fd.get("urgencia"), zona=fd.get("zona");
+  const s=SERVICIOS.find(x=>x.id===tipo);
+  $("#aviso-urg").hidden=urg!=="urgente";
+  let txt;
+  if(!s){txt="Contanos qué necesitás y te pasamos precio por WhatsApp. La visita para cotizar es sin cargo dentro de la zona si aceptás el trabajo."}
+  else{
+    let base=s.desde; const extras=[];
+    if(urg==="urgente"){base+=15000;extras.push("recargo de urgencia $ 15.000")}
+    if(zona.startsWith("Otra")){extras.push("más traslado a cotizar")}
+    txt=`Mano de obra desde ${ars(base)}${extras.length?" ("+extras.join(", ")+")":""}. Materiales aparte, con ticket. El precio final te lo confirmamos antes de empezar.`;
+  }
+  $("#estimacion").textContent=txt;
+}
+["change","input"].forEach(ev=>$("#form-pres").addEventListener(ev,e=>{if(e.target.name==="tipo"||e.target.name==="urgencia"||e.target.name==="zona")estimar()}));
+estimar();
+
+/* fotos */
+let fotos=[];
+$("#p-fotos").addEventListener("change",e=>{
+  for(const f of Array.from(e.target.files).slice(0,4-fotos.length)){
+    const r=new FileReader(); r.onload=()=>{fotos.push({nombre:f.name,src:r.result});pintarFotos()}; r.readAsDataURL(f);
+  }
+  e.target.value="";
+});
+function pintarFotos(){const c=$("#fotos");c.querySelectorAll("img").forEach(i=>i.remove());fotos.forEach(f=>{const im=new Image();im.src=f.src;im.alt=f.nombre;c.insertBefore(im,c.firstChild)})}
+
+/* envío */
+$("#form-pres").addEventListener("submit",e=>{
+  e.preventDefault();
+  const fd=new FormData(e.target), d=Object.fromEntries(fd.entries());
+  if(!d.nombre.trim()){toast("Decinos tu nombre");$("#p-nombre").focus();return}
+  const s=SERVICIOS.find(x=>x.id===d.tipo), nombreServ=s?s.nombre:"Otra cosa";
+  const urgTxt={hoy:"para hoy",semana:"esta semana",urgente:"URGENTE"}[d.urgencia];
+  const msg=`Hola, soy ${d.nombre.trim()}. Necesito presupuesto de ${nombreServ.toLowerCase()} (${urgTxt}) en ${d.zona}${d.dir?", "+d.dir.trim():""}.${d.desc?" "+d.desc.trim():""}${fotos.length?` Te adjunto ${fotos.length} foto${fotos.length>1?"s":""}.`:""}`;
+  const wa=`https://wa.me/${TEL}?text=${encodeURIComponent(msg)}`;
+  const r=$("#resumen"); r.hidden=false;
+  r.innerHTML=`<p class="eyebrow">Tu pedido</p><h3 style="font-size:1.7rem">Listo, ${d.nombre.trim().split(" ")[0]}. Mandalo y te respondemos.</h3>
+    <dl><dt>Trabajo</dt><dd>${nombreServ}</dd><dt>Cuándo</dt><dd>${urgTxt}</dd><dt>Zona</dt><dd>${d.zona}</dd>${fotos.length?`<dt>Fotos</dt><dd>${fotos.length} (adjuntalas en el chat)</dd>`:""}</dl>
+    ${s?`<div class="estim"><b>${ars(s.desde+(d.urgencia==="urgente"?15000:0))}</b><span class="muted">mano de obra desde · materiales aparte</span></div>`:""}
+    <pre class="msg">${msg.replace(/</g,"&lt;")}</pre>
+    <div class="btn-row"><a class="btn primario chico" href="${wa}" target="_blank" rel="noopener">Abrir WhatsApp</a><button class="btn borde chico" type="button" id="copiar-msg">Copiar mensaje</button></div>
+    <p class="muted" style="font-size:.88rem">Si WhatsApp no se abre desde acá, copiá el mensaje y pegalo en el chat del <b>${TEL_VISIBLE}</b>.</p>`;
+  $("#copiar-msg").addEventListener("click",()=>copiar(msg,"Mensaje copiado"));
+  r.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+$("#copiar-tel").addEventListener("click",()=>copiar(TEL_VISIBLE,"Número copiado"));
+})();
+</script>

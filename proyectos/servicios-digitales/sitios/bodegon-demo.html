@@ -1,0 +1,564 @@
+<title>Bodegón Demo</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#f6efe2; --bg2:#efe4d1; --fg:#2b1d16; --muted:#73614f; --card:#fffaf0; --line:#e1d3bd;
+  --accent:#b23a2a; --accent-dark:#8f2d20; --accent-ink:#fff8f0; --gold:#b98a2f; --ok:#2f7d4e;
+  --shadow:0 10px 30px -18px rgba(60,30,10,.35);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Work Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gutter-l:max(16px,env(safe-area-inset-left,0px)); --gutter-r:max(16px,env(safe-area-inset-right,0px));
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1a1411; --bg2:#231b16; --fg:#f4eadb; --muted:#bfae9b; --card:#272019; --line:#3d3027;
+  --accent:#e0634f; --accent-dark:#c44a38; --accent-ink:#1a1411; --gold:#d8ae55; --ok:#5fbf86;
+  --shadow:0 10px 30px -18px rgba(0,0,0,.7); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1a1411; --bg2:#231b16; --fg:#f4eadb; --muted:#bfae9b; --card:#272019; --line:#3d3027;
+  --accent:#e0634f; --accent-dark:#c44a38; --accent-ink:#1a1411; --gold:#d8ae55; --ok:#5fbf86;
+  --shadow:0 10px 30px -18px rgba(0,0,0,.7); color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4.5vw,2.8rem)}
+h3{font-size:1.25rem}
+p{margin:0}
+a{color:inherit}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding-left:var(--gutter-l);padding-right:var(--gutter-r)}
+.eyebrow{font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.muted{color:var(--muted)}
+.gingham{height:14px;background:
+ repeating-linear-gradient(90deg,rgba(178,58,42,.55) 0 14px,transparent 14px 28px),
+ repeating-linear-gradient(0deg,rgba(178,58,42,.55) 0 7px,transparent 7px 14px),var(--card)}
+/* header */
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:14px;min-height:60px}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--serif);font-weight:700;font-size:1.25rem}
+.marca svg{width:30px;height:30px}
+nav.menu{margin-left:auto;display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+nav.menu::-webkit-scrollbar{display:none}
+nav.menu a{text-decoration:none;font-weight:500;font-size:.92rem;padding:8px 12px;border-radius:999px;white-space:nowrap;color:var(--muted)}
+nav.menu a:hover{color:var(--fg);background:var(--bg2)}
+nav.menu a.cta{background:var(--accent);color:var(--accent-ink)}
+nav.menu a.cta:hover{background:var(--accent-dark);color:var(--accent-ink)}
+/* hero */
+.hero{padding-block:clamp(40px,8vw,96px) clamp(36px,6vw,72px);display:grid;gap:28px;grid-template-columns:1.2fr .8fr;align-items:center}
+.hero h1{font-size:clamp(2.6rem,8vw,5rem);font-weight:600;font-variation-settings:"opsz" 144}
+.hero h1 em{font-style:italic;color:var(--accent);font-weight:500}
+.hero .lead{font-size:1.1rem;max-width:34ch;margin-top:18px}
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 20px;border-radius:999px;border:1.5px solid transparent;text-decoration:none;font-weight:600;cursor:pointer;transition:transform .15s,background .15s}
+.btn:active{transform:translateY(1px)}
+.btn.primario{background:var(--accent);color:var(--accent-ink)}
+.btn.primario:hover{background:var(--accent-dark)}
+.btn.secundario{background:transparent;border-color:var(--line);color:var(--fg)}
+.btn.secundario:hover{background:var(--bg2)}
+.estado{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 14px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-size:.92rem;font-weight:500}
+.estado .punto{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%,transparent)}
+.estado.cerrado .punto{background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.plato-hero{position:relative;aspect-ratio:1;max-width:100%;display:grid;place-items:center}
+.plato-hero svg{width:100%;height:auto;max-width:420px;filter:drop-shadow(0 24px 30px rgba(60,30,10,.25))}
+.plato-hero .sello{position:absolute;right:4%;top:6%;width:112px;height:112px;border-radius:50%;background:var(--gold);color:#1f1608;display:grid;place-items:center;text-align:center;font-family:var(--serif);font-weight:700;font-size:.95rem;line-height:1.05;transform:rotate(8deg);padding:10px;box-shadow:var(--shadow)}
+.plato-hero .sello small{display:block;font-family:var(--sans);font-weight:600;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;margin-top:4px}
+/* secciones */
+section.bloque{padding-block:clamp(44px,7vw,88px)}
+section.bloque.alt{background:var(--bg2)}
+.cabecera{display:grid;gap:10px;max-width:60ch;margin-bottom:28px}
+/* carta */
+.filtros{display:grid;gap:12px;margin-bottom:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;padding:9px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);cursor:pointer;font-weight:500;font-size:.92rem;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.chips.personas .chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.carta{display:grid;gap:28px}
+.categoria h3{display:flex;align-items:baseline;gap:14px;font-size:1.6rem;margin-bottom:14px}
+.categoria h3::after{content:"";flex:1;height:1px;background:var(--line)}
+.items{display:grid;gap:4px}
+.item{display:grid;grid-template-columns:1fr auto;gap:6px 16px;padding:14px 16px;border-radius:14px;background:var(--card);border:1px solid var(--line);align-items:start}
+.item .nombre{font-family:var(--serif);font-weight:600;font-size:1.12rem;display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0}
+.item .desc{color:var(--muted);font-size:.93rem;grid-column:1}
+.item .precio{font-family:var(--serif);font-weight:600;font-size:1.2rem;white-space:nowrap;text-align:right}
+.item .para{font-family:var(--sans);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:600;color:var(--muted);border:1px solid var(--line);padding:2px 8px;border-radius:999px}
+.item .tag{font-family:var(--sans);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--accent-ink);background:var(--accent);padding:3px 8px;border-radius:999px}
+.item.agotado{opacity:.55}
+.item.agotado .precio{text-decoration:line-through}
+.item.agotado .nombre::after{content:"agotado hoy";font-family:var(--sans);font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--muted)}
+.vacio{padding:30px;text-align:center;color:var(--muted);border:1.5px dashed var(--line);border-radius:14px}
+/* cumple */
+.cumple{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,4vw,36px);box-shadow:var(--shadow)}
+.cumple svg{width:92px;height:92px}
+.cumple h2{font-size:clamp(1.6rem,3.6vw,2.3rem)}
+/* reservas */
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+form.tarjeta,.tarjeta{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3.5vw,30px);display:grid;gap:16px;min-width:0}
+.campo{display:grid;gap:6px}
+.campo label{font-weight:600;font-size:.9rem}
+.campo input,.campo select,.campo textarea{padding:12px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg);width:100%;min-width:0}
+.campo input:focus,.campo select:focus,.campo textarea:focus{outline:2px solid var(--accent);outline-offset:1px;border-color:transparent}
+.fila{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+.aviso{padding:12px 14px;border-radius:12px;background:color-mix(in srgb,var(--gold) 16%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 50%,var(--line));font-size:.93rem}
+.confirm h3{font-size:1.5rem}
+.confirm dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:0}
+.confirm dt{color:var(--muted)}
+.confirm dd{margin:0;font-weight:600}
+pre.msg{white-space:pre-wrap;font:.92rem/1.5 var(--sans);background:var(--bg);border:1px dashed var(--line);border-radius:12px;padding:14px;margin:0}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.btn.chico{padding:10px 16px;font-size:.92rem}
+/* horarios */
+.horarios{display:grid;gap:0;border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+.horarios .dia{display:grid;grid-template-columns:1fr auto;gap:12px;padding:14px 18px;border-top:1px solid var(--line)}
+.horarios .dia:first-child{border-top:0}
+.horarios .dia.hoy{background:color-mix(in srgb,var(--accent) 9%,var(--card));font-weight:600}
+.horarios .dia.hoy .d::after{content:"hoy";margin-left:8px;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent)}
+.ubi{display:grid;gap:14px}
+.ubi address{font-style:normal;font-family:var(--serif);font-size:1.4rem;font-weight:600;line-height:1.2}
+.qr{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.qr .cuadro{background:#fff;padding:10px;border-radius:12px;border:1px solid var(--line);width:150px;height:150px;display:grid;place-items:center}
+.qr .cuadro svg{width:100%;height:100%}
+footer{padding-block:32px 40px;border-top:1px solid var(--line);color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between}
+/* panel */
+#panel{min-height:100dvh;background:var(--bg)}
+.panel-top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--fg);color:var(--bg)}
+.panel-top .wrap{display:flex;align-items:center;gap:14px;min-height:56px}
+.panel-top a{color:inherit;text-decoration:none;font-weight:600;margin-left:auto;font-size:.92rem;opacity:.85}
+.panel-top .tit{font-family:var(--serif);font-weight:700;font-size:1.15rem}
+.panel-cuerpo{padding-block:28px 60px;display:grid;gap:24px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.kpi b{display:block;font-family:var(--serif);font-size:2rem;line-height:1}
+.kpi span{color:var(--muted);font-size:.88rem}
+.herr{display:grid;gap:12px}
+.herr .fila{align-items:end}
+table.platos{width:100%;border-collapse:collapse;font-size:.95rem}
+table.platos th{text-align:left;font-size:.75rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--line)}
+table.platos td{padding:10px;border-bottom:1px solid var(--line);vertical-align:middle}
+table.platos input[type=number]{width:120px;padding:8px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--fg)}
+table.platos .sw{display:inline-flex;align-items:center;gap:8px;font-size:.88rem}
+.scroll{overflow-x:auto}
+.res-lista{display:grid;gap:10px}
+.res{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.res .fecha{font-family:var(--serif);font-weight:700;font-size:1.2rem;line-height:1;text-align:center;min-width:52px}
+.res .fecha small{display:block;font-family:var(--sans);font-weight:600;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(20px);background:var(--fg);color:var(--bg);padding:12px 18px;border-radius:999px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:40;max-width:calc(100% - 32px);text-align:center}
+.toast.ver{opacity:1;transform:translateX(-50%) translateY(0)}
+.login{max-width:420px;margin:40px auto}
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:10px}
+  .plato-hero{max-width:300px;margin:0 auto;order:-1}
+  .plato-hero .sello{width:92px;height:92px;font-size:.8rem}
+  .dos{grid-template-columns:1fr}
+  .cumple{grid-template-columns:1fr}
+  .cumple svg{width:64px;height:64px}
+  .fila{grid-template-columns:1fr}
+  .qr{grid-template-columns:1fr}
+  .top .wrap{min-height:56px}
+  .marca span{display:none}
+  nav.menu a.ocultable{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div id="sitio">
+<div class="gingham" aria-hidden="true"></div>
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio" aria-label="Bodegón Demo, inicio">
+      <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" stroke-width="2"/><path d="M11 8v7M13.5 8v7M8.5 8v7M11 15v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M21 8c-2 2-2.5 6-1 8v8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span>Bodegón Demo</span>
+    </a>
+    <nav class="menu" aria-label="Secciones">
+      <a href="#carta">Carta</a>
+      <a href="#cumple" class="ocultable">Cumpleaños</a>
+      <a href="#horarios">Horarios</a>
+      <a href="#ubicacion" class="ocultable">Cómo llegar</a>
+      <a href="#reservas" class="cta">Reservar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section id="inicio" class="wrap hero">
+  <div>
+    <p class="eyebrow">Bodegón en San Isidro · desde 1987</p>
+    <h1>Milanesas para compartir, <em>de 2 a 5</em></h1>
+    <p class="lead">Carta corta, porciones largas. Pedís una, comen todos. Y si es tu cumpleaños, no pagás.</p>
+    <div class="acciones">
+      <a class="btn primario" href="#carta">Ver la carta</a>
+      <a class="btn secundario" href="#reservas">Reservar mesa</a>
+    </div>
+    <div class="estado" id="estado"><span class="punto"></span><span id="estado-txt">Consultando horario…</span></div>
+  </div>
+  <div class="plato-hero" aria-hidden="true">
+    <svg viewBox="0 0 400 400">
+      <defs>
+        <radialGradient id="plato" cx="50%" cy="45%" r="55%"><stop offset="0" stop-color="#fffdf7"/><stop offset=".85" stop-color="#f1e9da"/><stop offset="1" stop-color="#d9cdb8"/></radialGradient>
+        <linearGradient id="mila" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d9893a"/><stop offset=".6" stop-color="#b8601f"/><stop offset="1" stop-color="#8f4512"/></linearGradient>
+        <linearGradient id="queso" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2bf"/><stop offset="1" stop-color="#f1cf6a"/></linearGradient>
+      </defs>
+      <circle cx="200" cy="205" r="185" fill="url(#plato)"/>
+      <circle cx="200" cy="205" r="150" fill="none" stroke="#b23a2a" stroke-opacity=".35" stroke-width="3"/>
+      <circle cx="200" cy="205" r="144" fill="none" stroke="#b23a2a" stroke-opacity=".2" stroke-width="1.5"/>
+      <path d="M86 200c-6-50 40-98 110-104s118 34 126 86c7 48-28 94-98 104S94 254 86 200z" fill="url(#mila)"/>
+      <path d="M94 196c-4-44 36-88 102-93s110 30 118 78c6 42-26 84-92 92S98 240 94 196z" fill="none" stroke="#ffd7a3" stroke-opacity=".35" stroke-width="6" stroke-dasharray="2 9" stroke-linecap="round"/>
+      <path d="M118 190c-2-34 30-66 86-70s90 26 94 62c3 30-22 62-80 68s-98-26-100-60z" fill="#c8402b"/>
+      <path d="M128 186c0-26 28-54 78-56s78 24 82 54c2 22-18 50-70 55s-90-24-90-53z" fill="url(#queso)"/>
+      <path d="M150 170c14-10 32-12 46-6M214 150c12 2 24 10 30 20" stroke="#fff" stroke-opacity=".7" stroke-width="5" stroke-linecap="round"/>
+      <path d="M166 212c6 6 16 8 24 4M196 230c8 4 16 2 22-4M230 206c6 8 14 10 22 6" stroke="#d9a84a" stroke-width="4" stroke-linecap="round"/>
+      <g fill="#3f7a2f"><ellipse cx="170" cy="150" rx="10" ry="5" transform="rotate(-25 170 150)"/><ellipse cx="236" cy="236" rx="9" ry="4.5" transform="rotate(20 236 236)"/></g>
+      <path d="M300 214c20-14 42-6 46 18s-16 42-40 30-26-34-6-48z" fill="#f2c94c"/><circle cx="325" cy="238" r="12" fill="#f7a329"/>
+      <path d="M58 262c6 18 24 30 42 26l-10-40c-14-2-30 2-32 14z" fill="#f2c94c"/><circle cx="78" cy="264" r="10" fill="#f7a329"/>
+    </svg>
+    <div class="sello">Pedila para <br>2 a 5<small>la más pedida</small></div>
+  </div>
+</section>
+
+<section id="carta" class="bloque alt">
+  <div class="wrap">
+    <div class="cabecera">
+      <p class="eyebrow">La carta</p>
+      <h2>Poco, bueno y para repartir</h2>
+      <p class="muted">Elegí para cuántos son y te mostramos lo que rinde. Los precios son finales y se actualizan todos los días.</p>
+    </div>
+    <div class="filtros">
+      <div class="chips personas" id="chips-personas" role="group" aria-label="Para cuántas personas"></div>
+      <div class="chips" id="chips-cat" role="group" aria-label="Categorías"></div>
+    </div>
+    <div class="carta" id="carta-lista"></div>
+  </div>
+</section>
+
+<section id="cumple" class="bloque">
+  <div class="wrap">
+    <div class="cumple">
+      <svg viewBox="0 0 96 96" aria-hidden="true"><rect x="14" y="52" width="68" height="30" rx="6" fill="var(--accent)"/><rect x="20" y="42" width="56" height="16" rx="6" fill="var(--gold)"/><path d="M20 52c6 0 6 6 12 6s6-6 12-6 6 6 12 6 6-6 12-6 6 6 8 6" stroke="var(--card)" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="45" y="24" width="6" height="20" rx="2" fill="var(--fg)"/><path d="M48 10c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z" fill="#f7a329"/></svg>
+      <div>
+        <p class="eyebrow">Promo de cumpleaños</p>
+        <h2>En mesas de 6 o más, el que cumple no paga</h2>
+        <p class="muted" style="margin-top:8px">Vale todos los días, almuerzo y cena, mostrando el documento. Avisanos al reservar y te guardamos la mesa grande.</p>
+        <div class="btn-row" style="margin-top:16px"><a class="btn primario chico" href="#reservas">Reservar para un cumple</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reservas" class="bloque alt">
+  <div class="wrap dos">
+    <div>
+      <div class="cabecera">
+        <p class="eyebrow">Reservas</p>
+        <h2>Guardá tu mesa en un minuto</h2>
+        <p class="muted">Confirmamos por WhatsApp. Para grupos de más de 12, escribinos directo y armamos el salón.</p>
+      </div>
+      <form class="tarjeta" id="form-reserva" novalidate>
+        <div class="fila">
+          <div class="campo"><label for="r-nombre">Nombre</label><input id="r-nombre" name="nombre" required autocomplete="name" placeholder="Cómo te anotamos"></div>
+          <div class="campo"><label for="r-tel">Celular</label><input id="r-tel" name="tel" inputmode="tel" autocomplete="tel" placeholder="11 2345 6789"></div>
+        </div>
+        <div class="fila">
+          <div class="campo"><label for="r-personas">Personas</label><select id="r-personas" name="personas"></select></div>
+          <div class="campo"><label for="r-fecha">Día</label><input id="r-fecha" name="fecha" type="date" required></div>
+        </div>
+        <div class="campo"><label for="r-hora">Hora</label><select id="r-hora" name="hora"></select></div>
+        <label class="check"><input type="checkbox" id="r-cumple" name="cumple"><span>Es un cumpleaños <span class="muted">(si son 6 o más, el agasajado no paga)</span></span></label>
+        <div class="aviso" id="r-aviso" hidden></div>
+        <div class="campo"><label for="r-nota">Algo más</label><textarea id="r-nota" name="nota" rows="2" placeholder="Silla alta, mesa afuera, alergias…"></textarea></div>
+        <button class="btn primario" type="submit">Pedir la reserva</button>
+        <p class="muted" style="font-size:.85rem">Esta es una página de demostración: la reserva no llega a ningún restaurante real.</p>
+      </form>
+    </div>
+    <div class="tarjeta confirm" id="confirmacion" hidden></div>
+  </div>
+</section>
+
+<section id="horarios" class="bloque">
+  <div class="wrap dos">
+    <div>
+      <div class="cabecera">
+        <p class="eyebrow">Horarios</p>
+        <h2>Mediodía y noche</h2>
+        <p class="muted">La cocina cierra media hora antes. Feriados, como domingo.</p>
+      </div>
+      <div class="horarios" id="horarios-lista"></div>
+    </div>
+    <div id="ubicacion" class="ubi">
+      <div class="cabecera" style="margin-bottom:6px">
+        <p class="eyebrow">Cómo llegar</p>
+        <h2>A dos cuadras de la estación</h2>
+      </div>
+      <address>Av. Ejemplo 1234<br>San Isidro, Buenos Aires</address>
+      <p class="muted">Estacionamiento en la calle. Tren Mitre, estación San Isidro. Colectivos 60, 168 y 333.</p>
+      <div class="btn-row">
+        <a class="btn secundario chico" href="https://maps.google.com/?q=Av.+Ejemplo+1234+San+Isidro" target="_blank" rel="noopener">Abrir en el mapa</a>
+        <button class="btn secundario chico" type="button" id="copiar-dir">Copiar dirección</button>
+      </div>
+      <div class="qr">
+        <div class="cuadro" id="qr"></div>
+        <div>
+          <h3>El QR de las mesas</h3>
+          <p class="muted" style="font-size:.93rem">Este código abre la carta de esta misma página. Se imprime y va en cada mesa: los precios cambian acá y el papel no hace falta reimprimirlo.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Bodegón Demo · Av. Ejemplo 1234, San Isidro</span>
+    <span>WhatsApp <b id="wa-visible">11 0000 0000</b> · Instagram <b>@bodegondemo</b></span>
+    <a href="#panel">Acceso del dueño</a>
+  </div>
+</footer>
+</div>
+
+<div id="panel" hidden>
+  <header class="panel-top"><div class="wrap"><span class="tit">Bodegón Demo · Panel</span><a href="#inicio">← Volver al sitio</a></div></header>
+  <div class="wrap panel-cuerpo" id="panel-cuerpo"></div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+(function(){
+'use strict';
+const BASE = {
+  nombre:"Bodegón Demo", whatsapp:"5491100000000",
+  horas:{1:[["12:00","15:30"],["20:00","24:00"]],2:[["12:00","15:30"],["20:00","24:00"]],3:[["12:00","15:30"],["20:00","24:00"]],4:[["12:00","15:30"],["20:00","24:00"]],5:[["12:00","16:00"],["20:00","26:00"]],6:[["12:00","16:00"],["20:00","26:00"]],0:[["12:00","16:00"]]},
+  categorias:[{id:"milanesas",nombre:"Milanesas para compartir"},{id:"pastas",nombre:"Pastas"},{id:"clasicos",nombre:"Clásicos"},{id:"postres",nombre:"Postres"},{id:"bebidas",nombre:"Bebidas"}],
+  platos:[
+    {id:1,cat:"milanesas",nombre:"Milanesa napolitana",desc:"Jamón, queso y salsa de tomate. Con papas.",precio:28000,personas:[2,3],agotado:false,destacado:true},
+    {id:2,cat:"milanesas",nombre:"Milanesa a caballo XXL",desc:"Dos huevos fritos y papas españolas.",precio:34000,personas:[3,4],agotado:false,destacado:false},
+    {id:3,cat:"milanesas",nombre:"Milanesa fugazzeta",desc:"Cebolla, mozzarella y orégano.",precio:29500,personas:[2,3],agotado:false,destacado:false},
+    {id:4,cat:"milanesas",nombre:"Milanesa de la casa",desc:"Cuatro quesos y panceta crocante.",precio:42000,personas:[4,5],agotado:true,destacado:false},
+    {id:5,cat:"pastas",nombre:"Sorrentinos de jamón y queso",desc:"Con salsa a elección: fileto, crema o bolognesa.",precio:14500,personas:[1],agotado:false,destacado:false},
+    {id:6,cat:"pastas",nombre:"Ñoquis caseros",desc:"Los 29 y todos los días. Con tuco de la casa.",precio:12000,personas:[1],agotado:false,destacado:false},
+    {id:7,cat:"clasicos",nombre:"Tortilla de papas",desc:"Babé o bien cocida, con cebolla.",precio:11000,personas:[2],agotado:false,destacado:false},
+    {id:8,cat:"clasicos",nombre:"Bife a la crema",desc:"Con puré o papas fritas.",precio:19500,personas:[1],agotado:false,destacado:false},
+    {id:9,cat:"postres",nombre:"Flan casero con dulce y crema",desc:"Mixto, como corresponde.",precio:6500,personas:[1],agotado:false,destacado:false},
+    {id:10,cat:"postres",nombre:"Vigilante",desc:"Queso fresco y batata.",precio:5800,personas:[1],agotado:false,destacado:false},
+    {id:11,cat:"bebidas",nombre:"Gaseosa 1,5 L",desc:"",precio:4500,personas:[1],agotado:false,destacado:false},
+    {id:12,cat:"bebidas",nombre:"Vino de la casa",desc:"Tinto o blanco, 750 ml.",precio:9800,personas:[1],agotado:false,destacado:false}
+  ],
+  panel:{usuario:"dueno",clave:"demo1234"}
+};
+const K_DATOS="bodegon_demo_datos_v2", K_RES="bodegon_demo_reservas_v2", K_SES="bodegon_demo_sesion_v2";
+const DIAS=["Domingo","Lunes","Martes","Miércoles","Jueves","Viernes","Sábado"];
+const $=s=>document.querySelector(s);
+const ars=n=>"$ "+Math.round(n).toLocaleString("es-AR");
+function leer(k,def){try{const s=localStorage.getItem(k);return s?JSON.parse(s):def}catch(e){return def}}
+function escribir(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let datos=leer(K_DATOS,null); if(!datos||!datos.platos) datos=JSON.parse(JSON.stringify(BASE));
+let reservas=leer(K_RES,[]);
+let filtroPersonas=0, filtroCat="todas";
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("ver");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("ver"),2200)}
+function copiar(texto,ok){
+  const fin=()=>toast(ok||"Copiado");
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(texto).then(fin).catch(()=>seleccionar(texto,fin))}else seleccionar(texto,fin);
+}
+function seleccionar(texto,fin){const ta=document.createElement("textarea");ta.value=texto;ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{document.execCommand("copy");fin()}catch(e){toast("Seleccioná y copiá el texto")}document.body.removeChild(ta)}
+
+/* ---------- hora en Buenos Aires ---------- */
+function ahoraBA(){
+  const p=new Intl.DateTimeFormat("en-US",{timeZone:"America/Argentina/Buenos_Aires",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+  const g=t=>(p.find(x=>x.type===t)||{}).value;
+  const dia=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday"));
+  return {dia, min:(+g("hour"))*60+(+g("minute"))};
+}
+const aMin=h=>{const [a,b]=h.split(":").map(Number);return a*60+b};
+const deMin=m=>{m=m%1440;return String(Math.floor(m/60)).padStart(2,"0")+":"+String(m%60).padStart(2,"0")};
+function estadoLocal(){
+  const {dia,min}=ahoraBA(), hoy=datos.horas[dia]||[], ayer=datos.horas[(dia+6)%7]||[];
+  for(const [a,b] of ayer){ if(aMin(b)>1440 && min+1440<aMin(b)) return {abierto:true,txt:"Abierto · cierra a las "+deMin(aMin(b))}; }
+  for(const [a,b] of hoy){ if(min>=aMin(a)&&min<aMin(b)) return {abierto:true,txt:"Abierto ahora · cierra a las "+deMin(aMin(b))}; }
+  for(const [a] of hoy){ if(min<aMin(a)) return {abierto:false,txt:"Cerrado · abre hoy a las "+a}; }
+  for(let i=1;i<=7;i++){const d=(dia+i)%7,h=datos.horas[d]||[];if(h.length) return {abierto:false,txt:"Cerrado · abre "+(i===1?"mañana":"el "+DIAS[d].toLowerCase())+" a las "+h[0][0]}}
+  return {abierto:false,txt:"Cerrado"};
+}
+function pintarEstado(){const e=estadoLocal();$("#estado").classList.toggle("cerrado",!e.abierto);$("#estado-txt").textContent=e.txt}
+function pintarHorarios(){
+  const {dia}=ahoraBA();
+  const orden=[1,2,3,4,5,6,0];
+  $("#horarios-lista").innerHTML=orden.map(d=>{
+    const h=datos.horas[d]||[];
+    const txt=h.length?h.map(([a,b])=>a+" a "+deMin(aMin(b))).join(" y "):"Cerrado";
+    return `<div class="dia${d===dia?" hoy":""}"><span class="d">${DIAS[d]}</span><span>${txt}</span></div>`;
+  }).join("");
+}
+
+/* ---------- carta ---------- */
+const OPCIONES_PERSONAS=[[0,"Para cualquiera"],[1,"Para 1"],[2,"Para 2"],[3,"Para 3 o 4"],[5,"Para 5 o más"]];
+function sirve(p){
+  if(!filtroPersonas) return true;
+  const min=Math.min(...p.personas), max=Math.max(...p.personas);
+  if(filtroPersonas===1) return min<=1;
+  if(filtroPersonas===2) return min<=2&&max>=2;
+  if(filtroPersonas===3) return max>=3&&min<=4;
+  return max>=5;
+}
+function pintarChips(){
+  $("#chips-personas").innerHTML=OPCIONES_PERSONAS.map(([v,t])=>`<button class="chip" type="button" data-p="${v}" aria-pressed="${v===filtroPersonas}">${t}</button>`).join("");
+  const cats=[{id:"todas",nombre:"Toda la carta"},...datos.categorias];
+  $("#chips-cat").innerHTML=cats.map(c=>`<button class="chip" type="button" data-c="${c.id}" aria-pressed="${c.id===filtroCat}">${c.nombre}</button>`).join("");
+}
+function pintarCarta(){
+  const cats=datos.categorias.filter(c=>filtroCat==="todas"||c.id===filtroCat);
+  let html="", total=0;
+  for(const c of cats){
+    const items=datos.platos.filter(p=>p.cat===c.id&&sirve(p));
+    if(!items.length) continue;
+    total+=items.length;
+    html+=`<div class="categoria"><h3>${c.nombre}</h3><div class="items">`+items.map(p=>{
+      const para=p.personas.length>1?`Para ${Math.min(...p.personas)} a ${Math.max(...p.personas)}`:(p.personas[0]>1?`Para ${p.personas[0]}`:"");
+      return `<article class="item${p.agotado?" agotado":""}">
+        <div class="nombre">${p.nombre}${p.destacado?'<span class="tag">la más pedida</span>':""}${para?`<span class="para">${para}</span>`:""}</div>
+        <div class="precio">${ars(p.precio)}</div>
+        ${p.desc?`<p class="desc">${p.desc}</p>`:""}
+      </article>`}).join("")+`</div></div>`;
+  }
+  $("#carta-lista").innerHTML=total?html:`<div class="vacio">No hay platos para esa combinación. Probá con otra cantidad de personas.</div>`;
+}
+document.addEventListener("click",e=>{
+  const p=e.target.closest("[data-p]"), c=e.target.closest("[data-c]");
+  if(p){filtroPersonas=+p.dataset.p;pintarChips();pintarCarta()}
+  if(c){filtroCat=c.dataset.c;pintarChips();pintarCarta()}
+});
+
+/* ---------- reservas ---------- */
+function fechaLocalISO(d){const f=new Intl.DateTimeFormat("sv-SE",{timeZone:"America/Argentina/Buenos_Aires"}).format(d);return f}
+function horasDisponibles(iso){
+  if(!iso) return [];
+  const d=new Date(iso+"T12:00:00").getDay(), rangos=datos.horas[d]||[], out=[];
+  for(const [a,b] of rangos){ for(let m=aMin(a); m<=aMin(b)-90; m+=30) out.push(deMin(m)); }
+  return out;
+}
+function armarForm(){
+  const sel=$("#r-personas"); sel.innerHTML=Array.from({length:12},(_,i)=>`<option value="${i+1}">${i+1} ${i?"personas":"persona"}</option>`).join(""); sel.value="2";
+  const f=$("#r-fecha"), hoy=fechaLocalISO(new Date()); f.min=hoy; f.value=hoy;
+  const lim=new Date(); lim.setDate(lim.getDate()+60); f.max=fechaLocalISO(lim);
+  pintarHoras();
+}
+function pintarHoras(){
+  const h=horasDisponibles($("#r-fecha").value), sel=$("#r-hora");
+  sel.innerHTML=h.length?h.map(x=>`<option>${x}</option>`).join(""):`<option value="">Ese día está cerrado</option>`;
+  const cena=h.find(x=>x>="20:30"); if(cena) sel.value=cena;
+}
+function pintarAviso(){
+  const cumple=$("#r-cumple").checked, n=+$("#r-personas").value, av=$("#r-aviso");
+  if(!cumple){av.hidden=true;return}
+  av.hidden=false;
+  av.textContent = n>=6 ? `Con ${n} personas, el que cumple no paga. Traé el documento.` : `Son ${n}. La promo arranca en mesas de 6: sumá ${6-n} más y el agasajado come gratis.`;
+}
+$("#r-fecha").addEventListener("change",pintarHoras);
+$("#r-cumple").addEventListener("change",pintarAviso);
+$("#r-personas").addEventListener("change",pintarAviso);
+$("#form-reserva").addEventListener("submit",e=>{
+  e.preventDefault();
+  const fd=new FormData(e.target), r=Object.fromEntries(fd.entries()); r.cumple=!!fd.get("cumple");
+  if(!r.nombre.trim()){toast("Decinos tu nombre");$("#r-nombre").focus();return}
+  if(!r.hora){toast("Elegí un día en que estemos abiertos");$("#r-fecha").focus();return}
+  r.id=Date.now(); r.creada=new Date().toISOString();
+  reservas.unshift(r); escribir(K_RES,reservas);
+  const [y,m,d]=r.fecha.split("-"); const fechaTxt=`${DIAS[new Date(r.fecha+"T12:00:00").getDay()]} ${+d}/${+m}`;
+  const msg=`Hola, soy ${r.nombre.trim()}. Quiero reservar para ${r.personas} el ${fechaTxt} a las ${r.hora}${r.cumple?" (es un cumpleaños)":""}.${r.nota?" "+r.nota.trim():""}`;
+  const wa=`https://wa.me/${datos.whatsapp}?text=${encodeURIComponent(msg)}`;
+  const c=$("#confirmacion"); c.hidden=false;
+  c.innerHTML=`<p class="eyebrow">Pedido de reserva</p><h3>Listo, ${r.nombre.trim().split(" ")[0]}. Falta que lo confirmemos.</h3>
+    <dl><dt>Día</dt><dd>${fechaTxt}</dd><dt>Hora</dt><dd>${r.hora}</dd><dt>Personas</dt><dd>${r.personas}</dd>${r.cumple?`<dt>Cumple</dt><dd>${+r.personas>=6?"El agasajado no paga":"Sin promo (menos de 6)"}</dd>`:""}</dl>
+    <p class="muted" style="font-size:.93rem">Mandanos este mensaje por WhatsApp y te respondemos en el momento:</p>
+    <pre class="msg" id="msg-reserva">${msg.replace(/</g,"&lt;")}</pre>
+    <div class="btn-row"><a class="btn primario chico" href="${wa}" target="_blank" rel="noopener">Abrir WhatsApp</a><button class="btn secundario chico" type="button" id="copiar-msg">Copiar mensaje</button></div>`;
+  $("#copiar-msg").addEventListener("click",()=>copiar(msg,"Mensaje copiado"));
+  c.scrollIntoView({behavior:"smooth",block:"nearest"});
+  e.target.reset(); armarForm(); pintarAviso();
+});
+$("#copiar-dir").addEventListener("click",()=>copiar("Av. Ejemplo 1234, San Isidro, Buenos Aires","Dirección copiada"));
+
+/* ---------- QR ---------- */
+function pintarQR(){
+  try{
+    if(typeof qrcode!=="function") throw 0;
+    const url=location.href.split("#")[0]+"#carta";
+    const qr=qrcode(0,"M"); qr.addData(url); qr.make();
+    $("#qr").innerHTML=qr.createSvgTag({cellSize:4,margin:0,scalable:true});
+  }catch(e){$("#qr").innerHTML='<span class="muted" style="font-size:.8rem;text-align:center">QR no disponible sin conexión</span>'}
+}
+
+/* ---------- panel ---------- */
+function sesion(){return leer(K_SES,false)===true}
+function renderPanel(){
+  const c=$("#panel-cuerpo");
+  if(!sesion()){
+    c.innerHTML=`<form class="tarjeta login" id="login">
+      <p class="eyebrow">Acceso del dueño</p><h2 style="font-size:1.8rem">Entrá para cambiar la carta</h2>
+      <div class="campo"><label for="l-u">Usuario</label><input id="l-u" name="u" autocomplete="username" required></div>
+      <div class="campo"><label for="l-c">Contraseña</label><input id="l-c" name="c" type="password" autocomplete="current-password" required></div>
+      <button class="btn primario" type="submit">Entrar</button>
+      <p class="muted" style="font-size:.85rem">Demo: usuario <b>dueno</b>, contraseña <b>demo1234</b>. En el sistema real esto va con cuenta propia y contraseña fuerte.</p>
+    </form>`;
+    $("#login").addEventListener("submit",e=>{e.preventDefault();const fd=new FormData(e.target);
+      if(fd.get("u")===datos.panel.usuario&&fd.get("c")===datos.panel.clave){escribir(K_SES,true);renderPanel();toast("Bienvenido")}else toast("Usuario o contraseña incorrectos")});
+    return;
+  }
+  const agotados=datos.platos.filter(p=>p.agotado).length, hoy=fechaLocalISO(new Date());
+  const resHoy=reservas.filter(r=>r.fecha===hoy).length;
+  c.innerHTML=`
+    <div class="kpis">
+      <div class="kpi"><b>${datos.platos.length}</b><span>platos en carta</span></div>
+      <div class="kpi"><b>${agotados}</b><span>agotados hoy</span></div>
+      <div class="kpi"><b>${reservas.length}</b><span>reservas pedidas</span></div>
+      <div class="kpi"><b>${resHoy}</b><span>para hoy</span></div>
+    </div>
+    <div class="tarjeta herr">
+      <div><p class="eyebrow">Precios</p><h3>Subir toda la carta de una vez</h3><p class="muted" style="font-size:.93rem">Poné el porcentaje y mirá cómo quedan antes de aplicar. Sirve para seguir la inflación sin tocar plato por plato.</p></div>
+      <div class="fila"><div class="campo"><label for="pct">Porcentaje</label><input id="pct" type="number" step="0.5" value="5" inputmode="decimal"></div><div class="btn-row"><button class="btn secundario chico" type="button" id="pct-ver">Ver cómo queda</button><button class="btn primario chico" type="button" id="pct-aplicar">Aplicar a todo</button></div></div>
+      <div id="pct-prev" class="muted" style="font-size:.9rem"></div>
+    </div>
+    <div class="tarjeta">
+      <div><p class="eyebrow">Carta</p><h3>Precios, agotados y destacado</h3><p class="muted" style="font-size:.93rem">Lo que cambiás acá se ve al instante en la página que escanean los clientes.</p></div>
+      <div class="scroll"><table class="platos"><thead><tr><th>Plato</th><th>Precio</th><th>Agotado</th><th>La más pedida</th></tr></thead><tbody>
+      ${datos.platos.map(p=>`<tr data-id="${p.id}"><td><b>${p.nombre}</b><br><span class="muted" style="font-size:.85rem">${datos.categorias.find(c=>c.id===p.cat).nombre}</span></td>
+        <td><input type="number" class="precio-in" value="${p.precio}" min="0" step="100" inputmode="numeric"></td>
+        <td><label class="sw"><input type="checkbox" class="agot-in" ${p.agotado?"checked":""}> <span>${p.agotado?"Sí":"No"}</span></label></td>
+        <td><input type="radio" name="dest" class="dest-in" ${p.destacado?"checked":""}></td></tr>`).join("")}
+      </tbody></table></div>
+      <div class="btn-row"><button class="btn primario chico" type="button" id="guardar">Guardar cambios</button><button class="btn secundario chico" type="button" id="restaurar">Restaurar la demo</button></div>
+    </div>
+    <div class="tarjeta">
+      <div><p class="eyebrow">Reservas</p><h3>Pedidos que llegaron desde la página</h3></div>
+      <div class="res-lista">${reservas.length?reservas.slice(0,30).map(r=>{const [y,m,d]=r.fecha.split("-");return `<div class="res"><div class="fecha">${+d}/${+m}<small>${r.hora}</small></div><div><b>${(r.nombre||"").replace(/</g,"&lt;")}</b> · ${r.personas} personas${r.cumple?" · cumple":""}${r.tel?` · ${r.tel}`:""}${r.nota?`<br><span class="muted" style="font-size:.88rem">${String(r.nota).replace(/</g,"&lt;")}</span>`:""}</div><button class="btn secundario chico" type="button" data-borrar="${r.id}">Listo</button></div>`}).join(""):`<div class="vacio">Todavía no hay reservas. Probá pedir una desde el sitio.</div>`}</div>
+    </div>
+    <div class="btn-row"><button class="btn secundario chico" type="button" id="salir">Cerrar sesión</button></div>`;
+  const prev=()=>{const pct=parseFloat($("#pct").value)||0;const ej=datos.platos.slice(0,3).map(p=>`${p.nombre}: ${ars(p.precio)} → ${ars(p.precio*(1+pct/100))}`).join(" · ");$("#pct-prev").textContent=`Con ${pct} %: ${ej}`};
+  $("#pct-ver").addEventListener("click",prev); prev();
+  $("#pct-aplicar").addEventListener("click",()=>{const pct=parseFloat($("#pct").value)||0;datos.platos.forEach(p=>p.precio=Math.round(p.precio*(1+pct/100)/100)*100);escribir(K_DATOS,datos);renderPanel();toast(`Carta actualizada ${pct>=0?"+":""}${pct} %`)});
+  $("#guardar").addEventListener("click",()=>{
+    c.querySelectorAll("tr[data-id]").forEach(tr=>{const p=datos.platos.find(x=>x.id===+tr.dataset.id);p.precio=Math.max(0,parseInt(tr.querySelector(".precio-in").value)||0);p.agotado=tr.querySelector(".agot-in").checked;p.destacado=tr.querySelector(".dest-in").checked});
+    escribir(K_DATOS,datos);renderPanel();toast("Cambios guardados")});
+  $("#restaurar").addEventListener("click",()=>{datos=JSON.parse(JSON.stringify(BASE));escribir(K_DATOS,datos);renderPanel();toast("Demo restaurada")});
+  $("#salir").addEventListener("click",()=>{escribir(K_SES,false);renderPanel()});
+  c.querySelectorAll("[data-borrar]").forEach(b=>b.addEventListener("click",()=>{reservas=reservas.filter(r=>String(r.id)!==b.dataset.borrar);escribir(K_RES,reservas);renderPanel();toast("Reserva atendida")}));
+  c.querySelectorAll(".agot-in").forEach(i=>i.addEventListener("change",()=>{i.nextElementSibling.textContent=i.checked?"Sí":"No"}));
+}
+
+/* ---------- rutas ---------- */
+function ruta(){
+  const h=(location.hash||"").slice(1);
+  const panel=h==="panel";
+  $("#sitio").hidden=panel; $("#panel").hidden=!panel;
+  if(panel){renderPanel();window.scrollTo(0,0)}
+  else{ pintarChips(); pintarCarta(); pintarEstado(); pintarHorarios(); if(h){const el=document.getElementById(h); if(el) el.scrollIntoView({block:"start"})} }
+}
+window.addEventListener("hashchange",ruta);
+armarForm(); pintarAviso(); pintarQR(); ruta();
+setInterval(pintarEstado,60000);
+})();
+</script>

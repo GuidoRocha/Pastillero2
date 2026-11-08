@@ -13,6 +13,8 @@ Adriel vende y cierra; Claude busca clientes, prepara los mensajes, construye y 
 | 03/11 | ¿Podés contactarlos? | Respondido: con Gmail conectado y aprobación de Adriel | Abajo |
 | 03/11 | Elegir un local de San Isidro y estudiar su marca | Hecho: Adelmo | Abajo, "Primer caso estudiado" |
 | 03/11 | Qué permisos hacen falta para automatizar todo | Hecho | [Documento de automatización](https://claude.ai/artifact/53Ez1YuNHLtWquvdDy4EBJ) |
+| 08/11 | Una demo general de restaurante con vista de cliente y panel | Hecho, superada por la de abajo | [demo-restaurante](demo-restaurante/LEEME.md) |
+| 08/11 | "Hacé una buena página web, para web y celular, con un link directo" para restaurantes y oficios | Hecho: dos sitios publicados | [sitios/LEEME.md](sitios/LEEME.md) |
 
 ## Qué se ofrece
 
@@ -46,5 +48,6 @@ Fuentes: [Cronista](https://www.cronista.com/informacion-gral/como-es-el-restaur
 
 - [ ] Guido: confirmar el permiso y hacer sus pasos del documento de automatización.
 - [ ] Adriel: crear el correo, el GitHub, la clave de Google Maps y la cuenta de hosting.
-- [x] Armar una demo general de restaurante con las dos vistas: [demo-restaurante](demo-restaurante/LEEME.md) (08/11/2026).
+- [x] Armar una demo general de restaurante con las dos vistas: [demo-restaurante](demo-restaurante/LEEME.md) (08/11/2026, primera versión; Adriel la vio y pidió algo mejor).
+- [x] Dos sitios completos y publicados, para celular y compu: [Bodegón Demo](https://claude.ai/artifact/KPrCaufqZ4XJ6LUNA6oS4G) y [Ruiz Plomería y Electricidad](https://claude.ai/artifact/HgphWt5uzwADNLr6DqRd84). Fuente y detalles en [sitios/LEEME.md](sitios/LEEME.md) (08/11/2026).
 - [ ] Elegir zona y rubro para la primera tanda.
