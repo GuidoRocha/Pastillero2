@@ -38,3 +38,7 @@ El código y la documentación de PastiYa están en la raíz del repo, en la cop
 - [ ] Cotizar el registro de ENACOM (RAMATEL) con dos agencias: es el requisito más caro y puede cambiar la placa.
 - [ ] Antes de pedir la placa: medir la bandeja y la tapa, y decidir qué D1 mini va.
 - [ ] Que el Claude de la PC aplique los tres arreglos de prioridad alta del código.
+
+## Sugerencias pendientes para el Claude de la PC
+
+- [S-001 · Un aviso de WhatsApp por toma](sugerencias-pendientes/S-001-un-aviso-por-toma.md) (08/11/2026): borrador listo; pasa a SUGERENCIAS.md con el OK de Adriel.
