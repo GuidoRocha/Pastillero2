@@ -38,11 +38,18 @@ async function main(): Promise<void> {
       console.error('Falta PUBLIC_BASE_URL en el .env (la URL publica del tunel o del VPS)');
       process.exit(1);
     }
+    const secret = config.channel.telegram.webhookSecret;
+    if (secret === undefined) {
+      // El servidor no registra /webhooks/telegram sin secreto (seria publico): un webhook
+      // sin secret_token apuntaria a un 404.
+      console.error(
+        'Falta TELEGRAM_WEBHOOK_SECRET en el .env: sin secreto el servidor no expone el webhook',
+      );
+      process.exit(1);
+    }
     const url = `${base.replace(/\/$/, '')}/webhooks/telegram`;
-    await adapter.setWebhook(url, config.channel.telegram.webhookSecret);
-    console.log(
-      `Webhook registrado: ${url}${config.channel.telegram.webhookSecret !== undefined ? ' (con secret_token)' : ' (SIN secret_token: definir TELEGRAM_WEBHOOK_SECRET)'}`,
-    );
+    await adapter.setWebhook(url, secret);
+    console.log(`Webhook registrado: ${url} (con secret_token)`);
   } else if (command === 'delete') {
     await adapter.deleteWebhook();
     console.log('Webhook borrado. Ahora se puede usar TELEGRAM_POLLING=true.');

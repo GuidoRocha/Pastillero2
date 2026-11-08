@@ -33,7 +33,9 @@ uint32_t ringCycleMs();
 
 // Una toma vencida (atUtc <= nowUtc) que no sono todavia suena si se paso hace <= graceS, o
 // si vencio mientras el equipo estaba ocupado (sonando otra, en configuracion, en NTP o en el
-// portal): [busyFromUtc, busyToUtc], con busyFromUtc = 0 si no hubo.
+// portal): [busyFromUtc, busyToUtc], con busyFromUtc = 0 si no hubo. Pero nunca con mas de
+// cfg::BUSY_LATE_MAX_S de atraso: con mas, NO TOMADA (una toma de la manana confirmada a la
+// noche no arrastra la de la tarde: dos pastillas seguidas no).
 bool shouldRingLate(uint32_t atUtc, uint32_t nowUtc, uint32_t graceS, uint32_t busyFromUtc,
                     uint32_t busyToUtc);
 

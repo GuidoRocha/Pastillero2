@@ -43,6 +43,7 @@ bool shouldRingLate(uint32_t atUtc, uint32_t nowUtc, uint32_t graceS, uint32_t b
                     uint32_t busyToUtc) {
   if (atUtc > nowUtc) return false;  // todavia no vencio: no es tarde
   if (nowUtc - atUtc <= graceS) return true;
+  if (nowUtc - atUtc > cfg::BUSY_LATE_MAX_S) return false;  // muy atrasada: NO TOMADA
   return busyFromUtc != 0 && atUtc >= busyFromUtc && atUtc <= busyToUtc;
 }
 

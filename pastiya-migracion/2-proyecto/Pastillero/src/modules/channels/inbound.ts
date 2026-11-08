@@ -1,3 +1,5 @@
+import { Buffer } from 'node:buffer';
+import { timingSafeEqual } from 'node:crypto';
 import type { FastifyPluginAsync } from 'fastify';
 import type { Config } from '../../config.js';
 import { UnauthorizedError } from '../../shared/errors.js';
@@ -50,10 +52,27 @@ export interface InboundRoutesOptions extends InboundDeps {
 }
 
 /**
- * `POST /webhooks/telegram`: valida `X-Telegram-Bot-Api-Secret-Token` si hay
- * secreto configurado, registra, encola y responde 200.
+ * `POST /webhooks/telegram`: valida `X-Telegram-Bot-Api-Secret-Token` (en tiempo
+ * constante), registra, encola y responde 200. La ruta existe solo con
+ * TELEGRAM_WEBHOOK_SECRET y sin polling (revision del 03/11/2026): antes, sin
+ * secreto, cualquiera que llegara al puerto podia hacerse pasar por Telegram.
  */
 export const inboundRoutes: FastifyPluginAsync<InboundRoutesOptions> = async (fastify, options) => {
+  const telegram = options.config.channel.telegram;
+  // Con polling nadie tiene que postear aca; sin secreto, cualquiera que llegue al puerto
+  // (tunel o red local) se haria pasar por Telegram. En los dos casos la ruta no existe (404).
+  if (telegram.polling) {
+    options.logger.info('webhook de Telegram no registrado: TELEGRAM_POLLING=true');
+    return;
+  }
+  if (telegram.webhookSecret === undefined) {
+    options.logger.warn(
+      'webhook de Telegram no registrado: falta TELEGRAM_WEBHOOK_SECRET (sin secreto seria publico)',
+    );
+    return;
+  }
+  const expected = Buffer.from(telegram.webhookSecret);
+
   fastify.addHook(
     'onRequest',
     ipRateLimitHook(
@@ -67,13 +86,11 @@ export const inboundRoutes: FastifyPluginAsync<InboundRoutesOptions> = async (fa
   );
 
   fastify.post('/webhooks/telegram', { bodyLimit: 256 * 1024 }, async (request, reply) => {
-    const expected = options.config.channel.telegram.webhookSecret;
-    if (expected !== undefined) {
-      const received = request.headers['x-telegram-bot-api-secret-token'];
-      if (received !== expected) {
-        request.log.warn('webhook de Telegram con secret_token invalido');
-        throw new UnauthorizedError('No autorizado', { reason: 'bad_webhook_secret' });
-      }
+    const header = request.headers['x-telegram-bot-api-secret-token'];
+    const received = Buffer.from(typeof header === 'string' ? header : '');
+    if (received.length !== expected.length || !timingSafeEqual(received, expected)) {
+      request.log.warn('webhook de Telegram con secret_token invalido');
+      throw new UnauthorizedError('No autorizado', { reason: 'bad_webhook_secret' });
     }
 
     if (!options.registry.has('telegram')) {
@@ -103,10 +120,13 @@ export function startTelegramPolling(deps: InboundDeps, adapter: TelegramAdapter
       try {
         const updates = await adapter.getUpdates(offset);
         for (const update of updates) {
-          offset = update.update_id + 1;
           for (const message of adapter.parseInbound(update)) {
             await recordInbound(deps, message);
           }
+          // Se da por recibido recien despues de guardarlo: si la base fallo, Telegram lo vuelve
+          // a entregar y el dedupe por (canal, chat, mensaje) evita procesarlo dos veces.
+          // Antes el offset avanzaba primero y el mensaje se perdia.
+          offset = update.update_id + 1;
         }
       } catch (error) {
         deps.logger.warn({ err: error }, 'polling de Telegram fallo; se reintenta en 5 s');

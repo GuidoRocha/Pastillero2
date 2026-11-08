@@ -8,6 +8,7 @@
 
 #include <unity.h>
 
+#include "config.h"
 #include "core/alarm_set.h"
 #include "core/button_tracker.h"
 #include "core/config_menu.h"
@@ -219,6 +220,10 @@ void test_late_ring_policy() {
   // vencio mientras sonaba otra (o en configuracion): suena aunque pasaron 20 min
   TEST_ASSERT_TRUE(shouldRingLate(now - 1200, now, 300, now - 1500, now - 10));
   TEST_ASSERT_FALSE(shouldRingLate(now - 1600, now, 300, now - 1500, now - 10));
+  // ...pero nunca con mas de BUSY_LATE_MAX_S (1 h) de atraso, aunque este dentro del tramo:
+  // con mas, NO TOMADA (dos pastillas seguidas no).
+  TEST_ASSERT_TRUE(shouldRingLate(now - cfg::BUSY_LATE_MAX_S, now, 300, now - 20000, now - 10));
+  TEST_ASSERT_FALSE(shouldRingLate(now - cfg::BUSY_LATE_MAX_S - 1, now, 300, now - 20000, now - 10));
 }
 
 // --- tomas vencidas: cursor y tramo ocupado ------------------------------------------------
@@ -266,6 +271,35 @@ void test_chained_alarms_all_ring() {
   c.id = 0;
   s = due(set, 3, t0 + 1000, c, b);
   TEST_ASSERT_EQUAL(DueAction::Skip, s.action);
+}
+
+void test_dose_overdue_more_than_an_hour_while_ringing_is_skipped() {
+  // Revision del 03/11: la de las 08:00 suena y nadie la confirma hasta las 21:30; la de las
+  // 20:00 vencio mientras tanto. Antes, al confirmar la de las 8 arrancaba enseguida la de las
+  // 20 (dos pastillas seguidas). Ahora la de las 20 (90 min de atraso, mas que
+  // BUSY_LATE_MAX_S) queda NO TOMADA, y la de las 21:00 (30 min, dentro del tope) si suena.
+  Alarm set[3] = {makeAlarm(1, 8, 0, ALL_DAYS_MASK), makeAlarm(2, 20, 0, ALL_DAYS_MASK),
+                  makeAlarm(3, 21, 0, ALL_DAYS_MASK)};
+  const uint32_t t8 = localUtc(2026, 10, 28, 8, 0);
+  const uint32_t t2130 = localUtc(2026, 10, 28, 21, 30);
+  AlarmCursor c;
+  c.atUtc = t8 - 60;
+  BusyWindow b;
+  DueStep s = due(set, 3, t8, c, b);
+  TEST_ASSERT_EQUAL(DueAction::Ring, s.action);
+  TEST_ASSERT_EQUAL_UINT16(1, s.occ.alarmId);
+  b.open(t8);      // startRing: suena desde las 08:00...
+  b.close(t2130);  // ...hasta CONFIRMAR a las 21:30
+  s = due(set, 3, t2130, c, b);
+  TEST_ASSERT_EQUAL(DueAction::Skip, s.action);  // la de las 20: NO TOMADA
+  TEST_ASSERT_EQUAL_UINT16(2, s.occ.alarmId);
+  s = due(set, 3, t2130, c, b);
+  TEST_ASSERT_EQUAL(DueAction::Ring, s.action);  // la de las 21: suena
+  TEST_ASSERT_EQUAL_UINT16(3, s.occ.alarmId);
+  b.open(t2130);
+  b.close(t2130 + 20);
+  TEST_ASSERT_EQUAL(DueAction::None, due(set, 3, t2130 + 20, c, b).action);
+  TEST_ASSERT_EQUAL_UINT32(0, b.fromUtc);  // nada vencido: el tramo se borra
 }
 
 void test_ntp_jump_window_rings_every_dose_in_it() {
@@ -1189,6 +1223,7 @@ int main() {
   RUN_TEST(test_ring_pattern_three_beeps_and_pause);
   RUN_TEST(test_late_ring_policy);
   RUN_TEST(test_chained_alarms_all_ring);
+  RUN_TEST(test_dose_overdue_more_than_an_hour_while_ringing_is_skipped);
   RUN_TEST(test_ntp_jump_window_rings_every_dose_in_it);
   RUN_TEST(test_cursor_follows_clock_going_back);
   RUN_TEST(test_cursor_after_manual_clock_set);

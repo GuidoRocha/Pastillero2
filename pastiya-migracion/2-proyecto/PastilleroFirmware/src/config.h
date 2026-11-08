@@ -94,6 +94,9 @@ constexpr uint32_t LATE_RING_GRACE_S = 300;      // una toma vencida hace <= 5 m
 // 30 min: con un salto mayor (reloj muy corrido) sonaria una dosis de horas o dias atras.
 // Mas alla de esto rige solo la gracia de 5 min. Decision a confirmar con el dueno.
 constexpr uint32_t NTP_JUMP_LATE_MAX_S = 1800;
+// Una toma que vencio mientras sonaba otra (o en el menu) suena al terminar solo si no esta
+// atrasada mas que esto: con mas, NO TOMADA (evita dos pastillas seguidas). A confirmar con el duenio.
+constexpr uint32_t BUSY_LATE_MAX_S = 3600;
 constexpr uint32_t COUNTERS_RETRY_MS = 600000;   // /counters.json que no se pudo escribir: reintento
 // Red del portal de WiFiManager (abierta). Sin sufijo del chip: la pantalla dice "Red: Pastiya".
 constexpr char AP_NAME[] = "PastiYa";  // la marca como la escribe el dueno (28/10)
