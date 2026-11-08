@@ -11,6 +11,7 @@ Para Adriel, 08/11/2026. Es la idea anotada en [ideas](../ideas/README.md): una 
 | `simulador.py` | Un auto de mentira con dos perfiles de conductor, "eficiente" y "brusco", para probar todo sin salir a la calle |
 | `test_copiloto.py` | Ocho pruebas de las reglas y del resumen; corren en segundos sin hardware |
 | `viajes/` | Se crea sola: un `.csv` con las lecturas de cada viaje y un `.resumen.json` |
+| `esp32/` | La versión en hardware: ESP32 en el USB de la radio + ELM327 Bluetooth + tira de 8 LEDs + buzzer + app del celular con voz, con cinco modos (ECO a CARRERA). Ver [esp32/LEEME.md](esp32/LEEME.md) |
 
 ## Probarlo ya, sin auto
 
@@ -29,7 +30,7 @@ Vas a ver los avisos en pantalla y, al final, el resumen: minutos, kilómetros, 
 2. **Después, la notebook en el auto.** `pip install obd pyyaml` y `python copiloto.py --obd COM3` (en Windows el puerto aparece en el Administrador de dispositivos; con Bluetooth hay que emparejar el ELM327 y usar el puerto serie que crea). En Linux es `/dev/ttyUSB0` o `/dev/rfcomm0`.
 3. **Voz.** Si están los dos archivos del modelo Kokoro (`kokoro-v1.0.int8.onnx` y `voices-v1.0.bin`, los mismos de la carpeta de videos) en esta carpeta o en la variable `KOKORO_DIR`, y tenés `pip install kokoro-onnx sounddevice`, habla en castellano con la voz `em_alex`. Si no, escribe los avisos en pantalla: igual sirve con alguien de acompañante leyéndolos, y el registro queda.
 4. **Ajuste.** Con tres o cuatro viajes, mirá el `.csv`: a qué revoluciones cambiás de verdad y a cuáles el auto tironea, y corregí `rpm_subir_cambio` y `rpm_bajar_cambio` en `reglas.yaml`. Los valores iniciales (2.500 y 1.200 en nafta, 2.000 y 1.000 en diésel) son los de las guías de conducción eficiente, no los de tu auto. Decime marca, modelo, año y combustible y los ajusto yo.
-5. **Hardware fijo, después.** Si querés dejarlo en el auto sin notebook: una Raspberry Pi Zero 2 W con un parlante USB y el ELM327 por USB corre este mismo programa al prender el contacto.
+5. **Hardware fijo, después.** Si querés dejarlo en el auto sin notebook: una Raspberry Pi Zero 2 W con un parlante USB y el ELM327 por USB corre este mismo programa al prender el contacto. La otra opción, ya escrita, es el "pendrive" con ESP32 de la carpeta [esp32/](esp32/LEEME.md): luz de cambio con LEDs, buzzer y la voz desde el celular.
 
 ## Las reglas que aplica
 

@@ -1,0 +1,444 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f14">
+<title>Copiloto</title>
+<!--
+  App del copiloto para el celular. Se conecta por Bluetooth (BLE, Web Bluetooth) al ESP32 que está en el auto,
+  muestra revoluciones, velocidad, acelerador y modo, permite cambiar de modo y LEE LOS AVISOS EN VOZ ALTA.
+  Anda en Chrome para Android (y Chrome/Edge de escritorio con Bluetooth). No anda en iPhone: Safari no tiene
+  Web Bluetooth. Sin ninguna biblioteca externa: un solo archivo.
+  Protocolo: ver copiloto_esp32.ino (UUIDs, JSON de estado y comandos). Probar sin nada: botón "Probar sin auto".
+  Regla: no se mira la pantalla manejando. La pantalla es para el acompañante o para cuando el auto está parado;
+  el que maneja escucha la voz y mira la luz de cambio de reojo.
+-->
+<style>
+  :root {
+    --fondo: #0b0f14; --panel: #141b24; --borde: #223041; --texto: #e8eef5; --texto2: #8fa1b5;
+    --verde: #25d366; --amarillo: #ffcc33; --naranja: #ff7a1a; --rojo: #ff3b3b; --azul: #3d8bff; --celeste: #2ad4c4;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; background: var(--fondo); color: var(--texto); font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  body { padding: 12px 16px calc(16px + env(safe-area-inset-bottom)); max-width: 560px; margin: 0 auto; }
+  header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  header h1 { font-size: 20px; margin: 0; flex: 1; letter-spacing: .5px; }
+  .punto { width: 10px; height: 10px; border-radius: 50%; background: #444; display: inline-block; margin-right: 4px; }
+  .punto.on { background: var(--verde); box-shadow: 0 0 8px var(--verde); }
+  .punto.busca { background: var(--amarillo); animation: parpadeo 1s infinite; }
+  @keyframes parpadeo { 50% { opacity: .3; } }
+  .estados { font-size: 12px; color: var(--texto2); display: flex; gap: 10px; }
+  button { font: inherit; color: var(--texto); background: var(--panel); border: 1px solid var(--borde); border-radius: 12px; padding: 12px 14px; min-height: 48px; cursor: pointer; }
+  button:active { transform: scale(.98); }
+  button.primario { background: var(--azul); border-color: var(--azul); color: #fff; font-weight: 600; }
+  button[disabled] { opacity: .45; cursor: default; }
+  .panel { background: var(--panel); border: 1px solid var(--borde); border-radius: 16px; padding: 14px; margin-bottom: 12px; }
+  .aviso { min-height: 96px; display: flex; flex-direction: column; justify-content: center; text-align: center; transition: background .2s; }
+  .aviso .texto { font-size: 28px; font-weight: 700; line-height: 1.15; }
+  .aviso .sub { font-size: 13px; color: var(--texto2); margin-top: 6px; }
+  .aviso.subir_cambio, .aviso.corte { background: #3a1212; border-color: var(--rojo); }
+  .aviso.bajar_cambio, .aviso.frio { background: #12203a; border-color: var(--azul); }
+  .aviso.brusco, .aviso.rpm_alto { background: #3a2412; border-color: var(--naranja); }
+  .aviso.rodar, .aviso.obd_ok { background: #123a22; border-color: var(--verde); }
+  .aviso.ralenti, .aviso.sin_obd { background: #3a3312; border-color: var(--amarillo); }
+  .rpm { display: flex; align-items: baseline; justify-content: space-between; }
+  .rpm .num { font-size: 56px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1; }
+  .rpm .unidad { color: var(--texto2); font-size: 14px; margin-left: 6px; }
+  .tira { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 12px; }
+  .tira span { height: 22px; border-radius: 6px; background: #1d2733; transition: background .08s, box-shadow .08s; }
+  .tira.cambiar span { animation: titila .12s infinite alternate; }
+  @keyframes titila { from { opacity: 1; } to { opacity: .25; } }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .dato .rot { font-size: 12px; color: var(--texto2); text-transform: uppercase; letter-spacing: .6px; }
+  .dato .val { font-size: 40px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .dato .val small { font-size: 14px; color: var(--texto2); font-weight: 500; }
+  .barra { height: 10px; background: #1d2733; border-radius: 6px; overflow: hidden; margin-top: 8px; }
+  .barra i { display: block; height: 100%; width: 0; background: var(--celeste); transition: width .15s; }
+  .chicos { display: flex; gap: 14px; margin-top: 10px; font-size: 14px; color: var(--texto2); }
+  .chicos b { color: var(--texto); font-variant-numeric: tabular-nums; }
+  .modos { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .modos button { padding: 10px 2px; font-size: 12px; font-weight: 600; border-radius: 10px; }
+  .modos button.activo { color: #000; }
+  .modos button[data-modo="ECO"].activo { background: #00c800; border-color: #00c800; }
+  .modos button[data-modo="AHORRO"].activo { background: #00c8a0; border-color: #00c8a0; }
+  .modos button[data-modo="CIUDAD"].activo { background: #4d8dff; border-color: #4d8dff; }
+  .modos button[data-modo="SPORT"].activo { background: #ff6a00; border-color: #ff6a00; }
+  .modos button[data-modo="CARRERA"].activo { background: #ff2a2a; border-color: #ff2a2a; }
+  .descmodo { font-size: 13px; color: var(--texto2); margin-top: 10px; min-height: 2.4em; }
+  .opciones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .opciones button.on { border-color: var(--verde); color: var(--verde); }
+  .historial { font-size: 14px; color: var(--texto2); }
+  .historial div { padding: 6px 0; border-bottom: 1px solid var(--borde); display: flex; justify-content: space-between; gap: 10px; }
+  .historial div:last-child { border-bottom: 0; }
+  .mensaje { font-size: 13px; color: var(--texto2); margin: 6px 0 0; min-height: 1.2em; }
+  footer { font-size: 12px; color: var(--texto2); text-align: center; padding: 8px 0 0; line-height: 1.5; }
+  .oculto { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Copiloto</h1>
+  <div class="estados">
+    <span><i class="punto" id="pBle"></i>BLE</span>
+    <span><i class="punto" id="pObd"></i>auto</span>
+  </div>
+  <button class="primario" id="bConectar">Conectar</button>
+</header>
+
+<section class="panel aviso" id="aviso">
+  <div class="texto" id="avisoTexto">Sin conexión</div>
+  <div class="sub" id="avisoSub">Tocá "Conectar" con el copiloto encendido, o "Probar sin auto".</div>
+</section>
+
+<section class="panel">
+  <div class="rpm">
+    <div><span class="num" id="rpm">0</span><span class="unidad">rpm</span></div>
+    <div style="text-align:right"><div class="rot" style="font-size:12px;color:var(--texto2)">MODO</div><div id="modoNombre" style="font-size:22px;font-weight:800">—</div></div>
+  </div>
+  <div class="tira" id="tira"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</section>
+
+<section class="grid">
+  <div class="panel dato">
+    <div class="rot">Velocidad</div>
+    <div class="val"><span id="kmh">0</span> <small>km/h</small></div>
+  </div>
+  <div class="panel dato">
+    <div class="rot">Acelerador</div>
+    <div class="val"><span id="acel">0</span> <small>%</small></div>
+    <div class="barra"><i id="acelBarra"></i></div>
+  </div>
+</section>
+
+<section class="panel">
+  <div class="modos" id="modos">
+    <button data-modo="ECO">ECO</button>
+    <button data-modo="AHORRO">AHORRO</button>
+    <button data-modo="CIUDAD">CIUDAD</button>
+    <button data-modo="SPORT">SPORT</button>
+    <button data-modo="CARRERA">CARRERA</button>
+  </div>
+  <div class="descmodo" id="descModo">Elegí un modo. Queda guardado en el copiloto aunque se apague.</div>
+  <div class="chicos"><span>Carga <b id="carga">—</b> %</span><span>Agua <b id="temp">—</b> °C</span><span>Buzzer <b id="mute">—</b></span></div>
+</section>
+
+<section class="panel">
+  <div class="opciones">
+    <button id="bVoz">🔈 Voz: apagada</button>
+    <button id="bMute">Silenciar buzzer</button>
+    <button id="bDemo">Probar sin auto</button>
+    <button id="bBanco" disabled>Prueba de banco</button>
+  </div>
+  <p class="mensaje" id="mensaje"></p>
+</section>
+
+<section class="panel historial" id="historial"><div><span>Todavía no hubo avisos.</span><span></span></div></section>
+
+<footer>Solo lectura: el copiloto nunca escribe en la computadora del auto.<br>No mires la pantalla manejando: para eso están la voz y la luz. El que decide sos vos.</footer>
+
+<script>
+'use strict';
+// ---------- Protocolo (tiene que coincidir con copiloto_esp32.ino) ----------
+const UUID_SERVICIO = 'c0b1a000-7e5e-4a2c-9d6b-0b1a7e5e0001';
+const UUID_ESTADO   = 'c0b1a000-7e5e-4a2c-9d6b-0b1a7e5e0002';
+const UUID_CORTO    = 'c0b1a000-7e5e-4a2c-9d6b-0b1a7e5e0003';
+const UUID_COMANDO  = 'c0b1a000-7e5e-4a2c-9d6b-0b1a7e5e0004';
+const MODOS = ['ECO', 'AHORRO', 'CIUDAD', 'SPORT', 'CARRERA'];
+const AVISOS = ['', 'subir_cambio', 'bajar_cambio', 'brusco', 'rodar', 'ralenti', 'rpm_alto', 'corte', 'frio', 'sin_obd', 'obd_ok', 'modo'];
+const FRASES = {
+  subir_cambio: 'Subí el cambio.',
+  bajar_cambio: 'Bajá un cambio, va tironeando.',
+  brusco: 'Más suave con el acelerador.',
+  rodar: 'Bien, dejalo rodar.',
+  ralenti: 'Mucho tiempo parado. Si vas a seguir, apagá el motor.',
+  rpm_alto: 'Muchas vueltas. Cambiá antes.',
+  corte: '¡Corte!',
+  frio: 'Motor frío. No lo exijas todavía.',
+  sin_obd: 'No encuentro el auto. Revisá el adaptador.',
+  obd_ok: 'Copiloto listo. Buen viaje.',
+  modo: 'Modo {modo}.'
+};
+const DESC_MODOS = {
+  ECO: 'Máximo ahorro: cambios muy tempranos, pedal suave, avisa el ralentí a los 30 s.',
+  AHORRO: 'Equilibrado: los valores de las guías de conducción eficiente.',
+  CIUDAD: 'Tráfico: deja estirar un poco más, tolera salidas rápidas, no es un loro.',
+  SPORT: 'Luz de cambio a revoluciones altas. No juzga el pedal ni el ralentí.',
+  CARRERA: 'Máxima aceleración: la luz de cambio está pegada al corte. Solo en lugares permitidos.'
+};
+// umbrales de la tira para el modo demo (nafta, iguales al firmware)
+const LUZ_DEMO = { ECO: [1500, 2000], AHORRO: [1800, 2500], CIUDAD: [2000, 2800], SPORT: [3000, 4500], CARRERA: [3800, 6000] };
+
+// ---------- Estado ----------
+const $ = id => document.getElementById(id);
+let dispositivo = null, carComando = null, carEstado = null, carCorto = null;
+let conectado = false, usandoCorto = false, erroresJson = 0;
+let ultimoN = -1, modoActual = null, vozActiva = false, buzzerMute = false;
+let demo = null, banco = null, wakeLock = null, intentosReconexion = 0;
+const historial = [];
+
+function mensaje(t) { $('mensaje').textContent = t || ''; }
+function ahora() { const d = new Date(); return d.toTimeString().slice(0, 8); }
+
+// ---------- Render ----------
+function colorSegmento(i) {   // 0 verde .. 7 rojo, igual que la tira
+  const h = 120 - 120 * i / 7;
+  return `hsl(${h} 95% 50%)`;
+}
+function render(e) {
+  $('rpm').textContent = Math.round(e.rpm || 0);
+  $('kmh').textContent = Math.round(e.kmh || 0);
+  $('acel').textContent = Math.round(e.acel || 0);
+  $('acelBarra').style.width = Math.max(0, Math.min(100, e.acel || 0)) + '%';
+  if (e.carga !== undefined) $('carga').textContent = Math.round(e.carga);
+  if (e.temp !== undefined) $('temp').textContent = e.temp > -40 ? Math.round(e.temp) : '—';   // -40 = todavía no se leyó
+  if (e.mute !== undefined) { buzzerMute = !!e.mute; $('mute').textContent = buzzerMute ? 'mudo' : 'activo'; $('bMute').textContent = buzzerMute ? 'Activar buzzer' : 'Silenciar buzzer'; }
+  const luz = Math.max(0, Math.min(100, e.luz || 0));
+  const n = Math.round(luz * 8 / 100);
+  const segs = $('tira').children;
+  for (let i = 0; i < 8; i++) {
+    const on = i < n;
+    segs[i].style.background = on ? colorSegmento(i) : '#1d2733';
+    segs[i].style.boxShadow = on ? `0 0 10px ${colorSegmento(i)}` : 'none';
+  }
+  $('tira').classList.toggle('cambiar', luz >= 100);
+  if (e.modo && e.modo !== modoActual) setModoLocal(e.modo);
+  $('pObd').className = 'punto ' + (e.obd ? 'on' : (conectado || demo ? 'busca' : ''));
+  if (e.aviso && e.n !== undefined && e.n !== ultimoN) { ultimoN = e.n; nuevoAviso(e.aviso, e.modo); }
+}
+function setModoLocal(m) {
+  modoActual = m;
+  $('modoNombre').textContent = m;
+  for (const b of $('modos').children) b.classList.toggle('activo', b.dataset.modo === m);
+  $('descModo').textContent = DESC_MODOS[m] || '';
+}
+function fraseDe(codigo, modo) {
+  let f = FRASES[codigo] || codigo;
+  if (codigo === 'modo') f = f.replace('{modo}', (modo || '').toLowerCase());
+  if (codigo === 'subir_cambio' && (modo === 'SPORT' || modo === 'CARRERA')) f = '¡Cambiá!';
+  return f;
+}
+function nuevoAviso(codigo, modo) {
+  const f = fraseDe(codigo, modo);
+  const box = $('aviso');
+  box.className = 'panel aviso ' + codigo;
+  $('avisoTexto').textContent = f;
+  $('avisoSub').textContent = ahora();
+  historial.unshift({ h: ahora(), f });
+  if (historial.length > 8) historial.pop();
+  $('historial').innerHTML = historial.map(x => `<div><span>${x.f}</span><span>${x.h}</span></div>`).join('');
+  hablar(f, codigo === 'corte');
+}
+
+// ---------- Voz ----------
+let vozElegida = null;
+function elegirVoz() {
+  if (!('speechSynthesis' in window)) return;
+  const voces = speechSynthesis.getVoices();
+  const pref = ['es-AR', 'es-MX', 'es-US', 'es-419', 'es-ES', 'es'];
+  for (const p of pref) { const v = voces.find(v => v.lang && v.lang.replace('_', '-').startsWith(p)); if (v) { vozElegida = v; break; } }
+}
+if ('speechSynthesis' in window) { elegirVoz(); speechSynthesis.onvoiceschanged = elegirVoz; }
+function hablar(texto, urgente) {
+  if (!vozActiva || !('speechSynthesis' in window)) return;
+  try {
+    if (urgente || speechSynthesis.pending) speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(texto);
+    u.lang = vozElegida ? vozElegida.lang : 'es-AR';
+    if (vozElegida) u.voice = vozElegida;
+    u.rate = 1.05;
+    speechSynthesis.speak(u);
+  } catch (err) { console.warn('voz', err); }
+}
+$('bVoz').onclick = () => {
+  vozActiva = !vozActiva;
+  $('bVoz').textContent = vozActiva ? '🔊 Voz: encendida' : '🔈 Voz: apagada';
+  $('bVoz').classList.toggle('on', vozActiva);
+  if (vozActiva) { if (!('speechSynthesis' in window)) mensaje('Este navegador no tiene voz.'); else hablar('Copiloto con voz.'); }
+};
+
+// ---------- Bluetooth ----------
+function setConectado(v) {
+  conectado = v;
+  $('pBle').className = 'punto ' + (v ? 'on' : '');
+  $('bConectar').textContent = v ? 'Desconectar' : 'Conectar';
+  $('bBanco').disabled = !v;
+  if (!v) { $('pObd').className = 'punto'; if (banco) pararBanco(); }
+}
+async function enviar(texto, sinRespuesta) {
+  if (!carComando) return false;
+  const datos = new TextEncoder().encode(texto);
+  try {
+    if (sinRespuesta && carComando.writeValueWithoutResponse) await carComando.writeValueWithoutResponse(datos);
+    else if (carComando.writeValueWithResponse) await carComando.writeValueWithResponse(datos);
+    else await carComando.writeValue(datos);
+    return true;
+  } catch (err) { console.warn('enviar', err); mensaje('No pude mandar el comando: ' + err.message); return false; }
+}
+function decodificar(dv) { return new TextDecoder().decode(dv.buffer ? new Uint8Array(dv.buffer, dv.byteOffset, dv.byteLength) : dv); }
+function onEstado(ev) {
+  const txt = decodificar(ev.target.value);
+  try {
+    const e = JSON.parse(txt);
+    erroresJson = 0;
+    render(e);
+  } catch (err) {
+    erroresJson++;
+    if (erroresJson >= 3 && !usandoCorto) cambiarACorto();
+  }
+}
+function onCorto(ev) {
+  const p = decodificar(ev.target.value).split(',').map(Number);
+  if (p.length < 7) return;
+  render({ rpm: p[0], kmh: p[1], acel: p[2], modo: MODOS[p[3]] || '?', aviso: AVISOS[p[4]] || '', luz: p[5], n: p[6], obd: 1 });
+}
+async function cambiarACorto() {
+  usandoCorto = true;
+  mensaje('El celular corta los mensajes largos (MTU chico): uso el formato corto.');
+  try {
+    await carEstado.stopNotifications();
+    carCorto.addEventListener('characteristicvaluechanged', onCorto);
+    await carCorto.startNotifications();
+  } catch (err) { mensaje('No pude pasar al formato corto: ' + err.message); }
+}
+async function conectar() {
+  if (!navigator.bluetooth) {
+    mensaje('Este navegador no tiene Web Bluetooth. Usá Chrome en Android (en iPhone no anda). Podés probar sin auto.');
+    return;
+  }
+  try {
+    mensaje('Buscando el copiloto...');
+    if (!dispositivo) {
+      dispositivo = await navigator.bluetooth.requestDevice({ filters: [{ services: [UUID_SERVICIO] }, { namePrefix: 'Copiloto' }], optionalServices: [UUID_SERVICIO] });
+      dispositivo.addEventListener('gattserverdisconnected', onDesconectado);
+    }
+    await conectarGatt();
+  } catch (err) {
+    mensaje(err.name === 'NotFoundError' ? 'No elegiste ningún dispositivo.' : 'Error: ' + err.message);
+    if (!conectado) dispositivo = null;
+  }
+}
+async function conectarGatt() {
+  const servidor = await dispositivo.gatt.connect();
+  const servicio = await servidor.getPrimaryService(UUID_SERVICIO);
+  carEstado = await servicio.getCharacteristic(UUID_ESTADO);
+  carCorto = await servicio.getCharacteristic(UUID_CORTO);
+  carComando = await servicio.getCharacteristic(UUID_COMANDO);
+  usandoCorto = false; erroresJson = 0;
+  carEstado.addEventListener('characteristicvaluechanged', onEstado);
+  await carEstado.startNotifications();
+  setConectado(true);
+  intentosReconexion = 0;
+  mensaje('Conectado a ' + (dispositivo.name || 'copiloto') + '.');
+  pedirWakeLock();
+}
+async function onDesconectado() {
+  setConectado(false);
+  if (!dispositivo) return;
+  if (intentosReconexion < 5) {
+    intentosReconexion++;
+    mensaje(`Se cortó. Reintento ${intentosReconexion} de 5...`);
+    await new Promise(r => setTimeout(r, 1500));
+    try { await conectarGatt(); } catch (err) { onDesconectado(); }
+  } else {
+    mensaje('No pude volver a conectar. Tocá "Conectar".');
+    dispositivo = null;
+  }
+}
+async function desconectar() {
+  const d = dispositivo; dispositivo = null;
+  try { if (d && d.gatt.connected) d.gatt.disconnect(); } catch (err) { /* ya estaba cortado */ }
+  setConectado(false); mensaje('Desconectado.');
+}
+$('bConectar').onclick = () => conectado ? desconectar() : conectar();
+
+// ---------- Botones de modo y buzzer ----------
+$('modos').addEventListener('click', async ev => {
+  const b = ev.target.closest('button'); if (!b) return;
+  const m = b.dataset.modo;
+  if (conectado) { if (await enviar('modo:' + m)) mensaje('Modo ' + m + ' enviado.'); }
+  else if (demo) { setModoLocal(m); nuevoAviso('modo', m); }
+  else mensaje('Conectá el copiloto para cambiar el modo.');
+});
+$('bMute').onclick = async () => {
+  if (conectado) await enviar('mute:' + (buzzerMute ? '0' : '1'));
+  else if (demo) render({ mute: !buzzerMute });
+  else mensaje('Conectá el copiloto primero.');
+};
+
+// ---------- Pantalla encendida ----------
+async function pedirWakeLock() {
+  try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } }
+  catch (err) { /* no es grave */ }
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && (conectado || demo)) pedirWakeLock(); });
+
+// ---------- Demo sin auto: genera un viaje de mentira con las mismas pantallas ----------
+function lecturaDemo(t) {   // t en segundos; ciclo de 24 s: parado, acelerar, crucero, frenar
+  const f = (t % 24) / 24;
+  let rpm, kmh, acel;
+  if (f < 0.12) { rpm = 850; kmh = 0; acel = 0; }
+  else if (f < 0.55) { const g = (f - 0.12) / 0.43; rpm = 1200 + 3600 * Math.pow(g, 0.8); kmh = 90 * g; acel = 35 + 45 * g; }
+  else if (f < 0.8) { rpm = 2300 + 200 * Math.sin(t * 2); kmh = 88 + 4 * Math.sin(t); acel = 22; }
+  else { const g = (f - 0.8) / 0.2; rpm = 2200 - 1300 * g; kmh = 88 * (1 - g); acel = 0; }
+  return { rpm, kmh, acel };
+}
+function evaluarDemo(l, prev, t) {   // reglas simplificadas, solo para que la demo tenga avisos
+  const [ini, sub] = LUZ_DEMO[modoActual] || LUZ_DEMO.AHORRO;
+  const luz = Math.max(0, Math.min(100, (l.rpm - ini) * 100 / (sub - ini)));
+  let aviso = '';
+  if (l.rpm > sub && l.kmh > 10 && t - demo.tAviso > 3) aviso = 'subir_cambio';
+  else if (prev && prev.acel > 15 && l.acel < 3 && l.kmh > 40 && t - demo.tAviso > 3) aviso = 'rodar';
+  else if (prev && (l.acel - prev.acel) / 0.2 > 60 && l.acel > 50 && t - demo.tAviso > 3 && modoActual !== 'SPORT' && modoActual !== 'CARRERA') aviso = 'brusco';
+  if (aviso) { demo.tAviso = t; demo.n++; }
+  return { ...l, luz, aviso, n: demo.n, carga: 30 + l.acel / 2, temp: 88, modo: modoActual, obd: 1, mute: buzzerMute };
+}
+function arrancarDemo() {
+  if (conectado) { mensaje('Desconectá el copiloto para usar la demo.'); return; }
+  demo = { t0: performance.now(), prev: null, tAviso: -10, n: 0 };
+  if (!modoActual) setModoLocal('AHORRO');
+  $('bDemo').textContent = 'Parar la demo'; $('bDemo').classList.add('on');
+  mensaje('Demo: un auto de mentira. Tocá los modos y prendé la voz para escuchar los avisos.');
+  nuevoAviso('obd_ok', modoActual);
+  demo.timer = setInterval(() => {
+    const t = (performance.now() - demo.t0) / 1000;
+    const l = lecturaDemo(t);
+    render(evaluarDemo(l, demo.prev, t));
+    demo.prev = l;
+  }, 200);
+  pedirWakeLock();
+}
+function pararDemo() {
+  clearInterval(demo.timer); demo = null;
+  $('bDemo').textContent = 'Probar sin auto'; $('bDemo').classList.remove('on');
+  render({ rpm: 0, kmh: 0, acel: 0, luz: 0, obd: 0 });
+  mensaje('Demo parada.');
+}
+$('bDemo').onclick = () => demo ? pararDemo() : arrancarDemo();
+
+// ---------- Prueba de banco: le manda lecturas de mentira al ESP32 para ver la tira y oír el buzzer ----------
+async function arrancarBanco() {
+  if (!(await enviar('banco:1'))) return;
+  banco = { t0: performance.now() };
+  $('bBanco').textContent = 'Parar banco'; $('bBanco').classList.add('on');
+  mensaje('Banco: el ESP32 recibe un viaje de mentira. Mirá la tira y escuchá el buzzer.');
+  banco.timer = setInterval(() => {
+    const l = lecturaDemo((performance.now() - banco.t0) / 1000);
+    enviar(JSON.stringify({ rpm: Math.round(l.rpm), kmh: Math.round(l.kmh), acel: Math.round(l.acel), carga: 40, temp: 88 }), true);
+  }, 200);
+}
+async function pararBanco() {
+  if (!banco) return;
+  clearInterval(banco.timer); banco = null;
+  $('bBanco').textContent = 'Prueba de banco'; $('bBanco').classList.remove('on');
+  await enviar('banco:0');
+}
+$('bBanco').onclick = () => banco ? pararBanco() : arrancarBanco();
+
+// ---------- Arranque ----------
+render({ rpm: 0, kmh: 0, acel: 0, luz: 0, obd: 0 });
+if (!navigator.bluetooth) mensaje('Sin Web Bluetooth acá. En el celular abrila con Chrome para Android; mientras, "Probar sin auto".');
+else if (navigator.bluetooth.getAvailability) navigator.bluetooth.getAvailability().then(ok => { if (!ok) mensaje('Este equipo no tiene Bluetooth disponible. Podés probar sin auto.'); }).catch(() => {});
+</script>
+</body>
+</html>
