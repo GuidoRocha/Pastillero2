@@ -51,6 +51,6 @@ Están en `para-copiar/`. Se copian tal cual a la raíz de tu repo (o a `~/.clau
 
 ## Lo que no hace todavía, y los pasos que siguen
 
-- **Paso 2:** un modelo que reescriba solo, sin que invoques `/prompt`. Hoy no se puede dentro de Claude Code. La forma de hacerlo es un programa externo que reciba tu pedido, lo mejore con Haiku por API (cuesta centavos) y llame a `claude -p` con el prompt mejorado. Lo armamos cuando tengas API con tarjeta, si lo seguís queriendo.
+- **Paso 2, hecho el 08/11:** el programa externo que recibe tu pedido, lo mejora (Haiku por API si hay clave, reglas si no) y puede llamar a `claude -p` con el prompt mejorado: [paso2/](paso2/LEEME.md).
 - **Paso 3:** medir automáticamente tokens antes y después con los transcriptos.
 - Las reglas se ajustan con el uso. Si Claude pregunta de más, bajá el umbral de 12 palabras en el hook. Si lee de más, sumá una regla con los directorios que no debe tocar.
