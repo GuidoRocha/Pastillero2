@@ -1,0 +1,40 @@
+# Reglas del asesor de cartera (ver ../CARTERA.md). Se cambian acá, sin tocar código.
+perfil:
+  nombre: Adriel
+  medida_principal: USD_MEP        # USD_MEP | ARS
+  medida_secundaria: ARS_REAL      # pesos ajustados por inflación (necesita el dato de inflación mensual)
+  aporte_mensual_min: 20000
+  aporte_mensual_max: 60000
+  dia_aporte: null                 # día del mes en que llega la plata; null = detectar saldo nuevo
+
+limites:
+  tope_emisor_pct: 25
+  objetivo_emisor_pct: 15          # a dónde se quiere llegar con los aportes, sin vender
+  tope_sector_pct: 40
+  liquidez_minima_pct: 10
+  banda_rebalanceo_pp: 5
+  caida_aviso_pct: 10              # caída desde el máximo de 3 meses que dispara un aviso (nunca una venta)
+  minimo_ventaja_sobre_costo: 2.0  # una rotación se recomienda solo si la ventaja esperada dobla el costo
+
+costos:
+  comision_pct: 0.50               # IOL, por lado, acciones, CEDEARs y bonos hasta ARS 3.000.000 de volumen mensual (oficial 11/2026)
+  iva_pct: 21
+  derechos_mercado_pct: 0.08       # estimado, no publicado; confirmar en el tarifario
+  spread_estimado_pct: 0.30        # estimado para papeles poco líquidos como la ON
+  comision_minima_ars: null        # sin dato: mirar el tarifario con la cuenta abierta
+  fci_sin_comision: true
+
+bloques:                           # a qué bloque pertenece cada símbolo y qué peso objetivo tiene
+  renta_fija_usd:   {simbolos: [YM34O], objetivo_pct: 20, emisor: {YM34O: YPF}}
+  indice_eeuu:      {simbolos: [SPY],   objetivo_pct: 30}
+  consumo_masivo:   {simbolos: [KO, PEP, PG], objetivo_pct: 30}
+  inmobiliario:     {simbolos: [O],     objetivo_pct: 10}
+  liquidez:         {simbolos: [IOLCAMA], objetivo_pct: 10}
+
+prohibidos: [cripto, apalancamiento]
+
+horarios_ar:                       # hora de Argentina; BYMA 10:30 a 17:00 (confirmar si pasó a 18:00 el 02/11/2026)
+  apertura: "10:35"
+  mediodia: "14:00"
+  cierre: "17:15"
+  resumen_semanal: viernes

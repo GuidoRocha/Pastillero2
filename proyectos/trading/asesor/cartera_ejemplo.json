@@ -1,0 +1,17 @@
+{
+  "fecha": "2026-11-07",
+  "moneda": "ARS",
+  "dolar_mep": 1450.0,
+  "posiciones": [
+    {"simbolo": "YM34O", "descripcion": "ON YPF Cl. XXXIV 8,25% 2034", "tipo": "ON", "valorizado": 60994.80, "rendimiento_pct": 1.25, "cantidad": null, "precio_promedio": null},
+    {"simbolo": "SPY", "descripcion": "CEDEAR SPDR S&P 500", "tipo": "CEDEAR", "valorizado": 41040.00, "rendimiento_pct": -1.06, "cantidad": null, "precio_promedio": null},
+    {"simbolo": "KO", "descripcion": "CEDEAR Coca-Cola", "tipo": "CEDEAR", "valorizado": 32040.00, "rendimiento_pct": 5.81, "cantidad": null, "precio_promedio": null},
+    {"simbolo": "PEP", "descripcion": "CEDEAR PepsiCo", "tipo": "CEDEAR", "valorizado": 26160.00, "rendimiento_pct": 10.33, "cantidad": null, "precio_promedio": null},
+    {"simbolo": "PG", "descripcion": "CEDEAR Procter & Gamble", "tipo": "CEDEAR", "valorizado": 18420.00, "rendimiento_pct": 8.16, "cantidad": null, "precio_promedio": null},
+    {"simbolo": "O", "descripcion": "CEDEAR Realty Income", "tipo": "CEDEAR", "valorizado": 15210.00, "rendimiento_pct": 9.35, "cantidad": null, "precio_promedio": null},
+    {"simbolo": "IOLCAMA", "descripcion": "IOL Cash Management", "tipo": "FCI", "valorizado": 7278.24, "rendimiento_pct": 1.10, "cantidad": null, "precio_promedio": null}
+  ],
+  "saldo_pesos": 0.0,
+  "total": 201143.04,
+  "variacion_dia_ars": 7291.57
+}
