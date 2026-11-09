@@ -3,7 +3,7 @@
 Da frecuencia, tensión por bobina y total, tensión continua después del rectificador, resistencia y largo del alambre,
 potencia máxima aproximada y avisos. Son estimaciones de orden de magnitud (±20 %): el valor real se mide con el multímetro.
 
-Uso: python3 calculo_generador.py                      (ejemplo: 8 imanes de 20x10x5, 8 bobinas de 150 vueltas, 300 rpm)
+Uso: python3 calculo_generador.py                      (ejemplo: 8 imanes de 20x10x5, 8 bobinas de 150 vueltas, 300 rpm, 0,18 T)
      python3 calculo_generador.py --imanes 12 --vueltas 200 --rpm 600 --b 0.6 --alambre 0.5
      python3 calculo_generador.py --probar"""
 import argparse, math, sys
@@ -70,7 +70,8 @@ def probar():
     assert 7.5 < s["v_dc"] < 8.5
     assert 8 < s["resistencia_ohm"] < 16 and 60 < s["masa_cobre_g"] < 160
     assert 0.5 < s["potencia_max_w"] < 1.5
-    s2 = calcular(8, 8, 150, 300, 0.6, 20, 10, 0.5)      # dos discos de imanes y alambre más grueso
+    s0 = calcular(8, 8, 150, 300, 0.18, 20, 10, 0.4); assert 4.5 < s0["v_dc"] < 5.0 and any("USB" in a for a in s0["avisos"])   # valor por defecto: no llega a 7 V
+    s2 = calcular(8, 8, 150, 300, 0.5, 20, 10, 0.5)      # dos discos de imanes con chapa y alambre más grueso
     assert s2["v_rms_total"] > 12 and s2["potencia_max_w"] > 4 and not any("USB" in a for a in s2["avisos"])
     s3 = calcular(8, 8, 150, 900, 0.6, 20, 10, 0.5, carga_ohm=10)
     assert s3["v_dc"] > 30 and "potencia_carga_w" in s3
@@ -86,7 +87,7 @@ def main():
     ap.add_argument("--bobinas", type=int, default=8, help="bobinas en serie (en una fase conviene que sean tantas como imanes)")
     ap.add_argument("--vueltas", type=int, default=150, help="vueltas por bobina")
     ap.add_argument("--rpm", type=float, default=300, help="vueltas por minuto del disco (manivela con multiplicación ≈ 300, bici ≈ 600 a 900)")
-    ap.add_argument("--b", type=float, default=0.3, help="campo en la bobina, tesla: ≈ 0,3 con un disco de imanes N52 de 5 mm y 2 mm de aire; ≈ 0,6 con dos discos enfrentados")
+    ap.add_argument("--b", type=float, default=0.18, help="campo MEDIO en la bobina, tesla: ≈ 0,15 a 0,2 con un disco de imanes N52 de 5 mm sin hierro (0,25 con chapa de acero pegada a los imanes); ≈ 0,3 a 0,5 con dos discos enfrentados")
     ap.add_argument("--ancho", type=float, default=20, help="ancho del imán, mm")
     ap.add_argument("--alto", type=float, default=10, help="alto del imán, mm (para imanes redondos poné diámetro en los dos y el área sale un 27 %% más alta)")
     ap.add_argument("--alambre", type=float, default=0.4, help="diámetro del alambre de cobre sin esmalte, mm (0,4 ≈ AWG 26; 0,5 ≈ AWG 24; 0,3 ≈ AWG 28)")

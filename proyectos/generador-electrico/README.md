@@ -22,13 +22,13 @@ Un generador de manivela del tamaño de un plato chico, bien hecho, da **de 1 a 
 ## La física mínima que hace falta
 
 - **Ley de Faraday:** una bobina de $n$ vueltas genera una tensión igual a $n$ por lo rápido que cambia el flujo magnético que la atraviesa: $E = n \cdot d\Phi/dt$. Más vueltas, más flujo o más velocidad: más tensión.
-- **Flujo por polo:** $\Phi_{max} \approx B \cdot A$, con $B$ el campo en la bobina (≈ 0,3 T con un disco de imanes N52 de 5 mm de espesor y 2 mm de aire; ≈ 0,6 T con dos discos enfrentados, imán contra imán, y las bobinas en el medio) y $A$ el área de la cara del imán.
+- **Flujo por polo:** $\Phi_{max} \approx B \cdot A$, con $B$ el campo **medio en todo el espesor de la bobina** (no el que hay pegado al imán): con un disco de imanes N52 de 5 mm y una bobina de 8 mm, ≈ 0,15 a 0,2 T sin hierro y ≈ 0,25 T con una chapa de acero pegada atrás de los imanes; con dos discos enfrentados, ≈ 0,3 a 0,5 T. A 2 mm del imán hay 0,3 T, pero a 10 mm queda 0,08: el promedio es la mitad del valor de cerca.
 - **Frecuencia eléctrica:** $f = p \cdot rpm / 60$, con $p$ la cantidad de pares de polos (imanes divididos por dos). Con 8 imanes a 300 rpm: 20 Hz.
 - **Tensión eficaz por bobina** (onda senoidal): $E_{rms} \approx 4{,}44 \cdot n \cdot f \cdot \Phi_{max}$. Las bobinas van en serie con el sentido de bobinado alternado, así las tensiones se suman en vez de cancelarse.
 - **Después del puente rectificador y un capacitor,** la continua se acerca al valor de pico ($E_{rms} \cdot \sqrt{2}$) menos la caída de dos diodos (≈ 0,9 V con Schottky, 1,4 V con diodos comunes).
 - **Resistencia del cobre:** $R = 0{,}0172 \cdot L / S$ (ohm, con $L$ en metros y $S$ en mm²). Es lo que limita la potencia: la máxima que podés sacar es $E_{rms}^2 / (4R)$. Alambre más grueso baja $R$ pero entran menos vueltas en el mismo lugar: es el compromiso de todo generador.
 
-**Ejemplo (es el que da la calculadora por defecto):** 8 imanes de 20×10×5 mm, 8 bobinas de 150 vueltas de alambre de 0,4 mm, 300 rpm, un solo disco (0,3 T). Sale 0,8 V por bobina, 6,4 V eficaces en total, unos 8 V de continua sin carga, 14 Ω de resistencia interna y **menos de 1 W**. Con dos discos de imanes (0,6 T) y alambre de 0,5 mm: 12,8 V eficaces, 17 V de continua, 9,6 Ω y **unos 4 W**. Esa segunda versión es la que carga un celular.
+**Ejemplo (es el que da la calculadora por defecto):** 8 imanes de 20×10×5 mm, 8 bobinas de 150 vueltas de alambre de 0,4 mm, 300 rpm, un solo disco sin hierro (0,18 T). Sale 0,5 V por bobina, 3,8 V eficaces en total, unos 4,7 V de continua sin carga, 14 Ω de resistencia interna y **menos de medio watt**: no alcanza para el módulo USB. Con dos discos de imanes con chapa (0,5 T) y alambre de 0,5 mm: 10,7 V eficaces, 14 V de continua, 9,6 Ω y **unos 3 W**. Por eso el diseño que se hizo después usa 12 imanes más grandes, chapa de acero y tres fases: está en [2026-11-09-diseno-generador.md](2026-11-09-diseno-generador.md).
 
 ## Tres caminos, de menor a mayor
 
@@ -107,4 +107,4 @@ Con esas cuatro respuestas, el siguiente paso es el diseño con medidas: planos 
 
 ## Fuentes y qué está verificado
 
-Las fórmulas son las de cualquier libro de máquinas eléctricas (Faraday, $4{,}44 \cdot n \cdot f \cdot \Phi$, resistividad del cobre 0,0172 Ω·mm²/m). Los valores de campo en la bobina (0,3 T con un disco, 0,6 T con dos) son los típicos de los generadores caseros de flujo axial con imanes N52 de 5 mm y 1 a 2 mm de aire, y se confirman midiendo. Los precios están **sin verificar**: son estimaciones para dimensionar, no para comprar.
+Las fórmulas son las de cualquier libro de máquinas eléctricas (Faraday, $4{,}44 \cdot n \cdot f \cdot \Phi$, resistividad del cobre 0,0172 Ω·mm²/m). Los valores de campo medio en la bobina (0,15 a 0,2 T con un disco sin hierro, 0,25 con chapa pegada, 0,3 a 0,5 con dos discos) salen de un modelo de imanes de bloque hecho para la revisión del 09/11 y se confirman midiendo; la primera versión de este texto decía 0,3 y 0,6 T, que es el campo pegado al imán, no el promedio en la bobina. Los precios están **sin verificar**: son estimaciones para dimensionar, no para comprar.
