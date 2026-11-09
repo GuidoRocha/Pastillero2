@@ -21,6 +21,7 @@ flowchart TD
     P --> I["proyectos/trading/<br/>agente que sigue traders, avisa y compra con OK"]
     P --> J["proyectos/videos/<br/>Shorts en masa con IA: YouTube y TikTok"]
     P --> K["proyectos/copiloto-eco/<br/>el auto avisa por voz cuándo cambiar (OBD-II)"]
+    P --> L["proyectos/generador-electrico/<br/>generador de electricidad desde cero, bobinas de cobre incluidas"]
     P --> F["proyectos/ideas/<br/>proyectos anotados para más adelante"]
     A --> A1["informes/<br/>código, costos, economía, escalabilidad"]
     A --> A2["pcb-v1/<br/>placa lista para JLCPCB"]
@@ -47,6 +48,7 @@ flowchart TD
 | Trading: agente que sigue a daytraders | [proyectos/trading](proyectos/trading/README.md) | Simulador completo y probado (recolector de OKX, backtest honesto con veredicto contra bitcoin, agente con aprobación solo en Testnet, velas de referencia e informe semanal por Telegram); idea general, lo que no sirve (Invo, tradingpilot.ai, tradingpilotai.com), legal y prompts; aparte, el asesor de la cartera real de IOL: perfil, reglas, prompt y el programa probado con la cartera del 07/11 | 08/11/2026 |
 | Copiloto eco: feedback por voz desde el OBD-II del auto | [proyectos/copiloto-eco](proyectos/copiloto-eco/LEEME.md) | Dos versiones: programa en la PC (simulador, reglas, voz, resumen; 8 pruebas) y dispositivo ESP32 que se enchufa al USB del auto, lee el ELM327 por Bluetooth, cinco modos (eco, ahorro, ciudad, sport, carrera), luz de cambio, buzzer y app para el celular; firmware compilado, falta la placa y el auto | 08/11/2026 |
 | Videos: Shorts en masa con IA | [proyectos/videos](proyectos/videos/README.md) | 30 Shorts originales renderizados la noche del 08/11 (15 datos curiosos y 15 rankings de streamers) con guiones verificados, renderizador por plantillas, subtítulos palabra por palabra y documento para subir; más reglas de YouTube, herramientas evaluadas, 20 nichos y prompts | 08/11/2026 |
+| Generador de electricidad desde cero | [proyectos/generador-electrico](proyectos/generador-electrico/README.md) | Anotado y planificado: física mínima, tres caminos (prueba de una tarde, flujo axial a manivela, bicicleta o viento), materiales con precios estimados, bobinado paso a paso y calculadora. Falta que Adriel decida para qué y cómo lo mueve | 09/11/2026 |
 | Ideas para más adelante | [proyectos/ideas](proyectos/ideas/README.md) | Anotadas: suscripción a clases, Arduino en autos; el resto ya tiene carpeta | 07/11/2026 |
 
 ## Reglas para mantenerlo ordenado
