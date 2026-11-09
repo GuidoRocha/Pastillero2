@@ -2,13 +2,14 @@
 
 Proyecto personal de Adriel Rocha, estudiante de primer año de Ingeniería Mecánica. Pedido del 09/11/2026: "un generador de electricidad hecho de cero, hasta enrollar el cable de cobre".
 
-**Estado al 09/11/2026:** proyecto anotado y planificado. Hay física mínima, tres caminos de menor a mayor, lista de materiales con precios estimados, el paso a paso del bobinado y una calculadora. Falta que Adriel decida para qué lo quiere y cómo lo va a mover (abajo, "Lo que decidís vos").
+**Estado al 09/11/2026:** Adriel definió que quiere el generador en sí, de dos discos (uno que gira con los imanes y uno fijo con las bobinas), independiente de lo que lo mueva (palas, bicicleta, turbina de agua). Está diseñado: [2026-11-09-diseno-generador.md](2026-11-09-diseno-generador.md) con planos, tabla de rendimiento por rpm, lista de compra y armado; las piezas imprimibles en [stl/](stl/) y el script que genera todo en [generador_3d.py](generador_3d.py). Lo de abajo (física, caminos, bobinado) sigue valiendo como base.
 
 ## Pedidos
 
 | Fecha | Pedido | Estado | Dónde quedó |
 | --- | --- | --- | --- |
 | 09/11 | Agregar como proyecto un generador de electricidad hecho desde cero, hasta enrollar el cable de cobre | Hecho: plan, física, tres caminos, materiales, bobinado paso a paso y calculadora | Este archivo y [calculo_generador.py](calculo_generador.py) |
+| 09/11 | Diseñar el generador en sí: dos discos (imanes que giran, bobinas fijas), independiente de lo que lo mueva | Hecho: diseño de 12 imanes y 9 bobinas en tres fases, planos, piezas STL, tabla de rpm, compra y armado | [2026-11-09-diseno-generador.md](2026-11-09-diseno-generador.md), [stl/](stl/), [planos/](planos/), [generador_3d.py](generador_3d.py) |
 
 ## Qué quiere decir "desde cero"
 
